@@ -11,6 +11,57 @@ const ERROR_CACHE_TTL_MS = 5 * 60 * 1000
 
 const availabilityCache = new Map()
 
+function decodeBase64Url(value) {
+  const normalized = String(value ?? '').trim().replace(/-/g, '+').replace(/_/g, '/')
+  const padded = normalized.padEnd(Math.ceil(normalized.length / 4) * 4, '=')
+
+  return Buffer.from(padded, 'base64').toString('utf8')
+}
+
+function normalizeGoogleCalendarFeedUrl(rawUrl) {
+  let parsed
+
+  try {
+    parsed = new URL(rawUrl)
+  } catch {
+    return rawUrl
+  }
+
+  if (parsed.hostname !== 'calendar.google.com' || parsed.pathname !== '/calendar/u/0') {
+    return rawUrl
+  }
+
+  const encodedCalendarId = parsed.searchParams.get('cid')
+
+  if (!encodedCalendarId) {
+    return rawUrl
+  }
+
+  let calendarId
+
+  try {
+    calendarId = decodeBase64Url(encodedCalendarId)
+  } catch {
+    return rawUrl
+  }
+
+  if (!/^[^\s@]+@[^\s@]+$/.test(calendarId)) {
+    return rawUrl
+  }
+
+  return `https://calendar.google.com/calendar/ical/${encodeURIComponent(calendarId)}/public/basic.ics`
+}
+
+function normalizeCalendarFeedUrl(rawUrl) {
+  const url = String(rawUrl ?? '').trim()
+
+  if (!url) {
+    return ''
+  }
+
+  return normalizeGoogleCalendarFeedUrl(url)
+}
+
 function isPrivateOrReservedIpv4(address) {
   const parts = address.split('.').map(Number)
 
@@ -322,7 +373,7 @@ function setCachedAvailability(url, result, ttlMs) {
 }
 
 async function getCalendarAvailability(propertyRecord) {
-  const url = String(propertyRecord?.calendarUrl ?? '').trim()
+  const url = normalizeCalendarFeedUrl(propertyRecord?.calendarUrl)
 
   if (!url) {
     return { type: 'none', busy: [] }
@@ -373,5 +424,6 @@ async function getCalendarAvailability(propertyRecord) {
 
 module.exports = {
   getCalendarAvailability,
+  normalizeCalendarFeedUrl,
   parseIcsBusyRanges,
 }
