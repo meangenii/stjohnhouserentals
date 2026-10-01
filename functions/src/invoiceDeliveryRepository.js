@@ -20,6 +20,7 @@ const { getSiteShellContent } = require('./siteContentRepository')
 const { companyName: COMPANY_NAME, payeeName: PAYEE_NAME } = require('../shared/invoiceBranding.json')
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+const ANALYTICS_SNAPSHOT_METRIC_KEYS = ['views', 'activeUsers', 'sessions']
 
 async function getInvoiceDocumentContext(invoiceId) {
   const invoice = await getInvoice(invoiceId)
@@ -59,6 +60,84 @@ function getMissingSnapshotProperties(invoice, properties, field) {
   })
 }
 
+function getSnapshotForProperty(snapshots, propertySlug) {
+  const normalizedSlug = String(propertySlug ?? '').trim()
+
+  if (!normalizedSlug) {
+    return null
+  }
+
+  return (Array.isArray(snapshots) ? snapshots : [])
+    .find((snapshot) => String(snapshot?.propertySlug ?? '').trim() === normalizedSlug) ?? null
+}
+
+function snapshotMatchesDateRange(snapshot, dateRange) {
+  const expectedStartDate = String(dateRange?.startDate ?? '').trim()
+  const expectedEndDate = String(dateRange?.endDate ?? '').trim()
+  const snapshotStartDate = String(snapshot?.dateRange?.startDate ?? snapshot?.report?.dateRange?.startDate ?? '').trim()
+  const snapshotEndDate = String(snapshot?.dateRange?.endDate ?? snapshot?.report?.dateRange?.endDate ?? '').trim()
+
+  return Boolean(expectedStartDate && expectedEndDate && snapshotStartDate === expectedStartDate && snapshotEndDate === expectedEndDate)
+}
+
+function hasPositiveAnalyticsSnapshotMetrics(snapshot) {
+  const metrics = snapshot?.metrics ?? snapshot?.report?.metrics ?? {}
+
+  return ANALYTICS_SNAPSHOT_METRIC_KEYS.some((key) => {
+    const value = Number(metrics?.[key])
+    return Number.isFinite(value) && value > 0
+  })
+}
+
+function getAnalyticsPropertiesToRefresh(invoice, properties, analyticsDateRange) {
+  const invoicePropertySlugs = new Set(
+    (Array.isArray(invoice?.propertySlugs) ? invoice.propertySlugs : [])
+      .map((slug) => String(slug ?? '').trim())
+      .filter(Boolean),
+  )
+
+  return properties.filter((property) => {
+    const slug = String(property?.slug ?? '').trim()
+
+    if (!slug || !invoicePropertySlugs.has(slug)) {
+      return false
+    }
+
+    const snapshot = getSnapshotForProperty(invoice?.analyticsSnapshots, slug)
+
+    return !snapshot || !snapshotMatchesDateRange(snapshot, analyticsDateRange) || !hasPositiveAnalyticsSnapshotMetrics(snapshot)
+  })
+}
+
+function mergeSnapshotsByProperty(existingSnapshots, refreshedSnapshots) {
+  const refreshedBySlug = new Map(
+    (Array.isArray(refreshedSnapshots) ? refreshedSnapshots : [])
+      .map((snapshot) => [String(snapshot?.propertySlug ?? '').trim(), snapshot])
+      .filter(([slug]) => slug),
+  )
+  const mergedSnapshots = []
+  const seenSlugs = new Set()
+
+  ;(Array.isArray(existingSnapshots) ? existingSnapshots : []).forEach((snapshot) => {
+    const slug = String(snapshot?.propertySlug ?? '').trim()
+
+    if (!slug || seenSlugs.has(slug)) {
+      return
+    }
+
+    mergedSnapshots.push(refreshedBySlug.get(slug) ?? snapshot)
+    seenSlugs.add(slug)
+  })
+
+  refreshedBySlug.forEach((snapshot, slug) => {
+    if (!seenSlugs.has(slug)) {
+      mergedSnapshots.push(snapshot)
+    }
+  })
+
+  return mergedSnapshots
+}
+
 function createAnalyticsSnapshot(property, report, capturedAt) {
   return {
     propertySlug: property.slug,
@@ -71,7 +150,10 @@ function createAnalyticsSnapshot(property, report, capturedAt) {
       endDate: String(report?.dateRange?.endDate ?? '').trim(),
     },
     pagePaths: Array.isArray(report?.pagePaths) ? report.pagePaths : [],
+    pageTitles: Array.isArray(report?.pageTitles) ? report.pageTitles : [],
+    dataAvailability: report?.dataAvailability ?? null,
     metrics: report?.metrics ?? {},
+    daily: Array.isArray(report?.daily) ? report.daily : [],
     sources: Array.isArray(report?.sources) ? report.sources : [],
   }
 }
@@ -97,21 +179,21 @@ function createEngagementSnapshot(property, report, capturedAt) {
 }
 
 async function ensureInvoiceAnalyticsSnapshots(invoice, properties) {
-  const missingAnalyticsProperties = getMissingSnapshotProperties(invoice, properties, 'analyticsSnapshots')
-  const missingEngagementProperties = getMissingSnapshotProperties(invoice, properties, 'engagementSnapshots')
-
-  if (missingAnalyticsProperties.length === 0 && missingEngagementProperties.length === 0) {
-    return invoice
-  }
-
   const analyticsDateRange = normalizeAnalyticsDateRange({
     startDate: invoice.analyticsStartDate,
     endDate: invoice.analyticsEndDate,
   })
+  const analyticsPropertiesToRefresh = getAnalyticsPropertiesToRefresh(invoice, properties, analyticsDateRange)
+  const missingEngagementProperties = getMissingSnapshotProperties(invoice, properties, 'engagementSnapshots')
+
+  if (analyticsPropertiesToRefresh.length === 0 && missingEngagementProperties.length === 0) {
+    return invoice
+  }
+
   const engagementDateRange = resolveAnalyticsDateRangeToIsoDates(analyticsDateRange)
   const capturedAt = new Date().toISOString()
   const [analyticsReports, engagementReports] = await Promise.all([
-    Promise.all(missingAnalyticsProperties.map((property) => getPropertyAnalyticsReport(property, analyticsDateRange))),
+    Promise.all(analyticsPropertiesToRefresh.map((property) => getPropertyAnalyticsReport(property, analyticsDateRange))),
     Promise.all(
       missingEngagementProperties.map((property) =>
         getPropertyEngagementSummary({
@@ -123,12 +205,12 @@ async function ensureInvoiceAnalyticsSnapshots(invoice, properties) {
       ),
     ),
   ])
-  const analyticsSnapshots = missingAnalyticsProperties.map((property, index) => createAnalyticsSnapshot(property, analyticsReports[index], capturedAt))
+  const analyticsSnapshots = analyticsPropertiesToRefresh.map((property, index) => createAnalyticsSnapshot(property, analyticsReports[index], capturedAt))
   const engagementSnapshots = missingEngagementProperties.map((property, index) => createEngagementSnapshot(property, engagementReports[index], capturedAt))
 
   return {
     ...invoice,
-    analyticsSnapshots: [...(Array.isArray(invoice.analyticsSnapshots) ? invoice.analyticsSnapshots : []), ...analyticsSnapshots],
+    analyticsSnapshots: mergeSnapshotsByProperty(invoice.analyticsSnapshots, analyticsSnapshots),
     engagementSnapshots: [...(Array.isArray(invoice.engagementSnapshots) ? invoice.engagementSnapshots : []), ...engagementSnapshots],
   }
 }
@@ -247,8 +329,13 @@ async function emailInvoicePdf(invoiceId) {
 
 exports.createInvoicePdfDownload = createInvoicePdfDownload
 exports.emailInvoicePdf = emailInvoicePdf
+exports.ensureInvoiceAnalyticsSnapshots = ensureInvoiceAnalyticsSnapshots
 exports._test = {
   createAnalyticsSnapshot,
   createEngagementSnapshot,
+  getAnalyticsPropertiesToRefresh,
   getMissingSnapshotProperties,
+  hasPositiveAnalyticsSnapshotMetrics,
+  mergeSnapshotsByProperty,
+  snapshotMatchesDateRange,
 }

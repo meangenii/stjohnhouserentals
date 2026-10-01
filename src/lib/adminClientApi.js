@@ -61,8 +61,9 @@ export async function deleteAdminClientPayment(id, options = {}) {
   return deleteJson('/admin/clients/payments', { ...options, body: { id } })
 }
 
-export async function listAdminClientInvoices(clientId, options = {}) {
-  const payload = await getJson(`/admin/clients/${encodeURIComponent(clientId)}/invoices`, options)
+export async function listAdminClientInvoices(clientId, { propertySlug, ...options } = {}) {
+  const query = propertySlug ? `?propertySlug=${encodeURIComponent(propertySlug)}` : ''
+  const payload = await getJson(`/admin/clients/${encodeURIComponent(clientId)}/invoices${query}`, options)
   return Array.isArray(payload?.invoices) ? payload.invoices : []
 }
 

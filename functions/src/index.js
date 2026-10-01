@@ -13,7 +13,7 @@ const {
 } = require('./backupAdminRepository')
 const { archiveClient, getClient, importClientsFromProperties, listClients, saveClient } = require('./clientRepository')
 const { deletePayment, listPaymentsForClient, recordPayment } = require('./paymentRepository')
-const { createInvoicePdfDownload, emailInvoicePdf } = require('./invoiceDeliveryRepository')
+const { createInvoicePdfDownload, emailInvoicePdf, ensureInvoiceAnalyticsSnapshots } = require('./invoiceDeliveryRepository')
 const {
   createInvoice,
   deleteInvoice,
@@ -270,6 +270,37 @@ function sendError(response, error, path) {
     message: 'An unexpected error occurred. Please try again shortly.',
     path,
   })
+}
+
+function analyticsSnapshotMatchesDateRange(snapshot, dateRange) {
+  const report = snapshot?.report ?? snapshot
+  const expectedStartDate = String(dateRange?.startDate ?? '').trim()
+  const expectedEndDate = String(dateRange?.endDate ?? '').trim()
+  const snapshotStartDate = String(report?.dateRange?.startDate ?? '').trim()
+  const snapshotEndDate = String(report?.dateRange?.endDate ?? '').trim()
+
+  return Boolean(expectedStartDate && expectedEndDate && snapshotStartDate === expectedStartDate && snapshotEndDate === expectedEndDate)
+}
+
+function hasPositiveAnalyticsSnapshotMetrics(snapshot) {
+  const report = snapshot?.report ?? snapshot
+  const metrics = report?.metrics ?? {}
+
+  return ['views', 'activeUsers', 'sessions'].some((key) => {
+    const value = Number(metrics?.[key])
+    return Number.isFinite(value) && value > 0
+  })
+}
+
+function shouldUseProvidedAnalyticsSnapshot(snapshot, propertySlug, analyticsDateRange) {
+  const report = snapshot?.report ?? snapshot
+
+  return (
+    String(snapshot?.propertySlug ?? '').trim() === propertySlug
+    && report?.status === 'ready'
+    && analyticsSnapshotMatchesDateRange(snapshot, analyticsDateRange)
+    && hasPositiveAnalyticsSnapshotMetrics(snapshot)
+  )
 }
 
 function getSeoRequestPathname(request) {
@@ -1070,11 +1101,37 @@ async function handleSiteApiRequest(request, response, { serviceName, databaseId
     if (request.method === 'GET' && /^admin\/clients\/[^/]+\/invoices$/.test(path)) {
       await requireAdminUser(request)
       const clientId = decodeURIComponent(path.split('/')[2])
+      const propertySlug = String(request.query?.propertySlug ?? '').trim()
+      const invoices = await listInvoicesForClient(clientId, propertySlug)
+      const propertySlugs = Array.from(
+        new Set(
+          invoices
+            .flatMap((invoice) => (Array.isArray(invoice?.propertySlugs) ? invoice.propertySlugs : []))
+            .map((slug) => String(slug ?? '').trim())
+            .filter(Boolean),
+        ),
+      )
+      const properties = propertySlugs.length > 0 ? await getAdminPropertiesBySlug(propertySlugs) : []
+      const propertiesBySlug = new Map(
+        properties
+          .filter(Boolean)
+          .map((property) => [String(property.slug ?? '').trim(), property])
+          .filter(([slug]) => slug),
+      )
+      const invoicesWithAnalytics = await Promise.all(
+        invoices.map((invoice) => {
+          const invoiceProperties = (Array.isArray(invoice?.propertySlugs) ? invoice.propertySlugs : [])
+            .map((slug) => propertiesBySlug.get(String(slug ?? '').trim()))
+            .filter(Boolean)
+
+          return ensureInvoiceAnalyticsSnapshots(invoice, invoiceProperties)
+        }),
+      )
 
       response.json({
         source: 'firestore',
         checkedAt: new Date().toISOString(),
-        invoices: await listInvoicesForClient(clientId),
+        invoices: invoicesWithAnalytics,
       })
       return
     }
@@ -1137,14 +1194,16 @@ async function handleSiteApiRequest(request, response, { serviceName, databaseId
           .filter(([slug]) => slug),
       )
       const fetchedAnalyticsReports = await Promise.all(
-        properties.map((property) =>
-          providedAnalyticsBySlug.has(property.slug)
+        properties.map((property) => {
+          const providedSnapshot = providedAnalyticsBySlug.get(property.slug)
+
+          return shouldUseProvidedAnalyticsSnapshot(providedSnapshot, property.slug, analyticsDateRange)
             ? null
-            : getPropertyAnalyticsReport(property, analyticsDateRange),
-        ),
+            : getPropertyAnalyticsReport(property, analyticsDateRange)
+        }),
       )
       const analyticsSnapshots = properties.map((property, index) => (
-        providedAnalyticsBySlug.get(property.slug) || {
+        shouldUseProvidedAnalyticsSnapshot(providedAnalyticsBySlug.get(property.slug), property.slug, analyticsDateRange) ? providedAnalyticsBySlug.get(property.slug) : {
           propertySlug: property.slug,
           propertyName: property.name,
           capturedAt,

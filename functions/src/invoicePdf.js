@@ -84,14 +84,22 @@ function formatInvoiceStatValue(value) {
   return normalized
 }
 
-function formatInvoiceStatNumber(value) {
+function formatInvoiceStatNumber(value, { zeroIsAvailable = false } = {}) {
+  if (value == null || String(value).trim() === '') return 'N/A'
   const number = Number(value)
-  return Number.isFinite(number) && number > 0 ? new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(number) : 'N/A'
+  return Number.isFinite(number) && (number > 0 || (zeroIsAvailable && number === 0))
+    ? new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(number)
+    : 'N/A'
 }
 
 function hasPositiveInvoiceStatNumber(value) {
   const number = Number(value)
   return Number.isFinite(number) && number > 0
+}
+
+function analyticsSnapshotHasPositiveMetrics(snapshot) {
+  const metrics = snapshot?.metrics ?? {}
+  return ['views', 'activeUsers', 'sessions'].some((key) => hasPositiveInvoiceStatNumber(metrics?.[key]))
 }
 
 function formatInvoiceStatPercent(value) {
@@ -174,6 +182,40 @@ function getInvoiceSnapshotForProperty(snapshots, propertySlug) {
   return normalizedSnapshots.length === 1 ? normalizedSnapshots[0] : null
 }
 
+function isFirstBillingInvoice(invoice, property) {
+  const serviceStartDate = normalizeDateOnly(invoice?.serviceStartDate)
+  const subscriptionStartDate = normalizeDateOnly(property?.subscriptionStartAt)
+
+  return Boolean(serviceStartDate && subscriptionStartDate && serviceStartDate === subscriptionStartDate)
+}
+
+function getAnalyticsCoverageNote(snapshot) {
+  const availability = snapshot?.dataAvailability ?? null
+  const startDate = normalizeDateOnly(availability?.dataStartDate)
+  const endDate = normalizeDateOnly(availability?.dataEndDate)
+
+  if (availability?.status !== 'partial' || !startDate || !endDate) {
+    return ''
+  }
+
+  return `Google Analytics data available for ${formatInvoiceDate(startDate)} - ${formatInvoiceDate(endDate)}.`
+}
+
+function getInvoiceAnalyticsPresentation(invoice, property, analyticsSnapshot) {
+  if (isFirstBillingInvoice(invoice, property)) {
+    return { show: false, note: '' }
+  }
+
+  if (analyticsSnapshot?.status !== 'ready' || !analyticsSnapshotHasPositiveMetrics(analyticsSnapshot)) {
+    return { show: false, note: '' }
+  }
+
+  return {
+    show: true,
+    note: getAnalyticsCoverageNote(analyticsSnapshot),
+  }
+}
+
 function writeText(doc, text, x, y, options = {}) {
   const {
     width,
@@ -248,25 +290,47 @@ function createSocialPlatformReports(posts) {
   }
 }
 
+const SOCIAL_MARKETING_STAT_KEYS = ['views', 'viewers', 'clicks', 'likes', 'comments', 'shares']
+
+function hasDisplayableSocialStats(row) {
+  return SOCIAL_MARKETING_STAT_KEYS.some((key) => {
+    const normalized = String(row?.[key] ?? '').trim()
+
+    if (!normalized || normalized.toUpperCase() === 'N/A') {
+      return false
+    }
+
+    const number = Number(normalized.replace(/,/g, ''))
+
+    return Number.isFinite(number) ? number > 0 : true
+  })
+}
+
+function getVisibleInvoicePlatformRows(rows) {
+  return rows.filter((row) => row.platform === 'Facebook' && hasDisplayableSocialStats(row))
+}
+
 function getSocialMarketingPlatformRows(report, socialPostSnapshot) {
   const posts = Array.isArray(socialPostSnapshot?.posts) ? socialPostSnapshot.posts : []
 
   if (posts.length > 0) {
     const platformReports = createSocialPlatformReports(posts)
-    return [
+    return getVisibleInvoicePlatformRows([
       { platform: 'Facebook', ...platformReports.facebook },
       { platform: 'Instagram', ...platformReports.instagram },
-    ]
+    ])
   }
 
   if (report?.facebook || report?.instagram) {
-    return [
+    return getVisibleInvoicePlatformRows([
       { platform: 'Facebook', ...(report.facebook || {}) },
       { platform: 'Instagram', ...(report.instagram || {}) },
-    ]
+    ])
   }
 
-  return []
+  return getVisibleInvoicePlatformRows([
+    { platform: 'Facebook', ...(report || {}) },
+  ])
 }
 
 function getInvoiceTableStartY(partyY, clientY, invoiceDateY) {
@@ -283,60 +347,60 @@ function renderSocialMarketingReport(doc, report, socialPostSnapshot, x, y, widt
   }
 
   const platformRows = getSocialMarketingPlatformRows(report, socialPostSnapshot)
-  let nextY = writeText(doc, 'Facebook and Instagram marketing.', x, y, { width, font: 'Helvetica-Bold', size: 9.5 }) + 2
-  nextY = writeText(doc, `Statistics "${report.dateLabel || 'Marketing Dates TBD'}":`, x, nextY, { width, size: 9 }) + 2
+  let nextY = y
 
-  if (platformRows.length > 0) {
-    platformRows.forEach((row) => {
-      nextY = writeText(
-        doc,
-        `${row.platform} stats: Views: ${formatInvoiceStatValue(row.views)} Viewers: ${formatInvoiceStatValue(row.viewers)} Clicks: ${formatInvoiceStatValue(row.clicks)} Likes: ${formatInvoiceStatValue(row.likes)} Comments: ${formatInvoiceStatValue(row.comments)} Shares: ${formatInvoiceStatValue(row.shares)}`,
-        x,
-        nextY,
-        { width, size: 9 },
-      ) + 3
-    })
-    return nextY + 1
-  }
+  platformRows.forEach((row) => {
+    nextY = writeText(
+      doc,
+      `${row.platform}: Views: ${formatInvoiceStatValue(row.views)} Viewers: ${formatInvoiceStatValue(row.viewers)} Clicks: ${formatInvoiceStatValue(row.clicks)} Likes: ${formatInvoiceStatValue(row.likes)} Comments: ${formatInvoiceStatValue(row.comments)} Shares: ${formatInvoiceStatValue(row.shares)}`,
+      x,
+      nextY,
+      { width, size: 9 },
+    ) + 3
+  })
 
-  nextY = writeText(doc, 'Combined Facebook and Instagram stats:', x, nextY, { width, size: 9 }) + 2
-  nextY = writeText(
-    doc,
-    `Views: ${formatInvoiceStatValue(report.views)} Viewers: ${formatInvoiceStatValue(report.viewers)} Clicks: ${formatInvoiceStatValue(report.clicks)}`,
-    x,
-    nextY,
-    { width, size: 9 },
-  ) + 2
-  nextY = writeText(
-    doc,
-    `Likes: ${formatInvoiceStatValue(report.likes)} Comments: ${formatInvoiceStatValue(report.comments)} Shares: ${formatInvoiceStatValue(report.shares)}`,
-    x,
-    nextY,
-    { width, size: 9 },
-  ) + 4
-
-  return nextY
+  return platformRows.length > 0 ? nextY + 1 : nextY
 }
 
-function renderWebsiteStatsReport(doc, analyticsSnapshot, engagementSnapshot, x, y, width) {
+function renderMarketingStatsHeader(doc, report, x, y, width) {
+  if (!report) {
+    return y
+  }
+
+  return writeText(doc, `Statistics "${report.dateLabel || 'Marketing Dates TBD'}":`, x, y, {
+    width,
+    font: 'Helvetica-Bold',
+    size: 9.5,
+  }) + 2
+}
+
+function renderWebsiteStatsReport(doc, { invoice, property, analyticsSnapshot, engagementSnapshot }, x, y, width) {
   const metrics = analyticsSnapshot?.metrics ?? {}
   const counts = engagementSnapshot?.counts ?? {}
-  const hasAnalytics = analyticsSnapshot?.status === 'ready'
+  const analyticsPresentation = getInvoiceAnalyticsPresentation(invoice, property, analyticsSnapshot)
   const hasEngagementActivity = [
     engagementSnapshot?.totalEvents,
     counts.siteLikes,
     counts.facebookShareClicks,
   ].some(hasPositiveInvoiceStatNumber)
+
+  if (!analyticsPresentation.show) {
+    return y
+  }
+
   let nextY = writeText(doc, 'Google Analytics website statistics.', x, y, { width, font: 'Helvetica-Bold', size: 9.5 }) + 2
+
+  if (analyticsPresentation.note) {
+    nextY = writeText(doc, analyticsPresentation.note, x, nextY, { width, size: 8.5 }) + 2
+  }
 
   nextY = writeText(
     doc,
-    `Views: ${hasAnalytics ? formatInvoiceStatNumber(metrics.views) : 'N/A'} Visitors: ${hasAnalytics ? formatInvoiceStatNumber(metrics.activeUsers) : 'N/A'} Sessions: ${hasAnalytics ? formatInvoiceStatNumber(metrics.sessions) : 'N/A'}`,
+    `Views: ${formatInvoiceStatNumber(metrics.views, { zeroIsAvailable: true })} Visitors: ${formatInvoiceStatNumber(metrics.activeUsers, { zeroIsAvailable: true })} Sessions: ${formatInvoiceStatNumber(metrics.sessions, { zeroIsAvailable: true })}`,
     x,
     nextY,
     { width, size: 9 },
   ) + 2
-  nextY = writeText(doc, `Engagement rate: ${hasAnalytics ? formatInvoiceStatPercent(metrics.engagementRate) : 'N/A'}`, x, nextY, { width, size: 9 }) + 2
 
   if (hasEngagementActivity) {
     nextY = writeText(
@@ -402,7 +466,14 @@ function renderInvoiceTable(doc, { invoice, properties }) {
       descY += 22
       descY = renderCellText(doc, propertyName, descX, descY, descWidth, { font: 'Helvetica-Bold' })
       descY = renderCellText(doc, propertyUrl, descX, descY, descWidth, { color: '#0000ee' })
-      descY = renderWebsiteStatsReport(doc, analyticsSnapshot, engagementSnapshot, descX, descY + 12, descWidth)
+      descY = renderMarketingStatsHeader(doc, socialMarketingReport, descX, descY + 12, descWidth)
+      descY = renderWebsiteStatsReport(
+        doc,
+        { invoice, property: rowProperty, analyticsSnapshot, engagementSnapshot },
+        descX,
+        descY + 5,
+        descWidth,
+      )
       descY = renderSocialMarketingReport(doc, socialMarketingReport, socialPostSnapshot, descX, descY + 12, descWidth)
     }
 
@@ -540,6 +611,7 @@ exports._test = {
   getInvoiceTableStartY,
   getSocialMarketingPlatformRows,
   getServicePeriod,
+  getInvoiceAnalyticsPresentation,
   hasPositiveInvoiceStatNumber,
   formatInvoiceStatNumber,
   formatInvoiceStatPercent,

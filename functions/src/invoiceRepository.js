@@ -139,6 +139,35 @@ function normalizeMetricValue(value) {
   return Number.isFinite(number) ? number : 0
 }
 
+function normalizeAnalyticsDataAvailability(value = {}) {
+  if (!value || typeof value !== 'object') {
+    return null
+  }
+
+  const status = ['full', 'partial', 'none'].includes(value.status) ? value.status : ''
+
+  return {
+    status,
+    hasData: value.hasData === true,
+    requestedStartDate: normalizeDateOnlyValue(value.requestedStartDate, { label: 'Analytics requested start date', strict: false }),
+    requestedEndDate: normalizeDateOnlyValue(value.requestedEndDate, { label: 'Analytics requested end date', strict: false }),
+    dataStartDate: normalizeDateOnlyValue(value.dataStartDate, { label: 'Analytics data start date', strict: false }),
+    dataEndDate: normalizeDateOnlyValue(value.dataEndDate, { label: 'Analytics data end date', strict: false }),
+    message: String(value.message ?? '').trim(),
+  }
+}
+
+function normalizeAnalyticsDailyRows(value) {
+  return (Array.isArray(value) ? value : [])
+    .map((row) => ({
+      date: normalizeDateOnlyValue(row?.date, { label: 'Analytics daily date', strict: false }),
+      views: normalizeMetricValue(row?.views),
+      activeUsers: normalizeMetricValue(row?.activeUsers),
+    }))
+    .filter((row) => row.date)
+    .slice(0, 400)
+}
+
 function normalizeMarketingStat(value) {
   return normalizeField(value || 'N/A', { label: 'Marketing statistic', maxLength: 40 }) || 'N/A'
 }
@@ -206,6 +235,10 @@ function normalizeAnalyticsSnapshot(snapshot = {}) {
     pagePaths: Array.isArray(report?.pagePaths)
       ? report.pagePaths.map((path) => String(path ?? '').trim()).filter(Boolean).slice(0, 10)
       : [],
+    pageTitles: Array.isArray(report?.pageTitles)
+      ? report.pageTitles.map((title) => String(title ?? '').trim()).filter(Boolean).slice(0, 10)
+      : [],
+    dataAvailability: normalizeAnalyticsDataAvailability(report?.dataAvailability),
     metrics: {
       views: normalizeMetricValue(metrics.views),
       activeUsers: normalizeMetricValue(metrics.activeUsers),
@@ -213,6 +246,7 @@ function normalizeAnalyticsSnapshot(snapshot = {}) {
       engagementRate: normalizeMetricValue(metrics.engagementRate),
       averageSessionDuration: normalizeMetricValue(metrics.averageSessionDuration),
     },
+    daily: normalizeAnalyticsDailyRows(report?.daily),
     sources: Array.isArray(report?.sources)
       ? report.sources.slice(0, 5).map((row) => ({
           sourceMedium: String(row?.sourceMedium ?? '').trim(),
@@ -491,8 +525,9 @@ async function reserveNextInvoiceNumber(transaction, counterRef, year) {
   return `${INVOICE_NUMBER_PREFIX}-${year}-${String(nextSequence).padStart(3, '0')}`
 }
 
-async function listInvoicesForClient(clientId) {
+async function listInvoicesForClient(clientId, propertySlug = '') {
   const normalizedClientId = String(clientId ?? '').trim()
+  const normalizedPropertySlug = String(propertySlug ?? '').trim()
 
   if (!normalizedClientId) {
     throw new HttpError(400, 'A client id is required.')
@@ -502,6 +537,7 @@ async function listInvoicesForClient(clientId) {
     const snapshot = await getDb().collection(INVOICE_COLLECTION).where('clientId', '==', normalizedClientId).get()
     return snapshot.docs
       .map((document) => normalizeStoredInvoiceRecord(document.id, document.data()))
+      .filter((invoice) => !normalizedPropertySlug || invoice.propertySlugs.includes(normalizedPropertySlug))
       .sort((a, b) => (a.issueDate < b.issueDate ? 1 : a.issueDate > b.issueDate ? -1 : 0))
   } catch (error) {
     if (isFirestoreUnavailableError(error)) {

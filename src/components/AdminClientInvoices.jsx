@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { getAdminIdToken } from '../lib/adminAuth'
+import { getAnnualInvoicePeriods, getAnnualServiceEndDate } from '../lib/invoicePeriods'
 import {
   createAdminClientInvoice,
   deleteAdminClientInvoice,
@@ -24,32 +25,10 @@ import {
 const INVOICE_STATUSES = ['draft', 'sent', 'paid', 'overdue', 'void']
 const DATE_ONLY_PATTERN = /^\d{4}-\d{2}-\d{2}$/
 const DEFAULT_ANNUAL_INVOICE_AMOUNT = '300'
-const ANNUAL_INVOICE_MONTH_COUNT = 12
 
 function getLocalDateOnly(date = new Date()) {
   const localDate = new Date(date.getTime() - date.getTimezoneOffset() * 60 * 1000)
   return localDate.toISOString().slice(0, 10)
-}
-
-function addDays(dateOnly, dayCount) {
-  const source = DATE_ONLY_PATTERN.test(String(dateOnly ?? '')) ? `${dateOnly}T12:00:00` : new Date()
-  const date = source instanceof Date ? source : new Date(source)
-  date.setDate(date.getDate() + dayCount)
-  return getLocalDateOnly(date)
-}
-
-function addMonths(dateOnly, monthCount) {
-  if (!DATE_ONLY_PATTERN.test(String(dateOnly ?? ''))) {
-    return ''
-  }
-
-  const date = new Date(`${dateOnly}T12:00:00`)
-  date.setMonth(date.getMonth() + monthCount)
-  return getLocalDateOnly(date)
-}
-
-function getAnnualServiceEndDate(startDate) {
-  return startDate ? addDays(addMonths(startDate, ANNUAL_INVOICE_MONTH_COUNT), -1) : ''
 }
 
 function getAnnualInvoiceAmount(property) {
@@ -58,46 +37,14 @@ function getAnnualInvoiceAmount(property) {
 }
 
 function getBillableServicePeriod(property) {
-  const renewalStartDate = normalizeDateOnly(property?.renewalDueAt)
-  const subscriptionStartDate = normalizeDateOnly(property?.subscriptionStartAt)
-  const serviceStartDate = renewalStartDate || subscriptionStartDate
-
-  return {
-    startDate: serviceStartDate,
-    endDate: getAnnualServiceEndDate(serviceStartDate),
-  }
-}
-
-function getMarketingStatsPeriod(property) {
-  const renewalStartDate = normalizeDateOnly(property?.renewalDueAt)
-  const subscriptionStartDate = normalizeDateOnly(property?.subscriptionStartAt)
-
-  if (renewalStartDate) {
-    const marketingStartDate = addMonths(renewalStartDate, -ANNUAL_INVOICE_MONTH_COUNT)
-
-    return {
-      startDate: marketingStartDate,
-      endDate: addDays(renewalStartDate, -1),
-    }
-  }
-
-  return {
-    startDate: subscriptionStartDate,
-    endDate: getAnnualServiceEndDate(subscriptionStartDate),
-  }
+  const { serviceStartDate, serviceEndDate } = getAnnualInvoicePeriods(property)
+  return { startDate: serviceStartDate, endDate: serviceEndDate }
 }
 
 function getDerivedInvoiceDates(property) {
-  const servicePeriod = getBillableServicePeriod(property)
-  const marketingStatsPeriod = getMarketingStatsPeriod(property)
-  const issueDate = getLocalDateOnly()
-
   return {
-    issueDate,
-    serviceStartDate: servicePeriod.startDate,
-    serviceEndDate: servicePeriod.endDate,
-    analyticsStartDate: marketingStatsPeriod.startDate,
-    analyticsEndDate: marketingStatsPeriod.endDate,
+    issueDate: getLocalDateOnly(),
+    ...getAnnualInvoicePeriods(property),
   }
 }
 
@@ -157,9 +104,12 @@ function formatInvoiceStatValue(value) {
   return normalized
 }
 
-function formatInvoiceStatNumber(value) {
+function formatInvoiceStatNumber(value, { zeroIsAvailable = false } = {}) {
+  if (value == null || String(value).trim() === '') return 'N/A'
   const number = Number(value)
-  return Number.isFinite(number) && number > 0 ? new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(number) : 'N/A'
+  return Number.isFinite(number) && (number > 0 || (zeroIsAvailable && number === 0))
+    ? new Intl.NumberFormat('en-US', { maximumFractionDigits: 0 }).format(number)
+    : 'N/A'
 }
 
 function hasPositiveInvoiceStatNumber(value) {
@@ -167,9 +117,9 @@ function hasPositiveInvoiceStatNumber(value) {
   return Number.isFinite(number) && number > 0
 }
 
-function formatInvoiceStatPercent(value) {
-  const number = Number(value)
-  return Number.isFinite(number) && number > 0 ? `${new Intl.NumberFormat('en-US', { maximumFractionDigits: 1 }).format(number * 100)}%` : 'N/A'
+function analyticsSnapshotHasPositiveMetrics(snapshot) {
+  const metrics = snapshot?.metrics ?? {}
+  return ['views', 'activeUsers', 'sessions'].some((key) => hasPositiveInvoiceStatNumber(metrics?.[key]))
 }
 
 function formatInvoiceCurrency(value) {
@@ -195,10 +145,11 @@ function downloadBlob(blob, filename) {
   link.href = downloadUrl
   link.download = filename
   link.rel = 'noopener'
+  link.style.display = 'none'
   document.body.append(link)
   link.click()
   link.remove()
-  window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 0)
+  window.setTimeout(() => URL.revokeObjectURL(downloadUrl), 60_000)
 }
 
 function getClientName(client) {
@@ -309,6 +260,40 @@ function getInvoiceSnapshotForProperty(snapshots, propertySlug) {
   return normalizedSnapshots.length === 1 ? normalizedSnapshots[0] : null
 }
 
+function isFirstBillingInvoice(invoice, property) {
+  const serviceStartDate = normalizeDateOnly(invoice?.serviceStartDate)
+  const subscriptionStartDate = normalizeDateOnly(property?.subscriptionStartAt)
+
+  return Boolean(serviceStartDate && subscriptionStartDate && serviceStartDate === subscriptionStartDate)
+}
+
+function getAnalyticsCoverageNote(snapshot) {
+  const availability = snapshot?.dataAvailability ?? null
+  const startDate = normalizeDateOnly(availability?.dataStartDate)
+  const endDate = normalizeDateOnly(availability?.dataEndDate)
+
+  if (availability?.status !== 'partial' || !startDate || !endDate) {
+    return ''
+  }
+
+  return `Google Analytics data available for ${formatInvoiceDate(startDate)} - ${formatInvoiceDate(endDate)}.`
+}
+
+function getInvoiceAnalyticsPresentation(invoice, property, analyticsSnapshot) {
+  if (isFirstBillingInvoice(invoice, property)) {
+    return { show: false, note: '' }
+  }
+
+  if (analyticsSnapshot?.status !== 'ready' || !analyticsSnapshotHasPositiveMetrics(analyticsSnapshot)) {
+    return { show: false, note: '' }
+  }
+
+  return {
+    show: true,
+    note: getAnalyticsCoverageNote(analyticsSnapshot),
+  }
+}
+
 function sumSocialPostMetric(posts, key) {
   const values = posts
     .map((post) => post?.[key])
@@ -378,27 +363,28 @@ function createSocialPostSnapshot(property, posts) {
   ]
 }
 
-function createAnalyticsSnapshot(property, report, reportPropertySlug = '') {
-  if (!property?.slug || report?.status !== 'ready') {
-    return []
-  }
-
-  if (reportPropertySlug && reportPropertySlug !== property.slug) {
-    return []
-  }
-
-  return [
-    {
-      propertySlug: property.slug,
-      propertyName: property.name || property.slug,
-      capturedAt: new Date().toISOString(),
-      report,
-    },
-  ]
-}
-
 function getSocialPlatformLabel(platform) {
   return platform === 'instagram' ? 'Instagram' : 'Facebook'
+}
+
+const SOCIAL_MARKETING_STAT_KEYS = ['views', 'viewers', 'clicks', 'likes', 'comments', 'shares']
+
+function hasDisplayableSocialStats(row) {
+  return SOCIAL_MARKETING_STAT_KEYS.some((key) => {
+    const normalized = String(row?.[key] ?? '').trim()
+
+    if (!normalized || normalized.toUpperCase() === 'N/A') {
+      return false
+    }
+
+    const number = Number(normalized.replace(/,/g, ''))
+
+    return Number.isFinite(number) ? number > 0 : true
+  })
+}
+
+function getVisibleInvoicePlatformRows(rows) {
+  return rows.filter((row) => row.platform === 'Facebook' && hasDisplayableSocialStats(row))
 }
 
 function getSocialMarketingPlatformRows(report, socialPostSnapshot) {
@@ -406,24 +392,38 @@ function getSocialMarketingPlatformRows(report, socialPostSnapshot) {
 
   if (posts.length > 0) {
     const platformReports = createSocialPlatformReports(posts)
-    return [
+    return getVisibleInvoicePlatformRows([
       { platform: 'Facebook', ...platformReports.facebook },
       { platform: 'Instagram', ...platformReports.instagram },
-    ]
+    ])
   }
 
   if (report?.facebook || report?.instagram) {
-    return [
+    return getVisibleInvoicePlatformRows([
       { platform: 'Facebook', ...(report.facebook || createSocialMarketingReport()) },
       { platform: 'Instagram', ...(report.instagram || createSocialMarketingReport()) },
-    ]
+    ])
   }
 
-  return []
+  return getVisibleInvoicePlatformRows([
+    { platform: 'Facebook', ...(report || createSocialMarketingReport()) },
+  ])
 }
 
 function formatPostDate(createdTime) {
   return formatDate(normalizeDateOnly(createdTime) || createdTime)
+}
+
+function InvoiceMarketingStatsHeader({ report }) {
+  if (!report) {
+    return null
+  }
+
+  return (
+    <div className="admin-client-invoice-marketing-period">
+      <strong>Statistics &quot;{report.dateLabel || 'Marketing Dates TBD'}&quot;:</strong>
+    </div>
+  )
 }
 
 function createInvoiceDraft(property) {
@@ -449,53 +449,47 @@ function InvoiceSocialMarketingReport({ report, socialPostSnapshot }) {
 
   const platformRows = getSocialMarketingPlatformRows(report, socialPostSnapshot)
 
+  if (platformRows.length === 0) {
+    return null
+  }
+
   return (
     <div className="admin-client-invoice-marketing-report">
-      <strong>Facebook and Instagram marketing.</strong>
-      <p>Statistics &quot;{report.dateLabel || 'Marketing Dates TBD'}&quot;:</p>
-      {platformRows.length > 0 ? platformRows.map((row) => (
+      {platformRows.map((row) => (
         <p key={row.platform}>
-          <strong>{row.platform} stats:</strong>{' '}
+          <strong>{row.platform}:</strong>{' '}
           Views: {formatInvoiceStatValue(row.views)} Viewers: {formatInvoiceStatValue(row.viewers)} Clicks:{' '}
           {formatInvoiceStatValue(row.clicks)} Likes: {formatInvoiceStatValue(row.likes)} Comments:{' '}
           {formatInvoiceStatValue(row.comments)} Shares: {formatInvoiceStatValue(row.shares)}
         </p>
-      )) : (
-        <>
-          <p>Combined Facebook and Instagram stats:</p>
-          <p>
-            Views: {formatInvoiceStatValue(report.views)} Viewers: {formatInvoiceStatValue(report.viewers)} Clicks:{' '}
-            {formatInvoiceStatValue(report.clicks)}
-          </p>
-          <p>
-            Likes: {formatInvoiceStatValue(report.likes)} Comments: {formatInvoiceStatValue(report.comments)} Shares:{' '}
-            {formatInvoiceStatValue(report.shares)}
-          </p>
-        </>
-      )}
+      ))}
     </div>
   )
 }
 
-function InvoiceWebsiteStatsReport({ analyticsSnapshot, engagementSnapshot }) {
+function InvoiceWebsiteStatsReport({ analyticsSnapshot, engagementSnapshot, invoice, property }) {
   const metrics = analyticsSnapshot?.metrics ?? {}
   const counts = engagementSnapshot?.counts ?? {}
-  const hasAnalytics = analyticsSnapshot?.status === 'ready'
+  const analyticsPresentation = getInvoiceAnalyticsPresentation(invoice, property, analyticsSnapshot)
   const hasEngagementActivity = [
     engagementSnapshot?.totalEvents,
     counts.siteLikes,
     counts.facebookShareClicks,
   ].some(hasPositiveInvoiceStatNumber)
 
+  if (!analyticsPresentation.show) {
+    return null
+  }
+
   return (
     <div className="admin-client-invoice-marketing-report admin-client-invoice-website-report">
       <strong>Google Analytics website statistics.</strong>
+      {analyticsPresentation.note ? <p>{analyticsPresentation.note}</p> : null}
       <p>
-        Views: {hasAnalytics ? formatInvoiceStatNumber(metrics.views) : 'N/A'} Visitors:{' '}
-        {hasAnalytics ? formatInvoiceStatNumber(metrics.activeUsers) : 'N/A'} Sessions:{' '}
-        {hasAnalytics ? formatInvoiceStatNumber(metrics.sessions) : 'N/A'}
+        Views: {formatInvoiceStatNumber(metrics.views, { zeroIsAvailable: true })} Visitors:{' '}
+        {formatInvoiceStatNumber(metrics.activeUsers, { zeroIsAvailable: true })} Sessions:{' '}
+        {formatInvoiceStatNumber(metrics.sessions, { zeroIsAvailable: true })}
       </p>
-      <p>Engagement rate: {hasAnalytics ? formatInvoiceStatPercent(metrics.engagementRate) : 'N/A'}</p>
       {hasEngagementActivity ? (
         <p>
           On-site activity: {formatInvoiceStatNumber(engagementSnapshot.totalEvents)} total /{' '}
@@ -576,7 +570,7 @@ function SavedInvoice({
             disabled={isActionBusy || !canRefreshSocialMarketing}
             title={
               canRefreshSocialMarketing
-                ? 'Refresh Facebook and Instagram stats for this draft invoice.'
+                ? 'Refresh Facebook and Instagram metrics for this draft invoice.'
                 : 'Only draft invoices with a marketing stats period can refresh social stats.'
             }
             type="button"
@@ -684,7 +678,13 @@ function SavedInvoice({
                         <>
                           <strong>{propertyName}</strong>
                           <a href={propertyUrl}>{propertyUrl}</a>
-                          <InvoiceWebsiteStatsReport analyticsSnapshot={rowAnalyticsSnapshot} engagementSnapshot={rowEngagementSnapshot} />
+                          <InvoiceMarketingStatsHeader report={socialMarketingReport} />
+                          <InvoiceWebsiteStatsReport
+                            analyticsSnapshot={rowAnalyticsSnapshot}
+                            engagementSnapshot={rowEngagementSnapshot}
+                            invoice={invoice}
+                            property={rowProperty}
+                          />
                           <InvoiceSocialMarketingReport report={socialMarketingReport} socialPostSnapshot={rowSocialPostSnapshot} />
                         </>
                       ) : null}
@@ -736,8 +736,6 @@ function SavedInvoice({
 export function AdminClientInvoices({
   authUser,
   client,
-  selectedPropertyAnalyticsReport,
-  selectedPropertyAnalyticsSlug = '',
   properties,
   selectedPropertySlug,
   onSelectedPropertySlugChange,
@@ -756,6 +754,7 @@ export function AdminClientInvoices({
   const createInvoiceRequestIdRef = useRef(0)
   const autoSocialLookupKeyRef = useRef('')
   const socialMarketingRequestIdRef = useRef(0)
+  const printFallbackTimerRef = useRef(null)
   const propertyKey = properties.map((property) => property.slug).join('|')
   const selectedPropertyListingFeeAmount = selectedProperty?.listingFeeAmount
   const selectedPropertyPath = selectedProperty?.path
@@ -818,6 +817,12 @@ export function AdminClientInvoices({
       return undefined
     }
 
+    if (!selectedProperty?.slug) {
+      setInvoiceState({ state: 'ready', invoices: [], message: '' })
+      setExpandedInvoiceId('')
+      return undefined
+    }
+
     let cancelled = false
 
     async function loadInvoices() {
@@ -831,7 +836,10 @@ export function AdminClientInvoices({
           throw new Error('Sign in to view invoices.')
         }
 
-        const invoices = await listAdminClientInvoices(client.id, { authToken })
+        const invoices = await listAdminClientInvoices(client.id, {
+          authToken,
+          propertySlug: selectedProperty?.slug,
+        })
 
         if (!cancelled) {
           setInvoiceState({ state: 'ready', invoices, message: '' })
@@ -849,7 +857,7 @@ export function AdminClientInvoices({
 
     loadInvoices()
     return () => { cancelled = true }
-  }, [authUser?.uid, client?.id])
+  }, [authUser?.uid, client?.id, selectedProperty?.slug])
 
   useEffect(() => {
     if (expandedInvoiceId && !invoiceState.invoices.some((invoice) => invoice.id === expandedInvoiceId)) {
@@ -859,6 +867,11 @@ export function AdminClientInvoices({
 
   useEffect(() => {
     function finishPrinting() {
+      if (printFallbackTimerRef.current) {
+        window.clearTimeout(printFallbackTimerRef.current)
+        printFallbackTimerRef.current = null
+      }
+
       document.body.classList.remove('admin-invoice-printing')
       setPrintInvoiceId('')
     }
@@ -866,6 +879,10 @@ export function AdminClientInvoices({
     window.addEventListener('afterprint', finishPrinting)
     return () => {
       window.removeEventListener('afterprint', finishPrinting)
+      if (printFallbackTimerRef.current) {
+        window.clearTimeout(printFallbackTimerRef.current)
+        printFallbackTimerRef.current = null
+      }
       document.body.classList.remove('admin-invoice-printing')
     }
   }, [])
@@ -1067,7 +1084,6 @@ export function AdminClientInvoices({
           analyticsStartDate: subscriptionDates.analyticsStartDate,
           analyticsEndDate: subscriptionDates.analyticsEndDate,
           lineItems: [lineItem],
-          analyticsSnapshots: createAnalyticsSnapshot(invoiceProperty, selectedPropertyAnalyticsReport, selectedPropertyAnalyticsSlug),
           socialMarketingReport: syncSocialMarketingReportDateLabel(draft.socialMarketingReport, subscriptionDates),
           socialPostSnapshots: createSocialPostSnapshot(invoiceProperty, socialMarketingState.posts),
         },
@@ -1121,10 +1137,22 @@ export function AdminClientInvoices({
   }
 
   function handlePrint(invoiceId) {
+    if (printFallbackTimerRef.current) {
+      window.clearTimeout(printFallbackTimerRef.current)
+      printFallbackTimerRef.current = null
+    }
+
     setExpandedInvoiceId(invoiceId)
     setPrintInvoiceId(invoiceId)
     document.body.classList.add('admin-invoice-printing')
-    window.requestAnimationFrame(() => window.requestAnimationFrame(() => window.print()))
+    window.requestAnimationFrame(() => window.requestAnimationFrame(() => {
+      window.print()
+      printFallbackTimerRef.current = window.setTimeout(() => {
+        document.body.classList.remove('admin-invoice-printing')
+        setPrintInvoiceId('')
+        printFallbackTimerRef.current = null
+      }, 2_000)
+    }))
   }
 
   function handleToggleInvoice(invoiceId) {

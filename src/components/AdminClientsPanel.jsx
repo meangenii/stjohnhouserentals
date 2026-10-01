@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import { AdminClientInvoices } from './AdminClientInvoices'
 import { getAdminIdToken } from '../lib/adminAuth'
+import { getAnnualInvoicePeriods } from '../lib/invoicePeriods'
 import {
   archiveAdminClient,
   getAdminPropertyAnalytics,
@@ -128,38 +129,12 @@ function normalizeDateOnlyValue(value) {
   return /^\d{4}-\d{2}-\d{2}$/.test(normalized) ? normalized : ''
 }
 
-function addDays(dateOnly, dayCount) {
-  const source = /^\d{4}-\d{2}-\d{2}$/.test(String(dateOnly ?? '')) ? `${dateOnly}T12:00:00` : new Date()
-  const date = source instanceof Date ? source : new Date(source)
-  date.setDate(date.getDate() + dayCount)
-  const localDate = new Date(date.getTime() - date.getTimezoneOffset() * 60 * 1000)
-  return localDate.toISOString().slice(0, 10)
-}
-
-function addMonths(dateOnly, monthCount) {
-  if (!normalizeDateOnlyValue(dateOnly)) {
-    return ''
-  }
-
-  const date = new Date(`${dateOnly}T12:00:00`)
-  date.setMonth(date.getMonth() + monthCount)
-  const localDate = new Date(date.getTime() - date.getTimezoneOffset() * 60 * 1000)
-  return localDate.toISOString().slice(0, 10)
-}
-
-function getAnnualServiceEndDate(startDate) {
-  return startDate ? addDays(addMonths(startDate, 12), -1) : ''
-}
-
 function getBillableServicePeriod(property, draft = {}) {
-  const renewalStartDate = normalizeDateOnlyValue(property?.renewalDueAt)
-  const subscriptionStartDate = normalizeDateOnlyValue(draft?.subscriptionStartAt) || normalizeDateOnlyValue(property?.subscriptionStartAt)
-  const serviceStartDate = renewalStartDate || subscriptionStartDate
-
-  return {
-    startDate: serviceStartDate,
-    endDate: getAnnualServiceEndDate(serviceStartDate),
-  }
+  const { serviceStartDate, serviceEndDate } = getAnnualInvoicePeriods({
+    ...property,
+    subscriptionStartAt: draft.subscriptionStartAt ?? property?.subscriptionStartAt,
+  })
+  return { startDate: serviceStartDate, endDate: serviceEndDate }
 }
 
 function formatDate(dateOnly) {
@@ -227,6 +202,14 @@ function formatGaDate(value) {
   return source
 }
 
+function reportHasPositiveAnalyticsMetrics(report) {
+  const metrics = report?.metrics ?? {}
+  return ['views', 'activeUsers', 'sessions'].some((key) => {
+    const value = Number(metrics?.[key])
+    return Number.isFinite(value) && value > 0
+  })
+}
+
 function getAnalyticsMessage(report) {
   if (!report) {
     return ''
@@ -247,18 +230,28 @@ function PropertyAnalyticsPanel({ analyticsState, property }) {
   const report = analyticsState.report
   const message = analyticsState.state === 'error' ? analyticsState.message : getAnalyticsMessage(report)
   const metrics = report?.metrics ?? {}
-  const dailyRows = Array.isArray(report?.daily) ? report.daily.slice(0, 7) : []
+  const dailyRows = Array.isArray(report?.daily) ? report.daily.slice(-7).reverse() : []
   const sourceRows = Array.isArray(report?.sources) ? report.sources.slice(0, 5) : []
   const propertyUrl = getPropertyUrl(property)
+  const displayDateRange = report?.dateRange
+  const hasAnalyticsData = reportHasPositiveAnalyticsMetrics(report)
+  const analyticsDateRangeLabel = displayDateRange?.startDate && displayDateRange?.endDate
+    ? `${formatDate(displayDateRange.startDate)} - ${formatDate(displayDateRange.endDate)}`
+    : ''
 
   return (
     <section className="admin-client-analytics" aria-label={property?.name ? `${property.name} analytics` : 'Property analytics'} aria-live="polite">
       {propertyUrl ? <p className="admin-client-path"><a href={propertyUrl}>{propertyUrl}</a></p> : null}
+      {analyticsDateRangeLabel ? <p className="admin-note">Google Analytics: {analyticsDateRangeLabel}</p> : null}
 
       {analyticsState.state === 'loading' ? <p className="admin-empty">Loading analytics...</p> : null}
       {message && analyticsState.state !== 'loading' ? <p className="admin-note">{message}</p> : null}
 
-      {analyticsState.state === 'ready' && report?.status === 'ready' ? (
+      {analyticsState.state === 'ready' && report?.status === 'ready' && !hasAnalyticsData ? (
+        <p className="admin-empty">No Google Analytics data found for this property in the selected billing period.</p>
+      ) : null}
+
+      {analyticsState.state === 'ready' && report?.status === 'ready' && hasAnalyticsData ? (
         <>
           <div className="admin-client-metric-grid">
             <div className="admin-client-metric">
@@ -589,6 +582,7 @@ export function AdminClientsPanel({ authUser, initialClientId = '', initialPrope
   )
   const linkedPropertySlugs = linkedProperties.map((property) => property.slug).join('|')
   const selectedProperty = linkedProperties.find((property) => property.slug === selectedPropertySlug) ?? null
+  const { analyticsStartDate, analyticsEndDate } = getAnnualInvoicePeriods(selectedProperty)
   const hasPropertyBillingChanges = selectedProperty ? isPropertyBillingDraftChanged(propertyBillingDraft, selectedProperty) : false
   const selectedClientRenewalCount = selectedClient ? renewalCountByClientId.get(selectedClient.id) ?? 0 : 0
 
@@ -625,6 +619,11 @@ export function AdminClientsPanel({ authUser, initialClientId = '', initialPrope
       return undefined
     }
 
+    if (!analyticsStartDate || !analyticsEndDate) {
+      setPropertyAnalyticsState({ state: 'error', message: 'Set and save a subscription start date to view annual statistics.', report: null })
+      return undefined
+    }
+
     let cancelled = false
 
     async function loadPropertyAnalytics() {
@@ -637,7 +636,11 @@ export function AdminClientsPanel({ authUser, initialClientId = '', initialPrope
           throw new Error('Sign in to view analytics.')
         }
 
-        const report = await getAdminPropertyAnalytics(selectedProperty.slug, { authToken })
+        const report = await getAdminPropertyAnalytics(selectedProperty.slug, {
+          authToken,
+          startDate: analyticsStartDate,
+          endDate: analyticsEndDate,
+        })
 
         if (!cancelled) {
           setPropertyAnalyticsState({ state: 'ready', message: '', report })
@@ -658,7 +661,7 @@ export function AdminClientsPanel({ authUser, initialClientId = '', initialPrope
     return () => {
       cancelled = true
     }
-  }, [authUser?.uid, selectedProperty?.slug])
+  }, [authUser?.uid, selectedProperty?.slug, analyticsStartDate, analyticsEndDate])
 
   function handleSelectClient(client) {
     setSelectedClientId(client.id)
@@ -992,15 +995,16 @@ export function AdminClientsPanel({ authUser, initialClientId = '', initialPrope
                     onChange={handlePropertyBillingFieldChange}
                     onSave={handleSavePropertyBilling}
                   />
-                  <PropertyAnalyticsPanel analyticsState={propertyAnalyticsState} property={selectedProperty} />
+                  <PropertyAnalyticsPanel
+                    analyticsState={propertyAnalyticsState}
+                    property={selectedProperty}
+                  />
                 </div>
               </div>
 
               <AdminClientInvoices
                 authUser={authUser}
                 client={selectedClient}
-                selectedPropertyAnalyticsReport={propertyAnalyticsState.state === 'ready' ? propertyAnalyticsState.report : null}
-                selectedPropertyAnalyticsSlug={propertyAnalyticsState.state === 'ready' ? selectedProperty?.slug : ''}
                 properties={linkedProperties}
                 selectedPropertySlug={selectedPropertySlug}
                 onSelectedPropertySlugChange={setSelectedPropertySlug}

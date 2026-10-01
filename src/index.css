@@ -7638,10 +7638,18 @@ button.admin-auth-badge {
   text-decoration: underline;
 }
 
+.admin-client-invoice-marketing-period {
+  margin-top: 0.9rem;
+}
+
 .admin-client-invoice-marketing-report {
   display: grid;
   gap: 0.2rem;
   margin-top: 0.9rem;
+}
+
+.admin-client-invoice-marketing-period + .admin-client-invoice-website-report {
+  margin-top: 0.45rem;
 }
 
 .admin-client-invoice-marketing-report p {
