@@ -1326,7 +1326,7 @@ export const siteShellContent = {
     primaryNav: primaryNavItems,
     legalNav: legalNavItems,
     copyright: 'Copyright 2026 St John Houses Rentals',
-    designCredit: 'Develement by Johnny Luce',
+    designCredit: 'Developed by <a href="https://johnnyluce.com">Johnny Luce</a>',
   },
 }
 
