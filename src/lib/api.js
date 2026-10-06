@@ -146,7 +146,7 @@ export async function postJson(path, body, options) {
   return requestJson(path, { ...options, method: 'POST', body })
 }
 
-export async function deleteJson(path, options) {
+export async function deleteJson(path, options = {}) {
   return requestJson(path, { ...options, method: 'DELETE' })
 }
 

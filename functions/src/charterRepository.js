@@ -63,6 +63,50 @@ function normalizeExternalLinks(links) {
     : []
 }
 
+function normalizeCharterSortOrder(value) {
+  const numberValue = Number(value)
+  return Number.isFinite(numberValue) ? numberValue : 0
+}
+
+function createRouteSlugCandidate(value = '') {
+  return String(value ?? '')
+    .toLowerCase()
+    .replace(/&/g, ' and ')
+    .replace(/['\u2019]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .replace(/-{2,}/g, '-')
+}
+
+function normalizeWebsiteHref(value) {
+  const website = String(value ?? '').trim()
+
+  if (!website) {
+    return ''
+  }
+
+  if (/^(https?:)?\/\//i.test(website) || /^(mailto|tel):/i.test(website)) {
+    return website
+  }
+
+  return `https://${website}`
+}
+
+function formatPhoneNumber(phone) {
+  const normalizedPhone = String(phone ?? '').trim().replace(/^tel:/i, '')
+  const digitsOnly = normalizedPhone.replace(/\D+/g, '')
+
+  if (digitsOnly.length === 10) {
+    return `${digitsOnly.slice(0, 3)}-${digitsOnly.slice(3, 6)}-${digitsOnly.slice(6)}`
+  }
+
+  if (digitsOnly.length === 11 && digitsOnly.startsWith('1')) {
+    return `1-${digitsOnly.slice(1, 4)}-${digitsOnly.slice(4, 7)}-${digitsOnly.slice(7)}`
+  }
+
+  return normalizedPhone.replace(/[()]/g, '').replace(/\s{2,}/g, ' ').trim()
+}
+
 function normalizeCharterRecord(record) {
   if (!record?.slug || !record?.name) {
     return null
@@ -76,10 +120,11 @@ function normalizeCharterRecord(record) {
     path: String(record.path ?? `/charter-boat-rentals/${record.slug}`).trim(),
     name: String(record.name).trim(),
     active: record.active !== false,
+    sortOrder: normalizeCharterSortOrder(record.sortOrder),
     shortDescription: String(record.shortDescription ?? '').trim(),
-    phoneNumber: String(record.phoneNumber ?? '').trim(),
+    phoneNumber: formatPhoneNumber(record.phoneNumber),
     email: String(record.email ?? '').trim(),
-    website: String(record.website ?? '').trim(),
+    website: normalizeWebsiteHref(record.website),
     heroImage: normalizeImageAsset(record.heroImage),
     pageTitle: String(record.pageTitle ?? '').trim(),
     contentHtml: String(record.contentHtml ?? '').trim(),
@@ -95,7 +140,7 @@ function normalizeStoredCharterEnvelope(record, documentId = '') {
     (Object.prototype.hasOwnProperty.call(record, 'draft') || Object.prototype.hasOwnProperty.call(record, 'published'))
 
   const draftSource = hasEnvelope ? record.draft ?? null : record
-  const publishedSource = hasEnvelope ? record.published ?? draftSource ?? null : record
+  const publishedSource = hasEnvelope ? record.published ?? null : record
 
   return {
     draft: draftSource ? normalizeCharterRecord({ ...draftSource, id: draftSource.id ?? documentId }) : null,
@@ -134,6 +179,7 @@ function buildCharterViewFromStoredRecord(record, documentId = '', { mode = 'pub
     charter.publication = buildCharterPublicationState(envelope)
   } else {
     charter.active = selectedRecord.active !== false && envelope.draft?.active !== false
+    charter.sortOrder = envelope.draft ? envelope.draft.sortOrder : selectedRecord.sortOrder
     delete charter.adminOriginalSlug
     delete charter.publication
     delete charter.updatedAt
@@ -149,6 +195,7 @@ function buildCharterCatalogFromStoredDocuments(documents, { mode = 'public' } =
   const charters = documents
     .map((document) => buildCharterViewFromStoredRecord(document.data, document.id, { mode }))
     .filter(Boolean)
+  charters.sort((left, right) => left.sortOrder - right.sortOrder)
   const index = new Map()
 
   charters.forEach((charter) => {
@@ -175,11 +222,11 @@ function paragraphListToHtml(values) {
 }
 
 function buildCharterRecordFromAdminDraft(draft, originalSlug = '') {
-  const slug = String(draft?.slug ?? '').trim()
   const name = String(draft?.name ?? '').trim()
+  const slug = createRouteSlugCandidate(String(draft?.slug ?? '').trim() || name)
 
   if (!slug || !name) {
-    throw new Error('Invalid charter data: name and slug are required.')
+    throw new HttpError(400, 'Charter name and URL path are required before saving a draft.')
   }
 
   assertStorageImagesInValue(draft, `Charter ${name || slug} image`)
@@ -189,14 +236,14 @@ function buildCharterRecordFromAdminDraft(draft, originalSlug = '') {
     ? draft.contentParagraphs.map((paragraph) => String(paragraph).trim()).filter(Boolean)
     : []
   const email = String(draft?.email ?? '').trim()
-  const website = String(draft?.website ?? '').trim()
-  const phoneNumber = String(draft?.phoneNumber ?? '').trim()
+  const website = normalizeWebsiteHref(draft?.website)
+  const phoneNumber = formatPhoneNumber(draft?.phoneNumber)
   const externalLinks = []
 
   if (email) {
     externalLinks.push({
       href: `mailto:${email}`,
-      label: 'Email charter',
+      label: email,
       isMailto: true,
       isPhone: false,
       isInternal: false,
@@ -206,7 +253,7 @@ function buildCharterRecordFromAdminDraft(draft, originalSlug = '') {
   if (phoneNumber) {
     externalLinks.push({
       href: `tel:${phoneNumber.replace(/[^\d+]/g, '')}`,
-      label: 'Call charter',
+      label: phoneNumber,
       isMailto: false,
       isPhone: true,
       isInternal: false,
@@ -216,7 +263,7 @@ function buildCharterRecordFromAdminDraft(draft, originalSlug = '') {
   if (website) {
     externalLinks.push({
       href: website,
-      label: 'Visit website',
+      label: website,
       isMailto: false,
       isPhone: false,
       isInternal: false,
@@ -230,6 +277,7 @@ function buildCharterRecordFromAdminDraft(draft, originalSlug = '') {
     path: `/charter-boat-rentals/${slug}`,
     name,
     active: draft?.active !== false,
+    sortOrder: normalizeCharterSortOrder(draft?.sortOrder),
     shortDescription: String(draft?.shortDescription ?? '').trim(),
     phoneNumber,
     email,
@@ -522,6 +570,41 @@ exports.publishCharterRecord = async function publishCharterRecord(originalSlug,
 
   const savedSnapshot = await collectionRef.doc(documentId).get()
   return cloneData(buildCharterViewFromStoredRecord(savedSnapshot.data(), documentId, { mode: 'admin' }))
+}
+
+exports.deleteCharterRecord = async function deleteCharterRecord(originalSlug, adminUser, expectedUpdatedAt = null) {
+  await syncSeedChartersToFirestore({ replace: false, actor: 'auto-seed' })
+
+  const documentId = String(originalSlug ?? '').trim()
+
+  if (!documentId) {
+    throw new HttpError(400, 'Charter identifier is required to delete.')
+  }
+
+  const db = getDb()
+  const collectionRef = db.collection(CHARTER_COLLECTION)
+  const docRef = collectionRef.doc(documentId)
+
+  await db.runTransaction(async (transaction) => {
+    const currentSnapshot = await transaction.get(docRef)
+
+    if (!currentSnapshot.exists) {
+      throw new HttpError(404, 'Charter draft not found.')
+    }
+
+    const currentData = currentSnapshot.data()
+    assertExpectedUpdatedAtMatches(currentData.updatedAt, expectedUpdatedAt, () =>
+      createCharterConflictError(currentData, currentSnapshot.id),
+    )
+
+    transaction.delete(docRef)
+  })
+
+  return {
+    deleted: true,
+    deletedBy: adminUser.email || adminUser.uid,
+    slug: documentId,
+  }
 }
 
 exports.resetCharterRecordsToSeed = async function resetCharterRecordsToSeed() {

@@ -101,3 +101,56 @@ export async function getAdminIdToken(forceRefresh = false) {
 
   return user.getIdToken(forceRefresh)
 }
+
+export async function waitForAdminIdToken({ forceRefresh = false, timeoutMs = 5000 } = {}) {
+  const auth = getAdminAuth()
+
+  if (!auth) {
+    return ''
+  }
+
+  if (auth.currentUser && isAdminEmail(auth.currentUser.email)) {
+    return auth.currentUser.getIdToken(forceRefresh)
+  }
+
+  return new Promise((resolve) => {
+    let settled = false
+    let unsubscribe = () => {}
+    const timeoutId = window.setTimeout(() => {
+      if (settled) {
+        return
+      }
+
+      settled = true
+      unsubscribe()
+      resolve('')
+    }, timeoutMs)
+
+    unsubscribe = onAuthStateChanged(auth, async (user) => {
+      if (settled) {
+        return
+      }
+
+      if (!user) {
+        settled = true
+        window.clearTimeout(timeoutId)
+        unsubscribe()
+        resolve('')
+        return
+      }
+
+      if (!isAdminEmail(user.email)) {
+        settled = true
+        window.clearTimeout(timeoutId)
+        unsubscribe()
+        resolve('')
+        return
+      }
+
+      settled = true
+      window.clearTimeout(timeoutId)
+      unsubscribe()
+      resolve(await user.getIdToken(forceRefresh))
+    })
+  })
+}

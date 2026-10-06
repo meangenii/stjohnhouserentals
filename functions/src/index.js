@@ -41,6 +41,7 @@ const {
 } = require('./socialPostRepository')
 const {
   getCharterBySlug,
+  deleteCharterRecord,
   listAllCharters,
   listCharters,
   publishCharterRecord,
@@ -1383,6 +1384,24 @@ async function handleSiteApiRequest(request, response, { serviceName, databaseId
         source: 'firestore',
         checkedAt: new Date().toISOString(),
         charter: publishedCharter,
+      })
+      return
+    }
+
+    const charterDeleteMatch = path.match(/^admin\/charters\/([^/]+)$/)
+
+    if (request.method === 'DELETE' && charterDeleteMatch && charterDeleteMatch[1] !== 'overrides') {
+      const adminUser = await requireAdminUser(request)
+      const result = await deleteCharterRecord(
+        decodeURIComponent(charterDeleteMatch[1]),
+        adminUser,
+        request.body?.expectedUpdatedAt ?? null,
+      )
+
+      response.json({
+        source: 'firestore',
+        checkedAt: new Date().toISOString(),
+        deletion: result,
       })
       return
     }

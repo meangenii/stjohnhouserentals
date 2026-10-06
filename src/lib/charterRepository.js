@@ -1,5 +1,5 @@
 import { deleteJson, getJson, postJson } from './api'
-import { buildPhoneHref } from './contactLinks'
+import { buildPhoneHref, formatPhoneNumber } from './contactLinks'
 import { getRouteSlugVariants } from './routeSlug'
 import { normalizeSiteHtml } from './normalizeSiteHtml'
 import { isApiBackedSiteContentSource } from './siteContentRepository'
@@ -69,6 +69,35 @@ function normalizePublicationState(publication) {
   }
 }
 
+function normalizeCharterSortOrder(value) {
+  const numberValue = Number(value)
+  return Number.isFinite(numberValue) ? numberValue : 0
+}
+
+function createRouteSlugCandidate(value = '') {
+  return String(value ?? '')
+    .toLowerCase()
+    .replace(/&/g, ' and ')
+    .replace(/['\u2019]/g, '')
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .replace(/-{2,}/g, '-')
+}
+
+function normalizeWebsiteHref(value) {
+  const website = String(value ?? '').trim()
+
+  if (!website) {
+    return ''
+  }
+
+  if (/^(https?:)?\/\//i.test(website) || /^(mailto|tel):/i.test(website)) {
+    return website
+  }
+
+  return `https://${website}`
+}
+
 function normalizeCharterRecord(record) {
   if (!record?.slug || !record?.name) {
     return null
@@ -81,10 +110,11 @@ function normalizeCharterRecord(record) {
     path: String(record.path ?? `/charter-boat-rentals/${record.slug}`).trim(),
     name: String(record.name).trim(),
     active: record.active !== false,
+    sortOrder: normalizeCharterSortOrder(record.sortOrder),
     shortDescription: String(record.shortDescription ?? '').trim(),
-    phoneNumber: String(record.phoneNumber ?? '').trim(),
+    phoneNumber: formatPhoneNumber(record.phoneNumber),
     email: String(record.email ?? '').trim(),
-    website: String(record.website ?? '').trim(),
+    website: normalizeWebsiteHref(record.website),
     heroImage: normalizeImageAsset(record.heroImage),
     pageTitle: String(record.pageTitle ?? '').trim(),
     contentHtml: String(record.contentHtml ?? '').trim(),
@@ -103,6 +133,7 @@ function buildCatalogFromPayload(payload) {
   const charters = Array.isArray(payload?.charters)
     ? payload.charters.map((charter) => normalizeCharterRecord(charter)).filter(Boolean)
     : []
+  charters.sort((left, right) => left.sortOrder - right.sortOrder)
   const index = new Map()
 
   charters.forEach((charter) => {
@@ -139,8 +170,8 @@ function paragraphListToHtml(values) {
 }
 
 function buildCharterRecordFromAdminDraft(draft, originalSlug = '') {
-  const slug = String(draft?.slug ?? '').trim()
   const name = String(draft?.name ?? '').trim()
+  const slug = createRouteSlugCandidate(String(draft?.slug ?? '').trim() || name)
 
   if (!slug || !name) {
     throw new Error('Invalid charter data: name and slug are required.')
@@ -151,14 +182,14 @@ function buildCharterRecordFromAdminDraft(draft, originalSlug = '') {
     ? draft.contentParagraphs.map((paragraph) => String(paragraph).trim()).filter(Boolean)
     : []
   const email = String(draft?.email ?? '').trim()
-  const website = String(draft?.website ?? '').trim()
-  const phoneNumber = String(draft?.phoneNumber ?? '').trim()
+  const website = normalizeWebsiteHref(draft?.website)
+  const phoneNumber = formatPhoneNumber(draft?.phoneNumber)
   const externalLinks = []
 
   if (email) {
     externalLinks.push({
       href: `mailto:${email}`,
-      label: 'Email charter',
+      label: email,
       isMailto: true,
       isPhone: false,
       isInternal: false,
@@ -168,7 +199,7 @@ function buildCharterRecordFromAdminDraft(draft, originalSlug = '') {
   if (phoneNumber) {
     externalLinks.push({
       href: buildPhoneHref(phoneNumber),
-      label: 'Call charter',
+      label: phoneNumber,
       isMailto: false,
       isPhone: true,
       isInternal: false,
@@ -178,7 +209,7 @@ function buildCharterRecordFromAdminDraft(draft, originalSlug = '') {
   if (website) {
     externalLinks.push({
       href: website,
-      label: 'Visit website',
+      label: website,
       isMailto: false,
       isPhone: false,
       isInternal: false,
@@ -192,6 +223,7 @@ function buildCharterRecordFromAdminDraft(draft, originalSlug = '') {
     path: `/charter-boat-rentals/${slug}`,
     name,
     active: draft?.active !== false,
+    sortOrder: normalizeCharterSortOrder(draft?.sortOrder),
     shortDescription: String(draft?.shortDescription ?? '').trim(),
     phoneNumber,
     email,
@@ -299,13 +331,14 @@ export async function listAllCharters(options = {}) {
   return cloneData(catalog.charters)
 }
 
-export async function getCharterBySlug(slug) {
-  const catalog = await loadCatalog()
+export async function getCharterBySlug(slug, options = {}) {
+  const includeAdminDrafts = Boolean(options.authToken)
+  const catalog = includeAdminDrafts ? await loadAdminRemoteCatalog(options) : await loadCatalog()
   const charter = getRouteSlugVariants(slug)
     .map((variant) => catalog.index.get(variant))
     .find(Boolean)
 
-  if (!charter || charter.active === false) {
+  if (!charter || (!includeAdminDrafts && charter.active === false)) {
     return null
   }
 
@@ -363,6 +396,29 @@ export async function publishAdminCharter(originalSlug, options = {}) {
   invalidateCharterCaches()
 
   return cloneData(normalizeCharterRecord(payload?.charter))
+}
+
+export async function deleteAdminCharter(originalSlug, options = {}) {
+  if (isMockCharterData()) {
+    const normalizedOriginalSlug = String(originalSlug ?? '').trim()
+    const catalog = await loadMockCatalog()
+    const charters = catalog.charters.filter((charter) => charter.slug !== normalizedOriginalSlug)
+
+    localStorage.setItem(MOCK_STORAGE_KEY, JSON.stringify({ charters }))
+    mockCatalog = buildCatalogFromPayload({ charters })
+    invalidateCharterCaches()
+    return
+  }
+
+  if (!isFirebaseCharterData()) {
+    throw new Error('Charter deletion is only available when VITE_CHARTER_DATA_SOURCE=mock or firebase.')
+  }
+
+  await deleteJson(`/admin/charters/${encodeURIComponent(String(originalSlug ?? '').trim())}`, {
+    ...options,
+    body: { expectedUpdatedAt: options.expectedUpdatedAt ?? null },
+  })
+  invalidateCharterCaches()
 }
 
 export async function resetAdminCharters(options = {}) {

@@ -17,6 +17,15 @@ function PreviewInput({ disabled, label, onChange, type = 'text', value, wide = 
   )
 }
 
+function PreviewTextArea({ disabled, label, onChange, rows = 4, value, wide = false }) {
+  return (
+    <PreviewField wide={wide}>
+      <span>{label}</span>
+      <textarea disabled={disabled} onChange={(event) => onChange(event.target.value)} rows={rows} value={value ?? ''} />
+    </PreviewField>
+  )
+}
+
 function PreviewRichText({ contentMode = 'inline', disabled, helperText = '', label, onChange, placeholder = '', value, wide = true }) {
   return (
     <div className={`admin-field admin-field--rich${wide ? ' admin-field--wide' : ''}`.trim()}>
@@ -73,11 +82,7 @@ export function AdminCharterEditorPreview({ charter, disabled = false, formState
           <div className="admin-charter-preview-hero">
             <img alt={heroImage?.alt || charter?.name || 'Charter boat image'} decoding="async" loading="lazy" src={heroImageUrl} />
           </div>
-        ) : (
-          <div className="admin-property-preview-banner admin-property-preview-banner--empty">
-            Add a hero image to preview this charter boat page.
-          </div>
-        )}
+        ) : null}
 
         <div className="admin-property-preview-body">
           <div className="admin-property-preview-title">
@@ -97,7 +102,7 @@ export function AdminCharterEditorPreview({ charter, disabled = false, formState
                     <strong>Visible when published</strong>
                   </div>
                 </label>
-                <PreviewRichText disabled={disabled} label="Short Description" onChange={(value) => onFieldChange('shortDescription', value)} value={formState.shortDescription} wide />
+                <PreviewTextArea disabled={disabled} label="Short Description" onChange={(value) => onFieldChange('shortDescription', value)} value={formState.shortDescription} wide />
               </div>
             }
             title="Listing Details"
@@ -116,9 +121,9 @@ export function AdminCharterEditorPreview({ charter, disabled = false, formState
             title="Contact Links"
           >
             <div className="admin-charter-preview-links">
-              {charter?.email ? <span className="admin-charter-preview-link">Email charter</span> : null}
-              {charter?.phoneNumber ? <span className="admin-charter-preview-link">Call charter</span> : null}
-              {charter?.website ? <span className="admin-charter-preview-link">Visit website</span> : null}
+              {charter?.email ? <span className="admin-charter-preview-link">{charter.email}</span> : null}
+              {charter?.phoneNumber ? <span className="admin-charter-preview-link">{charter.phoneNumber}</span> : null}
+              {charter?.website ? <span className="admin-charter-preview-link">{charter.website}</span> : null}
               {!charter?.email && !charter?.phoneNumber && !charter?.website ? <p className="admin-empty">Add at least one contact method to preview the action links.</p> : null}
             </div>
           </PreviewSection>

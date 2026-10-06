@@ -22,5 +22,5 @@ export function formatPhoneNumber(phone) {
     return `1-${digitsOnly.slice(1, 4)}-${digitsOnly.slice(4, 7)}-${digitsOnly.slice(7)}`
   }
 
-  return normalizedPhone
+  return normalizedPhone.replace(/[()]/g, '').replace(/\s{2,}/g, ' ').trim()
 }

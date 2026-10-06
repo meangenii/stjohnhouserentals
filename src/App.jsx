@@ -152,6 +152,10 @@ function getRouteTitle(pathname) {
     return 'Charter Boat'
   }
 
+  if (pathname.startsWith('/admin/charter-preview/')) {
+    return 'Charter Draft Preview'
+  }
+
   if (pathname.startsWith('/rental-properties/') || pathname.startsWith('/1bedroom/')) {
     return 'Rental Property'
   }
@@ -556,6 +560,20 @@ function AppRoutes() {
       <RouteErrorBoundary locationKey={location.pathname}>
         <Suspense fallback={<RouteLoadingFallback />}>
           <PropertyMapTestPage />
+        </Suspense>
+      </RouteErrorBoundary>
+    )
+  }
+
+  const charterPreviewSlug = getSingleSegmentAfterPrefix(location.pathname, '/admin/charter-preview')
+
+  if (charterPreviewSlug) {
+    return (
+      <RouteErrorBoundary locationKey={location.pathname}>
+        <Suspense fallback={<RouteLoadingFallback />}>
+          <main id="main-content">
+            {withRouteParams(<CharterBoatDetailPage />, { slug: charterPreviewSlug })}
+          </main>
         </Suspense>
       </RouteErrorBoundary>
     )

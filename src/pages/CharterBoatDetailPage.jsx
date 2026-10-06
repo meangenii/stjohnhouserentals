@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react'
-import { useNavigate, useParams } from '../lib/router'
+import { useLocation, useNavigate, useParams, useSearchParams } from '../lib/router'
 import { FacebookLikeShare } from '../components/FacebookLikeShare'
 import { RichTextValue } from '../components/RichTextValue'
 import { SiteLikeButton } from '../components/SiteLikeButton'
 import { SocialShareButtons } from '../components/SocialShareButtons'
+import { waitForAdminIdToken } from '../lib/adminAuth'
 import { DEFAULT_SITE_DESCRIPTION, useDocumentMeta } from '../lib/documentMeta'
 import { findInternalNavigationTarget } from '../lib/internalLinkNavigation'
 import { normalizeSiteHtml } from '../lib/normalizeSiteHtml'
@@ -11,9 +12,32 @@ import { getCharterBySlug } from '../lib/charterRepository'
 import { buildRemoteImageUrl } from '../lib/remoteImage'
 import { buildBreadcrumbJsonLd, buildCanonicalUrl, getCanonicalPath } from '../../shared/seoMetadata.js'
 
+function stripLinkProtocol(value) {
+  return String(value ?? '').trim().replace(/^mailto:/i, '').replace(/^tel:/i, '').replace(/^https?:\/\//i, '')
+}
+
+function getCharterContactActionLabel(action, charter) {
+  if (action?.isMailto) {
+    return stripLinkProtocol(charter?.email || action.href || action.label)
+  }
+
+  if (action?.isPhone) {
+    return stripLinkProtocol(charter?.phoneNumber || action.href || action.label)
+  }
+
+  if (!action?.isInternal) {
+    return stripLinkProtocol(charter?.website || action.href || action.label)
+  }
+
+  return String(action?.label ?? '').trim()
+}
+
 export function CharterBoatDetailPage() {
   const { slug = '' } = useParams()
+  const location = useLocation()
   const navigate = useNavigate()
+  const [searchParams] = useSearchParams()
+  const isAdminPreview = location.pathname.startsWith('/admin/charter-preview/') || searchParams.get('preview') === 'admin'
   const [state, setState] = useState({ status: 'loading' })
   const charter = state.status === 'ready' ? state.charter : null
   const documentTitle =
@@ -24,6 +48,15 @@ export function CharterBoatDetailPage() {
         : charter?.pageTitle || charter?.name || 'Charter Boat'
   const documentDescription = charter?.shortDescription || DEFAULT_SITE_DESCRIPTION
   const charterCanonicalPath = charter?.path || getCanonicalPath(`/charter-boat-rentals/${slug}`)
+  const contactActions = Array.isArray(charter?.externalLinks)
+    ? charter.externalLinks
+        .filter((link) => link?.href)
+        .map((link) => ({
+          ...link,
+          label: getCharterContactActionLabel(link, charter),
+        }))
+        .filter((link) => link.label)
+    : []
   const charterStructuredData = charter
     ? buildBreadcrumbJsonLd([
         { name: 'Home', path: '/' },
@@ -46,7 +79,21 @@ export function CharterBoatDetailPage() {
   useEffect(() => {
     let cancelled = false
 
-    getCharterBySlug(slug)
+    const loadCharter = async () => {
+      if (!isAdminPreview) {
+        return getCharterBySlug(slug)
+      }
+
+      const authToken = await waitForAdminIdToken()
+
+      if (!authToken) {
+        throw new Error('Sign in as an admin to preview unpublished charter drafts.')
+      }
+
+      return getCharterBySlug(slug, { authToken })
+    }
+
+    loadCharter()
       .then((charter) => {
         if (cancelled) {
           return
@@ -71,7 +118,7 @@ export function CharterBoatDetailPage() {
     return () => {
       cancelled = true
     }
-  }, [slug])
+  }, [isAdminPreview, slug])
 
   if (state.status === 'loading') {
     return (
@@ -114,22 +161,47 @@ export function CharterBoatDetailPage() {
         ) : null}
 
         <div className="social-engagement-row">
-          <SiteLikeButton itemId={charter.slug} itemType="charter" title={charter.name} />
-          <FacebookLikeShare
-            itemId={charter.slug}
-            itemType="charter"
-            title={charter.name}
-            url={buildCanonicalUrl(charterCanonicalPath)}
-          />
-          <SocialShareButtons
-            description={documentDescription}
-            imageUrl={charter.heroImage ? buildRemoteImageUrl(charter.heroImage, { width: 1200, height: 800 }) : ''}
-            itemId={charter.slug}
-            itemType="charter"
-            title={charter.name}
-            url={buildCanonicalUrl(charterCanonicalPath)}
-          />
+          {isAdminPreview ? <span className="admin-chip">Draft preview</span> : null}
+          {!isAdminPreview ? <SiteLikeButton itemId={charter.slug} itemType="charter" title={charter.name} /> : null}
+          {!isAdminPreview ? (
+            <FacebookLikeShare
+              itemId={charter.slug}
+              itemType="charter"
+              title={charter.name}
+              url={buildCanonicalUrl(charterCanonicalPath)}
+            />
+          ) : null}
+          {!isAdminPreview ? (
+            <SocialShareButtons
+              description={documentDescription}
+              imageUrl={charter.heroImage ? buildRemoteImageUrl(charter.heroImage, { width: 1200, height: 800 }) : ''}
+              itemId={charter.slug}
+              itemType="charter"
+              title={charter.name}
+              url={buildCanonicalUrl(charterCanonicalPath)}
+            />
+          ) : null}
         </div>
+
+        {contactActions.length > 0 ? (
+          <div className="property-contact-actions charter-contact-actions" aria-label={`${charter.name} contact links`}>
+            {contactActions.map((action, index) => {
+              const isExternal = !action.isMailto && !action.isPhone && !action.isInternal
+
+              return (
+                <a
+                  className={`button-link ${index === 0 ? 'button-link--primary' : 'button-link--secondary'} property-contact-button`.trim()}
+                  href={action.href}
+                  key={`${action.href}-${action.label}`}
+                  rel={isExternal ? 'noopener noreferrer' : undefined}
+                  target={isExternal ? '_blank' : undefined}
+                >
+                  {action.label}
+                </a>
+              )
+            })}
+          </div>
+        ) : null}
 
         {charter.contentHtml ? (
           <div

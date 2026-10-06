@@ -791,6 +791,26 @@ img {
   outline: none;
 }
 
+@media (max-width: 899px) {
+  .site-header {
+    z-index: 1100;
+  }
+
+  .masthead-nav,
+  .masthead-nav--open {
+    z-index: 1101;
+  }
+
+  .site-menu-button {
+    position: relative;
+    z-index: 1103;
+  }
+
+  .site-nav--primary {
+    z-index: 1102;
+  }
+}
+
 .home-page {
   background: #ffffff;
 }
@@ -4553,6 +4573,10 @@ button.rental-accommodations-card-badge {
   margin-top: 0.9rem;
 }
 
+.charter-contact-actions {
+  margin-bottom: 1.25rem;
+}
+
 .property-contact-button {
   width: auto;
   min-height: 2.35rem;
@@ -6810,6 +6834,143 @@ button.admin-auth-badge {
 
 .admin-selector-field {
   max-width: 42rem;
+}
+
+.admin-charter-editor-layout {
+  display: grid;
+  grid-template-columns: minmax(16rem, 20rem) minmax(0, 1fr);
+  gap: 1rem;
+  align-items: start;
+  margin-top: 0.95rem;
+}
+
+.admin-charter-editor-layout > .admin-editor,
+.admin-charter-editor-layout > .admin-selector-row {
+  margin-top: 0;
+}
+
+.admin-charter-order-panel {
+  position: sticky;
+  top: 1rem;
+}
+
+.admin-charter-order-panel .admin-selector-field {
+  max-width: none;
+}
+
+.admin-charter-order-list {
+  display: grid;
+  gap: 0.55rem;
+  margin: 0.85rem 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.admin-charter-order-item {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 0.65rem;
+  align-items: center;
+  padding: 0.45rem;
+  border: 1px solid #d8e6f2;
+  border-radius: 0.85rem;
+  background: #ffffff;
+}
+
+.admin-charter-order-item--active {
+  border-color: #7bb8dd;
+  box-shadow: 0 12px 24px rgba(34, 105, 255, 0.08);
+}
+
+.admin-charter-order-select {
+  min-width: 0;
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  gap: 0.6rem;
+  align-items: center;
+  padding: 0.35rem;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.admin-charter-order-select:disabled {
+  cursor: not-allowed;
+  opacity: 0.64;
+}
+
+.admin-charter-order-number {
+  display: inline-grid;
+  place-items: center;
+  width: 2rem;
+  height: 2rem;
+  border-radius: 999px;
+  background: #eef6fb;
+  color: var(--brand-navy);
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.admin-charter-order-copy {
+  min-width: 0;
+  display: grid;
+  gap: 0.1rem;
+}
+
+.admin-charter-order-copy strong {
+  overflow: hidden;
+  color: var(--brand-navy);
+  font-size: 0.95rem;
+  line-height: 1.2;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-charter-order-copy span {
+  color: var(--muted);
+  font-size: 0.78rem;
+  line-height: 1.25;
+  overflow-wrap: anywhere;
+}
+
+.admin-charter-visible-toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding: 0 0.35rem;
+  color: var(--muted);
+  font-size: 0.76rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.admin-charter-visible-toggle input {
+  width: 2.35rem;
+  height: 1.25rem;
+  flex: 0 0 auto;
+  accent-color: var(--brand-blue);
+}
+
+.admin-charter-order-status--hidden {
+  color: #8f4d1f;
+}
+
+.admin-charter-order-actions {
+  display: flex;
+  gap: 0.35rem;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.admin-charter-order-actions .admin-action {
+  min-width: 2.25rem;
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
 }
 
 .admin-property-list {
@@ -13882,6 +14043,7 @@ button.admin-auth-badge {
 }
 
 @media (max-width: 899px) {
+  .admin-charter-editor-layout,
   .admin-inquiry-layout,
   .admin-client-layout,
   .admin-client-related-grid,
@@ -13889,6 +14051,10 @@ button.admin-auth-badge {
   .admin-client-property-billing-grid,
   .admin-inquiry-meta-grid {
     grid-template-columns: 1fr;
+  }
+
+  .admin-charter-order-panel {
+    position: static;
   }
 
   .admin-client-invoice-fields,
@@ -14055,8 +14221,95 @@ button.admin-auth-badge {
   padding: 0;
 }
 
+.admin-social-platform-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.55rem;
+  height: 1.55rem;
+  border-radius: 999px;
+  flex: 0 0 auto;
+}
+
+.admin-social-platform-icon svg {
+  display: block;
+  width: 1rem;
+  height: 1rem;
+}
+
+.admin-social-platform-icon--facebook {
+  background: #1877f2;
+  color: #fff;
+}
+
+.admin-social-platform-icon--facebook svg {
+  fill: currentColor;
+}
+
+.admin-social-platform-icon--instagram {
+  background: linear-gradient(135deg, #f58529, #dd2a7b 52%, #515bd4);
+  color: #fff;
+}
+
+.admin-social-platform-icon--instagram svg {
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+}
+
 .admin-social-platform-disabled {
   opacity: 0.55;
+}
+
+.admin-social-media-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(8rem, 1fr));
+  gap: 0.7rem;
+  margin-top: 0.55rem;
+}
+
+.admin-social-media-tile {
+  display: grid;
+  grid-template-rows: minmax(0, 1fr) auto;
+  gap: 0.45rem;
+  min-height: 8.8rem;
+  padding: 0.45rem;
+  border: 1px solid #dbe8f2;
+  border-radius: 8px;
+  background: #fff;
+  color: var(--brand-navy);
+  font: inherit;
+  font-size: 0.78rem;
+  line-height: 1.2;
+  text-align: left;
+  cursor: pointer;
+}
+
+.admin-social-media-tile img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 6px;
+  object-fit: cover;
+  background: #eef3f7;
+}
+
+.admin-social-media-tile span {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-social-media-tile--none {
+  align-content: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.admin-social-media-tile--selected {
+  border-color: var(--brand-blue);
+  box-shadow: 0 0 0 2px rgba(34, 105, 255, 0.22);
 }
 
 .admin-social-post-list {
@@ -14074,6 +14327,12 @@ button.admin-auth-badge {
   border: 1px solid #dbe8f2;
   border-radius: 0.9rem;
   background: #ffffff;
+}
+
+.admin-social-post-card--hidden {
+  border-style: dashed;
+  background: #f8fafc;
+  opacity: 0.82;
 }
 
 .admin-social-post-thumbnail {
@@ -14106,6 +14365,20 @@ button.admin-auth-badge {
   display: flex;
   flex-wrap: wrap;
   gap: 0.5rem;
+}
+
+.admin-social-post-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.admin-social-include-hidden {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  color: #4b5563;
+  font-size: 0.82rem;
 }
 
 .admin-social-post-chip {

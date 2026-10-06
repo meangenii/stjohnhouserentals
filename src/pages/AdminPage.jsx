@@ -1,10 +1,10 @@
 import { useDeferredValue, useEffect, useMemo, useRef, useState } from 'react'
 import { Link } from '../lib/router'
-import { Eye, LayoutPanelTop, Plus, Redo2, RefreshCw, SlidersHorizontal, Trash2, Undo2 } from 'lucide-react'
+import { ArrowDown, ArrowUp, Eye, LayoutPanelTop, Plus, Redo2, RefreshCw, SlidersHorizontal, Trash2, Undo2 } from 'lucide-react'
 import { AdminAdvertiseInquiriesPanel } from '../components/AdminAdvertiseInquiriesPanel'
 import { AdminBackupManager } from '../components/AdminBackupManager'
 import { AdminClientsPanel } from '../components/AdminClientsPanel'
-import { AdminBackToSiteButton, AdminViewLiveButton } from '../components/AdminViewLiveButton'
+import { AdminBackToSiteButton } from '../components/AdminViewLiveButton'
 import { getAdminIdToken, observeAdminUser, signInAdminWithGoogle, signOutAdmin } from '../lib/adminAuth'
 import { AdminPageEditorCanvas, AdminPagePreview } from '../components/AdminPagePreview'
 import { AdminPreviewModeSplitButton } from '../components/AdminPreviewModeSplitButton'
@@ -23,6 +23,7 @@ import { AdminSiteShellEditor } from '../components/AdminSiteShellEditor'
 import { AdminSocialMediaPanel } from '../components/AdminSocialMediaPanel'
 import { AdminStyleEditor } from '../components/AdminStyleEditor'
 import {
+  deleteAdminCharter,
   isCharterEditingEnabled,
   isFirebaseCharterData,
   listAllCharters,
@@ -239,6 +240,7 @@ const DEFAULT_ADMIN_EDITOR_LOCATION = {
 }
 const STRUCTURED_PAGE_EDITOR_FORM_ID = 'admin-structured-page-editor-form'
 const PROPERTY_EDITOR_FORM_ID = 'admin-property-editor-form'
+const CHARTER_EDITOR_FORM_ID = 'admin-charter-editor-form'
 const ADMIN_EDITOR_TABS = new Set([
   'site-shell',
   'pages',
@@ -1127,12 +1129,13 @@ function htmlToText(html) {
     .trim()
 }
 
-function createEmptyCharterFormState() {
+function createEmptyCharterFormState(sortOrder = 0) {
   return {
     originalSlug: '',
     name: '',
     slug: '',
     active: true,
+    sortOrder,
     shortDescription: '',
     phoneNumber: '',
     email: '',
@@ -1149,6 +1152,7 @@ function createCharterFormState(charter) {
     name: repairSnapshotText(charter.name ?? ''),
     slug: charter.slug ?? '',
     active: charter.active !== false,
+    sortOrder: Number.isFinite(Number(charter.sortOrder)) ? Number(charter.sortOrder) : 0,
     shortDescription: repairSnapshotText(charter.shortDescription ?? ''),
     phoneNumber: repairSnapshotText(charter.phoneNumber ?? ''),
     email: repairSnapshotText(charter.email ?? ''),
@@ -1164,6 +1168,7 @@ function buildCharterDraft(formState) {
     name: repairSnapshotText(formState.name).trim(),
     slug: repairSnapshotText(formState.slug).trim(),
     active: formState.active,
+    sortOrder: Number.isFinite(Number(formState.sortOrder)) ? Number(formState.sortOrder) : 0,
     shortDescription: repairSnapshotText(formState.shortDescription).trim(),
     phoneNumber: repairSnapshotText(formState.phoneNumber).trim(),
     email: repairSnapshotText(formState.email).trim(),
@@ -1199,7 +1204,8 @@ function formatPropertySelectorLabel(property) {
 
 function formatCharterSelectorLabel(charter) {
   const name = repairSnapshotText(charter?.name || 'Untitled charter')
-  return `${name} | ${charter?.active !== false ? 'Active' : 'Hidden'}`
+  const position = Number.isFinite(Number(charter?.sortOrder)) ? `Order ${Number(charter.sortOrder) + 1}` : ''
+  return [name, charter?.active !== false ? 'Active' : 'Hidden', position].filter(Boolean).join(' | ')
 }
 
 function AdminSectionSelect({ activeTab, onChange }) {
@@ -1679,7 +1685,7 @@ export function AdminPage() {
         setCharterWorkspaceState({ status: 'ready', charters })
 
         if (preferredCharterMode === 'create') {
-          const nextFormState = createEmptyCharterFormState()
+          const nextFormState = createEmptyCharterFormState(charters.length)
           setCharterEditorState({ mode: 'create', activeSlug: '' })
           setCharterFormState(nextFormState)
           setSavedCharterFormState(nextFormState)
@@ -2604,7 +2610,7 @@ export function AdminPage() {
 
   function openCreateCharterForm() {
     charterEditorSessionRef.current += 1
-    const nextFormState = createEmptyCharterFormState()
+    const nextFormState = createEmptyCharterFormState(charterWorkspaceState.charters.length)
     setCharterEditorState({ mode: 'create', activeSlug: '' })
     setCharterFormState(nextFormState)
     setSavedCharterFormState(nextFormState)
@@ -2623,7 +2629,29 @@ export function AdminPage() {
   }
 
   function updateCharterFormState(field, value) {
-    setCharterFormState((current) => ({ ...current, [field]: value }))
+    setCharterFormState((currentState) => {
+      if (field === 'slug') {
+        return {
+          ...currentState,
+          slug: createRouteSlugCandidate(value),
+        }
+      }
+
+      if (field === 'name' && charterEditorState.mode === 'create') {
+        const previousGeneratedSlug = createRouteSlugCandidate(currentState.name)
+        const currentSlug = String(currentState.slug ?? '').trim()
+        const nextGeneratedSlug = createRouteSlugCandidate(value)
+        const shouldRefreshSlug = !currentSlug || currentSlug === previousGeneratedSlug
+
+        return {
+          ...currentState,
+          name: value,
+          slug: shouldRefreshSlug ? nextGeneratedSlug : currentState.slug,
+        }
+      }
+
+      return { ...currentState, [field]: value }
+    })
   }
 
   async function handleCharterSubmit(event) {
@@ -2667,7 +2695,7 @@ export function AdminPage() {
       setCharterFeedback(
         charterEditorState.mode === 'create'
           ? charterUsesFirebase
-            ? `Added ${saved.name} to Firebase-backed charter content.`
+            ? `Created a draft for ${saved.name}. Publish the draft to make the charter page live.`
             : `Added ${saved.name} to the browser-local charter catalog.`
           : `Saved changes to ${saved.name}.`,
       )
@@ -2733,6 +2761,67 @@ export function AdminPage() {
     }
   }
 
+  async function handleDeleteCharter() {
+    if (charterActionBusy || charterEditorState.mode !== 'edit') {
+      return
+    }
+
+    const originalSlug = String(charterFormState.originalSlug || charterEditorState.activeSlug || '').trim()
+    const charterName = repairSnapshotText(charterFormState.name || originalSlug || 'this charter')
+
+    if (!originalSlug) {
+      setCharterSaveStatus('error')
+      setCharterFeedback('Select a saved charter before deleting.')
+      return
+    }
+
+    if (!window.confirm(`Delete "${charterName}"? This removes the saved draft and any published version.`)) {
+      return
+    }
+
+    try {
+      setCharterSaveStatus('saving')
+      setCharterConflict(null)
+      const requestOptions = charterUsesFirebase
+        ? { ...(await getAdminRequestOptions()), expectedUpdatedAt: charterPublication?.savedAt ?? null }
+        : {}
+
+      await deleteAdminCharter(originalSlug, requestOptions)
+      const charters = await listAllCharters(charterUsesFirebase ? requestOptions : {})
+      const nextCharter = charters[0] ?? null
+      setCharterWorkspaceState({ status: 'ready', charters })
+
+      charterEditorSessionRef.current += 1
+
+      if (nextCharter) {
+        const nextFormState = createCharterFormState(nextCharter)
+        setCharterEditorState({ mode: 'edit', activeSlug: nextCharter.slug })
+        setCharterFormState(nextFormState)
+        setSavedCharterFormState(nextFormState)
+        setCharterPublication(nextCharter.publication ?? null)
+      } else {
+        const nextFormState = createEmptyCharterFormState()
+        setCharterEditorState({ mode: 'create', activeSlug: '' })
+        setCharterFormState(nextFormState)
+        setSavedCharterFormState(nextFormState)
+        setCharterPublication(null)
+      }
+
+      setCharterFeedback(`Deleted ${charterName}.`)
+      setCharterSaveStatus('idle')
+    } catch (error) {
+      setCharterSaveStatus('error')
+
+      if (error?.status === 409 && error?.payload?.latest) {
+        setCharterConflict(error.payload.latest)
+        setCharterFeedback('Someone else saved changes to this charter since you loaded it. Load the latest version before deleting.')
+        return
+      }
+
+      setCharterFeedback(error instanceof Error ? error.message : 'Unable to delete charter.')
+    }
+  }
+
   function handleDiscardCharterChanges() {
     if (!charterDirty) {
       return
@@ -2751,6 +2840,143 @@ export function AdminPage() {
     setCharterFormState(nextFormState)
     setCharterSaveStatus('idle')
     setCharterFeedback(charterEditorState.mode === 'create' ? 'Cleared the unsaved charter draft.' : 'Restored the last saved charter draft.')
+  }
+
+  async function handleMoveCharter(charterSlug, direction) {
+    if (charterActionBusy) {
+      return
+    }
+
+    if (!confirmDiscardCharterChangesIfNeeded()) {
+      return
+    }
+
+    const currentIndex = charterWorkspaceState.charters.findIndex((charter) => charter.slug === charterSlug)
+    const nextIndex = currentIndex + direction
+
+    if (currentIndex < 0 || nextIndex < 0 || nextIndex >= charterWorkspaceState.charters.length) {
+      return
+    }
+
+    const reorderedCharters = [...charterWorkspaceState.charters]
+    const [movedCharter] = reorderedCharters.splice(currentIndex, 1)
+    reorderedCharters.splice(nextIndex, 0, movedCharter)
+
+    try {
+      setCharterSaveStatus('saving')
+      setCharterConflict(null)
+
+      const baseRequestOptions = charterUsesFirebase ? await getAdminRequestOptions() : {}
+      let latestMovedCharter = null
+
+      for (const [sortOrder, charter] of reorderedCharters.entries()) {
+        if (Number(charter.sortOrder) === sortOrder) {
+          continue
+        }
+
+        const requestOptions = charterUsesFirebase
+          ? { ...baseRequestOptions, expectedUpdatedAt: charter.publication?.savedAt ?? null }
+          : {}
+        const savedCharter = await saveAdminCharter(
+          buildCharterDraft({
+            ...createCharterFormState(charter),
+            sortOrder,
+          }),
+          charter.adminOriginalSlug || charter.slug,
+          requestOptions,
+        )
+
+        if (savedCharter.slug === charterEditorState.activeSlug) {
+          latestMovedCharter = savedCharter
+        }
+      }
+
+      const refreshRequestOptions = charterUsesFirebase ? baseRequestOptions : {}
+      const charters = await listAllCharters(refreshRequestOptions)
+      setCharterWorkspaceState({ status: 'ready', charters })
+
+      const activeCharter =
+        latestMovedCharter ?? charters.find((charter) => charter.slug === charterEditorState.activeSlug) ?? null
+
+      if (activeCharter && charterEditorState.mode === 'edit') {
+        const nextFormState = createCharterFormState(activeCharter)
+        setCharterFormState(nextFormState)
+        setSavedCharterFormState(nextFormState)
+        setCharterPublication(activeCharter.publication ?? null)
+      }
+
+      setCharterFeedback('Updated the charter order. Publish changed charter drafts when you are ready for the live site to match.')
+      setCharterSaveStatus('idle')
+    } catch (error) {
+      setCharterSaveStatus('error')
+
+      if (error?.status === 409 && error?.payload?.latest) {
+        setCharterConflict(error.payload.latest)
+        setCharterFeedback('Someone else saved changes to a charter in this list. Load the latest version and try the reorder again.')
+        return
+      }
+
+      setCharterFeedback(error instanceof Error ? error.message : 'Unable to update charter order.')
+    }
+  }
+
+  async function handleSetCharterActive(charterSlug, active) {
+    if (charterActionBusy) {
+      return
+    }
+
+    if (!confirmDiscardCharterChangesIfNeeded()) {
+      return
+    }
+
+    const charter = charterWorkspaceState.charters.find((entry) => entry.slug === charterSlug)
+
+    if (!charter || (charter.active !== false) === active) {
+      return
+    }
+
+    try {
+      setCharterSaveStatus('saving')
+      setCharterConflict(null)
+
+      const requestOptions = charterUsesFirebase
+        ? { ...(await getAdminRequestOptions()), expectedUpdatedAt: charter.publication?.savedAt ?? null }
+        : {}
+      const savedCharter = await saveAdminCharter(
+        buildCharterDraft({
+          ...createCharterFormState(charter),
+          active,
+        }),
+        charter.adminOriginalSlug || charter.slug,
+        requestOptions,
+      )
+      const charters = await listAllCharters(charterUsesFirebase ? requestOptions : {})
+      setCharterWorkspaceState({ status: 'ready', charters })
+
+      if (charterEditorState.mode === 'edit' && charterEditorState.activeSlug === savedCharter.slug) {
+        const nextFormState = createCharterFormState(savedCharter)
+        setCharterFormState(nextFormState)
+        setSavedCharterFormState(nextFormState)
+        setCharterPublication(savedCharter.publication ?? null)
+      }
+
+      setCharterFeedback(
+        active
+          ? `${savedCharter.name} is set to show on the charter page when published.`
+          : `${savedCharter.name} is set to stay hidden from the charter page when published.`,
+      )
+      setCharterSaveStatus('idle')
+    } catch (error) {
+      setCharterSaveStatus('error')
+
+      if (error?.status === 409 && error?.payload?.latest) {
+        setCharterConflict(error.payload.latest)
+        setCharterFeedback('Someone else saved changes to this charter since you loaded it. Load the latest version to continue.')
+        return
+      }
+
+      setCharterFeedback(error instanceof Error ? error.message : 'Unable to update charter visibility.')
+    }
   }
 
   async function handleSelectStructuredPage(page) {
@@ -3565,6 +3791,15 @@ export function AdminPage() {
     charterEditingEnabled && (!charterUsesFirebase || Boolean(authState.user)) && charterLock.isReady
   const charterActionBusy = charterSaveStatus === 'saving' || charterSaveStatus === 'publishing'
   const charterHasPendingPublication = hasPendingPublication(charterPublication)
+  const charterPublishVisible = charterUsesFirebase && charterEditorState.mode === 'edit' && charterHasPendingPublication
+  const charterPublishEnabled = charterPublishVisible && charterSaveEnabled && !charterDirty && !charterActionBusy
+  const charterViewLiveVisible =
+    charterEditorState.mode === 'edit' &&
+    Boolean(charterEditorState.activeSlug)
+  const charterViewPath =
+    charterViewLiveVisible && charterUsesFirebase && !charterPublication?.publishedAt
+      ? `/admin/charter-preview/${charterEditorState.activeSlug}?preview=admin`
+      : `/charter-boat-rentals/${charterEditorState.activeSlug}`
   const charterPreviewModel = buildCharterPreviewModel(charterFormState)
   const siteContentDraftEditingEnabled = siteContentEditingEnabled
   const siteContentSaveEnabled = siteContentEditingEnabled && Boolean(authState.user)
@@ -3907,6 +4142,63 @@ export function AdminPage() {
                   ) : null}
                 </div>
               </>
+            ) : null}
+
+            {activeTab === 'charters' ? (
+              <div className="admin-page-editor-heading-save-actions">
+                {charterEditorState.mode === 'edit' && charterEditorState.activeSlug ? (
+                  <EditorIconButton
+                    disabled={!charterSaveEnabled || charterActionBusy}
+                    icon={Trash2}
+                    label={charterSaveStatus === 'saving' ? 'Deleting charter' : 'Delete charter'}
+                    tone="danger"
+                    onClick={handleDeleteCharter}
+                  />
+                ) : null}
+
+                {charterViewLiveVisible ? (
+                  <Link
+                    className="button-link button-link--ghost admin-action"
+                    to={charterViewPath}
+                    onClick={(event) => {
+                      if (!confirmLivePageNavigation()) {
+                        event.preventDefault()
+                      }
+                    }}
+                  >
+                    {charterUsesFirebase && !charterPublication?.publishedAt ? 'View draft' : 'View on site'}
+                  </Link>
+                ) : null}
+
+                {charterDirty ? (
+                  <button className="button-link button-link--ghost admin-action" disabled={charterActionBusy} type="button" onClick={handleDiscardCharterChanges}>
+                    Reset
+                  </button>
+                ) : null}
+
+                {charterPublishVisible ? (
+                  <button
+                    className="button-link button-link--secondary admin-submit"
+                    disabled={!charterPublishEnabled}
+                    title={charterDirty ? 'Save the draft before publishing it live.' : 'Publish the saved draft live.'}
+                    type="button"
+                    onClick={handlePublishCharter}
+                  >
+                    {charterSaveStatus === 'publishing' ? 'Publishing...' : 'Publish draft'}
+                  </button>
+                ) : null}
+
+                {charterDirty || charterSaveStatus === 'saving' ? (
+                  <button
+                    className="button-link button-link--primary admin-submit"
+                    disabled={!charterSaveEnabled || charterActionBusy}
+                    form={CHARTER_EDITOR_FORM_ID}
+                    type="submit"
+                  >
+                    {charterSaveStatus === 'saving' ? 'Saving...' : charterEditorState.mode === 'create' ? 'Create draft' : 'Save draft'}
+                  </button>
+                ) : null}
+              </div>
             ) : null}
 
             {requiresAdminSignIn ? (
@@ -4376,7 +4668,7 @@ export function AdminPage() {
           ) : null}
 
           {activeTab === 'charters' ? (
-            <section className="admin-panel">
+            <section className="admin-panel admin-panel--charters">
               <div className="admin-panel-header">
                 <div>
                   <h2>Charter Editor</h2>
@@ -4402,8 +4694,9 @@ export function AdminPage() {
                 <p className="admin-empty">No charters available yet. Start with a new draft.</p>
               ) : null}
 
+              <div className="admin-charter-editor-layout">
               {charterWorkspaceState.status === 'ready' ? (
-                <div className="admin-selector-row">
+                <div className="admin-selector-row admin-charter-order-panel">
                   <label className="admin-field admin-selector-field">
                     <span>Charter</span>
                     <select
@@ -4420,6 +4713,72 @@ export function AdminPage() {
                       ))}
                     </select>
                   </label>
+                  {charterWorkspaceState.charters.length > 0 ? (
+                    <ol className="admin-charter-order-list" aria-label="Charter display order">
+                      {charterWorkspaceState.charters.map((charter, index) => {
+                        const isActive = charterEditorState.mode === 'edit' && charterEditorState.activeSlug === charter.slug
+
+                        return (
+                          <li className={`admin-charter-order-item${isActive ? ' admin-charter-order-item--active' : ''}`} key={charter.slug}>
+                            <button
+                              aria-current={isActive ? 'true' : undefined}
+                              className="admin-charter-order-select"
+                              disabled={charterActionBusy}
+                              type="button"
+                              onClick={() => {
+                                if (!confirmDiscardCharterChangesIfNeeded()) {
+                                  return
+                                }
+
+                                openEditCharterForm(charter)
+                              }}
+                            >
+                              <span className="admin-charter-order-number">{index + 1}</span>
+                              <span className="admin-charter-order-copy">
+                                <strong>{repairSnapshotText(charter.name || 'Untitled charter')}</strong>
+                                <span className={charter.active !== false ? 'admin-charter-order-status' : 'admin-charter-order-status admin-charter-order-status--hidden'}>
+                                  {charter.active !== false ? 'Active' : 'Hidden'}
+                                  {lockBadgeSuffix('charter', charter.adminOriginalSlug || charter.slug)}
+                                </span>
+                              </span>
+                            </button>
+                            <label className="admin-charter-visible-toggle">
+                              <input
+                                aria-label={`${charter.active !== false ? 'Hide' : 'Show'} ${repairSnapshotText(charter.name || 'charter')} on charter page`}
+                                checked={charter.active !== false}
+                                disabled={charterActionBusy}
+                                type="checkbox"
+                                onChange={(event) => handleSetCharterActive(charter.slug, event.target.checked)}
+                              />
+                              <span>{charter.active !== false ? 'Shown' : 'Hidden'}</span>
+                            </label>
+                            <div className="admin-charter-order-actions" aria-label={`Reorder ${repairSnapshotText(charter.name || 'charter')}`}>
+                              <button
+                                aria-label={`Move ${repairSnapshotText(charter.name || 'charter')} up`}
+                                className="button-link button-link--ghost admin-action"
+                                disabled={charterActionBusy || index === 0}
+                                title="Move up"
+                                type="button"
+                                onClick={() => handleMoveCharter(charter.slug, -1)}
+                              >
+                                <ArrowUp aria-hidden="true" size={16} />
+                              </button>
+                              <button
+                                aria-label={`Move ${repairSnapshotText(charter.name || 'charter')} down`}
+                                className="button-link button-link--ghost admin-action"
+                                disabled={charterActionBusy || index === charterWorkspaceState.charters.length - 1}
+                                title="Move down"
+                                type="button"
+                                onClick={() => handleMoveCharter(charter.slug, 1)}
+                              >
+                                <ArrowDown aria-hidden="true" size={16} />
+                              </button>
+                            </div>
+                          </li>
+                        )
+                      })}
+                    </ol>
+                  ) : null}
                 </div>
               ) : null}
 
@@ -4436,37 +4795,16 @@ export function AdminPage() {
                   </button>
                 ) : null}
 
-                {charterEditorState.mode === 'edit' && charterEditorState.activeSlug ? (
-                  <AdminViewLiveButton path={`/charter-boat-rentals/${charterEditorState.activeSlug}`} onBeforeNavigate={confirmLivePageNavigation} />
-                ) : null}
-
-                <form className="admin-form admin-form--flush" onSubmit={handleCharterSubmit}>
+                <form className="admin-form admin-form--flush" id={CHARTER_EDITOR_FORM_ID} onSubmit={handleCharterSubmit}>
                     {charterEditorState.mode === 'edit' && charterEditorState.activeSlug ? (
                       <div className="admin-toolbar-row">
-                        <div className="admin-inline-actions">
-                          <Link className="button-link button-link--ghost admin-action" to={`/charter-boat-rentals/${charterEditorState.activeSlug}`}>
-                            View on site
-                          </Link>
+                        <div className="admin-chip-row admin-chip-row--compact">
+                          <span className="admin-chip">{charterHasPendingPublication ? 'Draft saved' : 'Live version current'}</span>
                         </div>
                       </div>
                     ) : null}
 
                     <div className="admin-floating-save-shell">
-                      <AdminFloatingSaveButton
-                        disabled={!charterSaveEnabled}
-                        label={
-                          charterHasPendingPublication
-                            ? 'Publish charter'
-                            : charterEditorState.mode === 'create'
-                              ? 'Create charter'
-                              : 'Save charter'
-                        }
-                        onReset={handleDiscardCharterChanges}
-                        saveStatus={charterSaveStatus}
-                        showReset={charterDirty}
-                        visible={charterDirty || charterHasPendingPublication}
-                      />
-
                       <AdminCharterEditorPreview
                         charter={charterPreviewModel}
                         disabled={!charterSaveEnabled}
@@ -4475,6 +4813,7 @@ export function AdminPage() {
                       />
                     </div>
                 </form>
+              </div>
               </div>
             </section>
           ) : null}
