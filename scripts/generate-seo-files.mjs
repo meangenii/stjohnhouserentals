@@ -24,6 +24,7 @@ const scriptDir = dirname(fileURLToPath(import.meta.url))
 const rootDir = resolve(scriptDir, '..')
 const distDir = resolve(rootDir, 'dist')
 const functionsGeneratedDir = resolve(rootDir, 'functions', 'src', 'generated')
+const DYNAMIC_SHELL_LOADER_PATH = '/site-shell-loader.js'
 
 const HTML_ENTITY_DECODE_MAP = {
   '&nbsp;': ' ',
@@ -112,7 +113,12 @@ async function writeRobotsTxt() {
 async function writeDynamicSeoShell() {
   try {
     const baseHtml = await readFile(resolve(distDir, 'index.html'), 'utf8')
-    await writeIfChanged(resolve(functionsGeneratedDir, 'indexShell.html'), baseHtml)
+    const dynamicShell = baseHtml
+      .replace(/\s*<script\b[^>]*\bsrc=["']\/assets\/[^"']+["'][^>]*>\s*<\/script>\s*/gi, '\n')
+      .replace(/\s*<link\b[^>]*\bhref=["']\/assets\/[^"']+["'][^>]*>\s*/gi, '\n')
+      .replace(/\s*<\/head>/i, `\n    <script type="module" src="${DYNAMIC_SHELL_LOADER_PATH}"></script>\n  </head>`)
+
+    await writeIfChanged(resolve(functionsGeneratedDir, 'indexShell.html'), dynamicShell)
   } catch {
     return
   }

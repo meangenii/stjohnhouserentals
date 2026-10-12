@@ -6,6 +6,16 @@ import { listCharters } from '../lib/charterRepository'
 import { getContentImageSrc } from '../lib/contentAssets'
 import { useStructuredPageContent } from '../lib/useSiteContent'
 
+function getSafetyHeadingStyle(fontSize) {
+  const parsedFontSize = Number.parseFloat(fontSize)
+
+  if (!Number.isFinite(parsedFontSize)) {
+    return undefined
+  }
+
+  return { fontSize: `${Math.min(96, Math.max(12, parsedFontSize))}px` }
+}
+
 export function CharterBoatsPage() {
   const page = useStructuredPageContent('charterBoats')
   const [state, setState] = useState({ status: 'loading', charters: [], message: '' })
@@ -118,7 +128,15 @@ export function CharterBoatsPage() {
 
       <section className="charter-boats-safety">
         <div className="charter-boats-safety-inner">
-          <EditableText as="h3" label="Safety Title" multiline path={['safety', 'title']} rows={3} value={page.safety.title}>
+          <EditableText
+            as="h3"
+            label="Hurricane Guide & Maritime Safety Heading"
+            multiline
+            path={['safety', 'title']}
+            rows={3}
+            style={getSafetyHeadingStyle(page.safety.titleFontSize)}
+            value={page.safety.title}
+          >
             {page.safety.title}
           </EditableText>
 

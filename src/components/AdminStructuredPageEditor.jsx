@@ -1382,8 +1382,21 @@ function renderCharterBoatsEditor(page, helpers) {
         <RichTextField disabled={disabled} label="Directory Heading" onChange={(value) => setPath(['directory', 'title'], value)} value={page.directory?.title ?? ''} />
       </SectionCard>
 
-      <SectionCard description="These safety notes appear at the bottom of the page." title="Safety Section">
-        <RichTextField disabled={disabled} label="Section Heading" onChange={(value) => setPath(['safety', 'title'], value)} value={page.safety?.title ?? ''} />
+      <SectionCard description="These safety notes appear at the bottom of the page." title="Hurricane Guide & Maritime Safety">
+        <RichTextField
+          disabled={disabled}
+          label="Hurricane Guide & Maritime Safety Heading"
+          onChange={(value) => setPath(['safety', 'title'], value)}
+          value={page.safety?.title ?? ''}
+        />
+        <TextField
+          disabled={disabled}
+          label="Heading Size (pixels)"
+          onChange={(value) => setPath(['safety', 'titleFontSize'], value)}
+          placeholder="Leave blank to use the site default"
+          type="number"
+          value={page.safety?.titleFontSize ?? ''}
+        />
         <Field wide>
           <RepeatingSection
             addLabel="Add Safety Note"
