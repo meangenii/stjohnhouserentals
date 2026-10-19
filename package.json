@@ -46,7 +46,7 @@
     "test:firebase-admin-timestamps": "node ./functions/scripts/test-firebase-admin-timestamps.js",
     "test:calendar": "node ./functions/scripts/test-calendar-repository.js",
     "test:invoice-analytics": "node ./functions/scripts/test-invoice-analytics-contract.js && node ./scripts/test-client-analytics.mjs",
-    "test:social-posts": "node ./functions/scripts/test-social-post-contract.js",
+    "test:social-posts": "node ./functions/scripts/test-social-post-contract.js && node ./functions/scripts/test-social-video.js && node ./scripts/test-social-video.mjs",
     "test:page-diff": "node ./scripts/test-page-diff.mjs",
     "test:page-revisions": "node ./functions/scripts/test-site-content-revision-history.js",
     "test:page-editor-history": "node ./scripts/test-page-editor-history.mjs",

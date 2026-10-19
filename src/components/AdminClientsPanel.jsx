@@ -572,7 +572,7 @@ export function AdminClientsPanel({ authUser, initialClientId = '', initialPrope
       selectedClient
         ? properties
             .filter((property) => String(property?.clientId ?? '').trim() === selectedClient.id)
-            .sort(comparePropertyNames)
+            .sort((left, right) => Number(left.active === false) - Number(right.active === false) || comparePropertyNames(left, right))
         : [],
     [properties, selectedClient],
   )
@@ -975,6 +975,7 @@ export function AdminClientsPanel({ authUser, initialClientId = '', initialPrope
                         >
                           <div className="admin-inquiry-button-header">
                             <strong>{property.name}</strong>
+                            {property.active === false ? <span className="admin-client-inactive-badge">Inactive</span> : null}
                             {isPropertyRenewalDue(property, todayDateOnly) ? <span className="admin-client-renewal-badge">Renewal due</span> : null}
                           </div>
                         </button>

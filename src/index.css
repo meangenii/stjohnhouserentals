@@ -8077,6 +8077,7 @@ button.admin-auth-badge {
   line-height: 1.15;
 }
 
+.admin-client-inactive-badge,
 .admin-client-renewal-badge {
   display: inline-flex;
   align-items: center;
@@ -8092,6 +8093,12 @@ button.admin-auth-badge {
   line-height: 1;
   text-transform: uppercase;
   white-space: nowrap;
+}
+
+.admin-client-inactive-badge {
+  border-color: #b8c2cc;
+  background: #eef1f4;
+  color: #465564;
 }
 
 .admin-client-property-button:hover,

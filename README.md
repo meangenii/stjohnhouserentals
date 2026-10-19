@@ -23,6 +23,16 @@ Start with these docs:
 - [DESIGN.md](./DESIGN.md)
 - [AGENTS.md](./AGENTS.md)
 
+## Social video posts
+
+In the admin Social composer, select a property, enter a caption, choose platforms, then select an image or choose a video from your PC. The video preview and advisory size, format, duration, and width checks run locally in the browser. Warnings never disable publishing. The browser cannot fully verify codecs; MP4/MOV with H.264/HEVC video and AAC audio works best. The 300 MB Instagram size warning is conservative guidance, not a CMS upload limit.
+
+Choosing a video does not upload it. On Publish, an authenticated admin endpoint checks the property and creates a single-object resumable Storage upload session. The browser sends the original file directly to Storage with upload progress, then submits its download URL for publishing. No video bytes pass through Cloud Functions, and the CMS does not convert, compress, or transcode videos. Storage rules remain closed to arbitrary client writes. Uploads use `social-videos/<property>/<unique-file>` and are retained for post previews and retries. Completed uploads are reused if publishing fails before the CMS responds. Abandoned uploads may remain in Storage.
+
+Videos publish through Facebook's Page video endpoint and Instagram's Reels endpoint. Instagram's own processing is checked before publishing, for up to five minutes. The post history retains the video for previews and retries; caption edits retain the attachment. Platform processing or format errors appear with the post. Deploy both Hosting and Functions for these changes. Resumable sessions include the browser Origin for Storage CORS; no client Storage permission change is required. Run `npm run test:social-posts` for mocked publishing, direct upload authorization, and browser warning checks.
+
+API references: [Meta Instagram publishing collection](https://www.postman.com/meta/instagram/documentation/6yqw8pt/instagram-api) and [Facebook Page videos](https://developers.facebook.com/docs/graph-api/reference/page/videos/).
+
 ## Invoice Reporting Periods
 
 The Clients analytics panel and new invoices use `src/lib/invoicePeriods.js` for the same annual statistics window. An explicit property renewal date starts the billed service year. Without one, a past subscription start establishes the anniversary: bill the renewal following the last completed subscription year (or the first renewal if the initial year is still underway). A future subscription start remains the first service start. Statistics cover the preceding subscription year, ending the day before the billed year starts. For example, a June 1, 2025 subscription with no renewal date, viewed in September 2026, bills June 1, 2026 through May 31, 2027 and reports June 1, 2025 through May 31, 2026.

@@ -31,13 +31,19 @@ const { getLikeSummary, toggleLike } = require('./likeRepository')
 const { getPropertyEngagementSummary, recordEngagementEvent } = require('./engagementRepository')
 const {
   createSocialPost,
+  createSocialVideoUpload,
+  deleteSocialPost,
   findFacebookPostsForProperty,
   findSocialPostsForProperty,
   getPropertySocialSummary,
   getSocialConnectionStatus,
+  hideExternalSocialPost,
   lookupFacebookPostByUrl,
   refreshSocialPostMetrics,
+  retrySocialPost,
+  setSocialPostHidden,
   SOCIAL_MEDIA_SECRETS,
+  updateSocialPost,
 } = require('./socialPostRepository')
 const {
   getCharterBySlug,
@@ -914,10 +920,22 @@ async function handleSiteApiRequest(request, response, { serviceName, databaseId
         checkedAt: new Date().toISOString(),
         summary: await getPropertySocialSummary({
           propertySlug: property.slug,
+          property,
           startDate: request.query?.startDate,
           endDate: request.query?.endDate,
+          includeHidden: request.query?.includeHidden === 'true',
         }),
       })
+      return
+    }
+
+    if (request.method === 'POST' && path === 'admin/social/video-uploads') {
+      const adminUser = await requireAdminUser(request)
+      const slug = String(request.body?.propertySlug ?? '').trim()
+      const property = slug ? await getAdminPropertyBySlug(slug) : null
+      if (!property) throw new HttpError(404, 'Property not found in admin catalog.')
+      response.set('Cache-Control', 'no-store')
+      response.json({ upload: await createSocialVideoUpload(request.body, adminUser, property, request.get('origin')) })
       return
     }
 
@@ -940,6 +958,70 @@ async function handleSiteApiRequest(request, response, { serviceName, databaseId
       return
     }
 
+    if (request.method === 'POST' && /^admin\/social\/posts\/[^/]+$/.test(path)) {
+      const adminUser = await requireAdminUser(request)
+      const postId = decodeURIComponent(path.replace(/^admin\/social\/posts\//, ''))
+
+      response.json({
+        source: 'firestore',
+        checkedAt: new Date().toISOString(),
+        post: await updateSocialPost(postId, request.body ?? {}, adminUser),
+      })
+      return
+    }
+
+    if (request.method === 'POST' && /^admin\/social\/posts\/[^/]+\/hide$/.test(path)) {
+      const adminUser = await requireAdminUser(request)
+      const postId = decodeURIComponent(path.replace(/^admin\/social\/posts\//, '').replace(/\/hide$/, ''))
+
+      response.json({
+        source: 'firestore',
+        checkedAt: new Date().toISOString(),
+        post: await setSocialPostHidden(postId, request.body?.hidden !== false, adminUser, {
+          platforms: request.body?.platforms ?? [],
+        }),
+      })
+      return
+    }
+
+    if (request.method === 'DELETE' && /^admin\/social\/posts\/[^/]+$/.test(path)) {
+      const adminUser = await requireAdminUser(request)
+      const postId = decodeURIComponent(path.replace(/^admin\/social\/posts\//, ''))
+
+      response.json({
+        source: 'firestore',
+        checkedAt: new Date().toISOString(),
+        post: await deleteSocialPost(postId, adminUser, {
+          platforms: request.body?.platforms ?? [],
+        }),
+      })
+      return
+    }
+
+    if (request.method === 'POST' && path === 'admin/social/external-posts/hide') {
+      const adminUser = await requireAdminUser(request)
+      const slug = String(request.body?.propertySlug ?? '').trim()
+      const property = slug ? await getAdminPropertyBySlug(slug) : null
+
+      if (!property) {
+        throw new HttpError(404, 'Property not found in admin catalog.')
+      }
+
+      response.json({
+        source: 'firestore',
+        checkedAt: new Date().toISOString(),
+        post: await hideExternalSocialPost(
+          {
+            ...request.body,
+            propertySlug: property.slug,
+            propertyName: property.name || property.title || property.slug,
+          },
+          adminUser,
+        ),
+      })
+      return
+    }
+
     if (request.method === 'POST' && /^admin\/social\/posts\/[^/]+\/refresh-metrics$/.test(path)) {
       await requireAdminUser(request)
       const postId = decodeURIComponent(path.replace(/^admin\/social\/posts\//, '').replace(/\/refresh-metrics$/, ''))
@@ -948,6 +1030,20 @@ async function handleSiteApiRequest(request, response, { serviceName, databaseId
         source: 'facebook-graph-api',
         checkedAt: new Date().toISOString(),
         post: await refreshSocialPostMetrics(postId),
+      })
+      return
+    }
+
+    if (request.method === 'POST' && /^admin\/social\/posts\/[^/]+\/retry$/.test(path)) {
+      const adminUser = await requireAdminUser(request)
+      const postId = decodeURIComponent(path.replace(/^admin\/social\/posts\//, '').replace(/\/retry$/, ''))
+      const propertySlug = String(request.body?.propertySlug ?? '').trim()
+      const property = propertySlug ? await getAdminPropertyBySlug(propertySlug) : null
+
+      response.json({
+        source: 'facebook-graph-api',
+        checkedAt: new Date().toISOString(),
+        post: await retrySocialPost(postId, adminUser, property),
       })
       return
     }

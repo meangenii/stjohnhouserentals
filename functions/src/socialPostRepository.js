@@ -1,17 +1,27 @@
 const { defineSecret } = require('firebase-functions/params')
-const { HttpError, getDb, getServerTimestamp, isFirestoreUnavailableError } = require('./firebaseAdmin')
+const { randomUUID } = require('node:crypto')
+const sharp = require('sharp')
+const { HttpError, getDb, getServerTimestamp, getStorageBucket, isFirestoreUnavailableError } = require('./firebaseAdmin')
 const { getPropertyEngagementSummary } = require('./engagementRepository')
+const { isFirebaseStorageUrl } = require('./imagePolicy')
 
 const SOCIAL_POST_COLLECTION = 'cmsSocialPosts'
+const SITE_ORIGIN = 'https://www.stjohnhouserentals.com'
 const DEFAULT_GRAPH_API_VERSION = 'v26.0'
 const GRAPH_API_ROOT = 'https://graph.facebook.com'
 const ALLOWED_PLATFORMS = new Set(['facebook', 'instagram'])
+const PLATFORM_LABELS = { facebook: 'Facebook', instagram: 'Instagram' }
 const FACEBOOK_POST_INSIGHT_METRIC_SETS = [
   ['post_media_view', 'post_total_media_view_unique', 'post_clicks'],
   ['post_impressions', 'post_impressions_unique', 'post_clicks'],
 ]
 const DATE_ONLY_PATTERN = /^\d{4}-\d{2}-\d{2}$/
 const DEFAULT_SUMMARY_WINDOW_DAYS = 90
+const SOCIAL_POST_IMAGE_PREFIX = 'social-post-conversions'
+const SOCIAL_POST_IMAGE_SIZE = 1080
+const MAX_SOCIAL_SOURCE_IMAGE_BYTES = 15 * 1024 * 1024
+const SOCIAL_IMAGE_FETCH_TIMEOUT_MS = 15000
+const SOCIAL_POST_IMAGE_RETENTION_DAYS = 3
 const FACEBOOK_PAGE_ACCESS_TOKEN_SECRET = defineSecret('FACEBOOK_PAGE_ACCESS_TOKEN')
 const SOCIAL_MEDIA_SECRETS = [FACEBOOK_PAGE_ACCESS_TOKEN_SECRET]
 
@@ -173,7 +183,19 @@ async function resolveFacebookPageAccessToken({ pageId, accessToken }) {
   }
 }
 
-async function publishFacebookPost({ pageId, accessToken, message, imageUrl }) {
+async function publishFacebookPost({ pageId, accessToken, message, imageUrl, videoUrl, linkUrl }) {
+  if (videoUrl) {
+    const result = await callGraphApi(`${pageId}/videos`, {
+      method: 'POST',
+      accessToken,
+      params: { file_url: videoUrl, description: message },
+    })
+    if (!result.id) {
+      throw new HttpError(502, 'Facebook did not return a video id.')
+    }
+    return { externalId: String(result.id) }
+  }
+
   if (imageUrl) {
     const result = await callGraphApi(`${pageId}/photos`, {
       method: 'POST',
@@ -182,6 +204,16 @@ async function publishFacebookPost({ pageId, accessToken, message, imageUrl }) {
     })
 
     return { externalId: String(result.post_id || result.id || '') }
+  }
+
+  if (linkUrl) {
+    const result = await callGraphApi(`${pageId}/feed`, {
+      method: 'POST',
+      accessToken,
+      params: { message, link: linkUrl },
+    })
+
+    return { externalId: String(result.id || '') }
   }
 
   const result = await callGraphApi(`${pageId}/feed`, {
@@ -193,15 +225,29 @@ async function publishFacebookPost({ pageId, accessToken, message, imageUrl }) {
   return { externalId: String(result.id || '') }
 }
 
-async function publishInstagramPost({ igUserId, accessToken, message, imageUrl }) {
-  if (!imageUrl) {
-    throw new HttpError(400, 'Instagram posts require an image - select one from the property gallery.')
+async function waitForInstagramVideo(creationId, accessToken, { pause = (ms) => new Promise((resolve) => setTimeout(resolve, ms)), attempts = 30 } = {}) {
+  for (let attempt = 0; attempt < attempts; attempt += 1) {
+    const result = await callGraphApi(creationId, { accessToken, params: { fields: 'status_code,status' } })
+    if (result.status_code === 'FINISHED') return
+    if (['ERROR', 'EXPIRED'].includes(result.status_code)) {
+      throw new HttpError(502, `Instagram could not process the video: ${result.status || result.status_code}.`)
+    }
+    if (attempt < attempts - 1) await pause(10000)
+  }
+  throw new HttpError(504, 'Instagram video processing took too long. Check Instagram before retrying this post.')
+}
+
+async function publishInstagramPost({ igUserId, accessToken, message, imageUrl, videoUrl }) {
+  if (!imageUrl && !videoUrl) {
+    throw new HttpError(400, 'Instagram posts require an image or video.')
   }
 
   const creation = await callGraphApi(`${igUserId}/media`, {
     method: 'POST',
     accessToken,
-    params: { image_url: imageUrl, caption: message },
+    params: videoUrl
+      ? { media_type: 'REELS', video_url: videoUrl, caption: message, share_to_feed: 'true' }
+      : { image_url: imageUrl, caption: message },
   })
 
   const creationId = String(creation.id || '')
@@ -210,6 +256,8 @@ async function publishInstagramPost({ igUserId, accessToken, message, imageUrl }
     throw new HttpError(502, 'Instagram did not return a media container id.')
   }
 
+  if (videoUrl) await waitForInstagramVideo(creationId, accessToken)
+
   const published = await callGraphApi(`${igUserId}/media_publish`, {
     method: 'POST',
     accessToken,
@@ -217,6 +265,40 @@ async function publishInstagramPost({ igUserId, accessToken, message, imageUrl }
   })
 
   return { externalId: String(published.id || '') }
+}
+
+async function updateFacebookPostMessage({ postId, accessToken, message, isVideo = false }) {
+  await callGraphApi(postId, {
+    method: 'POST',
+    accessToken,
+    params: isVideo ? { description: message } : { message },
+  })
+}
+
+async function setFacebookPostHidden({ postId, accessToken, hidden }) {
+  await callGraphApi(postId, {
+    method: 'POST',
+    accessToken,
+    params: { is_hidden: hidden ? 'true' : 'false' },
+  })
+}
+
+async function deletePlatformPost({ postId, accessToken }) {
+  await callGraphApi(postId, {
+    method: 'DELETE',
+    accessToken,
+  })
+}
+
+function getSocialPublishErrorMessage(error, platform) {
+  const message = error instanceof Error ? error.message : 'Publishing failed.'
+
+  if (message.includes('publish_actions')) {
+    const platformLabel = platform === 'instagram' ? 'Instagram' : 'Facebook'
+    return `${platformLabel} publishing needs a Page access token with Page publishing permission. Regenerate FACEBOOK_PAGE_ACCESS_TOKEN for the St. John House Rentals Page with pages_manage_posts access, then redeploy.`
+  }
+
+  return message
 }
 
 async function getFacebookPostMetrics({ postId, accessToken }) {
@@ -408,11 +490,35 @@ function normalizePropertySlug(value) {
 function normalizePublishedProperty(property) {
   const slug = normalizePropertySlug(property?.slug)
   const name = String(property?.name ?? property?.title ?? '').trim()
+  const path = String(property?.path ?? `/rental-properties/${slug}`).trim()
 
   return {
     slug,
     name: name || slug,
+    path: path.startsWith('/') ? path : `/${path}`,
   }
+}
+
+function buildPropertyUrl(property) {
+  const path = String(property?.path ?? '').trim() || `/rental-properties/${normalizePropertySlug(property?.slug)}`
+  return `${SITE_ORIGIN}${path.startsWith('/') ? path : `/${path}`}`
+}
+
+function appendPropertyLinkToMessage(message, property) {
+  const normalizedMessage = normalizeMessage(message)
+  const propertyUrl = buildPropertyUrl(property)
+
+  if (normalizedMessage.includes(propertyUrl)) {
+    return normalizedMessage
+  }
+
+  return normalizeMessage(`${normalizedMessage}\n\n${propertyUrl}`)
+}
+
+function createPlatformMessage(message, property, platform) {
+  const normalizedMessage = normalizeMessage(message)
+
+  return ['facebook', 'instagram'].includes(platform) ? appendPropertyLinkToMessage(normalizedMessage, property) : normalizedMessage
 }
 
 // Matches the two hosts this codebase actually serves property gallery images from:
@@ -421,7 +527,7 @@ function normalizePublishedProperty(property) {
 // rather than accepting any https:// URL, keeps a compromised/careless admin session
 // from directing this server to fetch and publish an arbitrary externally-hosted image
 // to the business's Facebook or Instagram Page.
-const HOSTED_ASSET_URL_PATTERN = /^https:\/\/(?:static\.[a-z]{3}static\.com\/media\/|firebasestorage\.googleapis\.com\/v0\/b\/)/i
+const STATIC_MEDIA_URL_PATTERN = /^https:\/\/static\.[a-z]{3}static\.com\/media\//i
 
 function normalizeImageUrl(value) {
   const normalized = String(value ?? '').trim()
@@ -430,11 +536,195 @@ function normalizeImageUrl(value) {
     return ''
   }
 
-  if (!HOSTED_ASSET_URL_PATTERN.test(normalized)) {
+  if (!STATIC_MEDIA_URL_PATTERN.test(normalized) && !isFirebaseStorageUrl(normalized)) {
     throw new HttpError(400, 'The post image must be a URL from the property media library (pick one from the property gallery).')
   }
 
   return normalized
+}
+
+function normalizeVideoUrl(value) {
+  const normalized = String(value ?? '').trim()
+  if (!normalized) return ''
+  if (!normalized.startsWith('https://') || !isFirebaseStorageUrl(normalized)) {
+    throw new HttpError(400, 'Use a video uploaded to this site\'s Firebase Storage.')
+  }
+  return normalized
+}
+
+function normalizePostMedia(payload) {
+  const imageUrl = normalizeImageUrl(payload?.imageUrl)
+  const videoUrl = normalizeVideoUrl(payload?.videoUrl)
+  if (imageUrl && videoUrl) throw new HttpError(400, 'Select either an image or a video for a post.')
+  return { imageUrl, videoUrl }
+}
+
+function buildDownloadUrl(bucketName, storagePath, token) {
+  return `https://firebasestorage.googleapis.com/v0/b/${encodeURIComponent(bucketName)}/o/${encodeURIComponent(storagePath)}?alt=media&token=${encodeURIComponent(token)}`
+}
+
+// Only authorize a direct browser-to-Storage upload; video bytes never enter Functions.
+async function createSocialVideoUpload(payload, adminUser, property, origin) {
+  const normalizedProperty = normalizePublishedProperty(property)
+  const size = Number(payload?.size)
+  const contentType = String(payload?.contentType ?? '').trim().toLowerCase()
+  if (!Number.isSafeInteger(size) || size <= 0 || !/^video\/[a-z0-9.+-]+$/.test(contentType)) {
+    throw new HttpError(400, 'Select a non-empty video file.')
+  }
+  const bucket = getStorageBucket()
+  const token = randomUUID()
+  const fileName = String(payload?.fileName ?? 'video').replace(/[^a-zA-Z0-9._-]/g, '-').slice(-120) || 'video'
+  const storagePath = `social-videos/${encodeURIComponent(normalizedProperty.slug)}/${randomUUID()}-${fileName}`
+  const [uploadUrl] = await bucket.file(storagePath).createResumableUpload({
+    origin,
+    metadata: {
+      contentType,
+      contentLength: size,
+      cacheControl: 'public, max-age=31536000, immutable',
+      metadata: { firebaseStorageDownloadTokens: token, uploadedBy: formatActor(adminUser) },
+    },
+    preconditionOpts: { ifGenerationMatch: 0 },
+  })
+  return { uploadUrl, videoUrl: buildDownloadUrl(bucket.name, storagePath, token) }
+}
+
+async function readLimitedResponseBuffer(response, maxBytes) {
+  const reader = response.body?.getReader?.()
+
+  if (!reader) {
+    throw new HttpError(400, 'Unable to stream the selected post image for conversion.')
+  }
+
+  const chunks = []
+  let totalBytes = 0
+
+  for (;;) {
+    const { done, value } = await reader.read()
+
+    if (done) {
+      break
+    }
+
+    const chunk = Buffer.from(value)
+    totalBytes += chunk.length
+
+    if (totalBytes > maxBytes) {
+      await reader.cancel().catch(() => {})
+      throw new HttpError(400, 'The selected post image is too large to prepare for Facebook and Instagram.')
+    }
+
+    chunks.push(chunk)
+  }
+
+  return Buffer.concat(chunks, totalBytes)
+}
+
+async function fetchSocialPostImageBuffer(imageUrl) {
+  let response
+  const abortController = new AbortController()
+  const timeout = setTimeout(() => abortController.abort(), SOCIAL_IMAGE_FETCH_TIMEOUT_MS)
+
+  try {
+    response = await fetch(imageUrl, { signal: abortController.signal })
+  } catch (error) {
+    const message = error?.name === 'AbortError' ? 'request timed out' : error instanceof Error ? error.message : 'network error'
+    throw new HttpError(400, `Unable to load the selected post image: ${message}.`)
+  } finally {
+    clearTimeout(timeout)
+  }
+
+  if (!response.ok) {
+    throw new HttpError(400, `Unable to load the selected post image. The image server returned ${response.status}.`)
+  }
+
+  const contentType = String(response.headers.get('content-type') ?? '').toLowerCase()
+
+  if (contentType && !contentType.startsWith('image/')) {
+    throw new HttpError(400, 'The selected post image did not return an image content type.')
+  }
+
+  const contentLength = Number(response.headers.get('content-length') ?? 0)
+
+  if (Number.isFinite(contentLength) && contentLength > MAX_SOCIAL_SOURCE_IMAGE_BYTES) {
+    throw new HttpError(400, 'The selected post image is too large to prepare for Facebook and Instagram.')
+  }
+
+  const buffer = await readLimitedResponseBuffer(response, MAX_SOCIAL_SOURCE_IMAGE_BYTES)
+
+  if (!buffer.length) {
+    throw new HttpError(400, 'The selected post image is empty.')
+  }
+
+  return buffer
+}
+
+async function prepareSocialPostImage(imageUrl, propertySlug) {
+  if (!imageUrl) {
+    return null
+  }
+
+  const sourceBuffer = await fetchSocialPostImageBuffer(imageUrl)
+  let convertedBuffer
+
+  try {
+    convertedBuffer = await sharp(sourceBuffer, { animated: false })
+      .rotate()
+      .resize(SOCIAL_POST_IMAGE_SIZE, SOCIAL_POST_IMAGE_SIZE, {
+        fit: 'contain',
+        background: { r: 255, g: 255, b: 255, alpha: 1 },
+      })
+      .flatten({ background: '#ffffff' })
+      .jpeg({ quality: 88, mozjpeg: true })
+      .toBuffer()
+  } catch {
+    throw new HttpError(400, 'Unable to convert the selected image for Facebook and Instagram. Try another property image.')
+  }
+
+  const bucket = getStorageBucket()
+  const token = randomUUID()
+  const now = new Date()
+  const datePrefix = now.toISOString().slice(0, 10)
+  const safeSlug = normalizePropertySlug(propertySlug)
+  const storagePath = `${SOCIAL_POST_IMAGE_PREFIX}/${datePrefix}/${safeSlug}-${token}.jpg`
+
+  await bucket.file(storagePath).save(convertedBuffer, {
+    resumable: false,
+    contentType: 'image/jpeg',
+    metadata: {
+      cacheControl: 'public,max-age=2592000',
+      metadata: {
+        firebaseStorageDownloadTokens: token,
+        temporary: 'true',
+        source: 'admin-social-post',
+        expiresAt: addDays(getLocalDateOnly(now), SOCIAL_POST_IMAGE_RETENTION_DAYS),
+      },
+    },
+  })
+
+  return {
+    url: buildDownloadUrl(bucket.name, storagePath, token),
+    storagePath,
+  }
+}
+
+function getDateFromSocialPostImagePath(storagePath) {
+  const match = String(storagePath ?? '').match(new RegExp(`^${SOCIAL_POST_IMAGE_PREFIX}/(\\d{4}-\\d{2}-\\d{2})/`))
+  return DATE_ONLY_PATTERN.test(match?.[1] ?? '') ? match[1] : ''
+}
+
+async function cleanupExpiredSocialPostImages(referenceDate = new Date()) {
+  const today = getLocalDateOnly(referenceDate)
+  const cutoffDate = addDays(today, -SOCIAL_POST_IMAGE_RETENTION_DAYS)
+  const bucket = getStorageBucket()
+  const [files] = await bucket.getFiles({ prefix: `${SOCIAL_POST_IMAGE_PREFIX}/` })
+  const expiredFiles = files.filter((file) => {
+    const pathDate = getDateFromSocialPostImagePath(file.name)
+    return pathDate && pathDate < cutoffDate
+  })
+
+  await Promise.all(expiredFiles.slice(0, 100).map((file) => file.delete({ ignoreNotFound: true }).catch(() => {})))
+
+  return { checked: files.length, deleted: Math.min(expiredFiles.length, 100), remainingExpired: Math.max(expiredFiles.length - 100, 0) }
 }
 
 // --- Firestore normalization -----------------------------------------------
@@ -457,11 +747,18 @@ function normalizeSocialPostRecord(id, record = {}) {
     propertyName: String(record.propertyName ?? '').trim(),
     message: String(record.message ?? '').trim(),
     imageUrl: String(record.imageUrl ?? '').trim(),
+    videoUrl: String(record.videoUrl ?? '').trim(),
     status: String(record.status ?? '').trim() || 'failed',
     platformResults: Array.isArray(record.platformResults) ? record.platformResults.map(normalizePlatformResult) : [],
     createdAt: normalizeTimestampValue(record.createdAt),
     updatedAt: normalizeTimestampValue(record.updatedAt),
+    updatedBy: String(record.updatedBy ?? '').trim(),
     createdBy: String(record.createdBy ?? '').trim(),
+    hidden: record.hidden === true,
+    hiddenAt: normalizeTimestampValue(record.hiddenAt),
+    hiddenBy: String(record.hiddenBy ?? '').trim(),
+    deletedAt: normalizeTimestampValue(record.deletedAt),
+    deletedBy: String(record.deletedBy ?? '').trim(),
   }
 }
 
@@ -477,7 +774,91 @@ function computePostStatus(platformResults) {
 
 // --- Public repository functions --------------------------------------------
 
-async function listSocialPostsForProperty(propertySlug) {
+function formatActor(adminUser = {}) {
+  return String(adminUser.email || adminUser.uid || 'admin').trim() || 'admin'
+}
+
+async function getResolvedPageAccessToken() {
+  const config = getSocialMediaConfig()
+
+  if (!config.pageId || !config.pageAccessToken) {
+    return ''
+  }
+
+  return resolveFacebookPageAccessToken({
+    pageId: config.pageId,
+    accessToken: config.pageAccessToken,
+  })
+}
+
+function normalizePlatformActionSelection(value) {
+  const platforms = Array.isArray(value) ? value : []
+  return Array.from(
+    new Set(platforms.map((platform) => String(platform ?? '').trim().toLowerCase()).filter((platform) => ALLOWED_PLATFORMS.has(platform))),
+  )
+}
+
+async function applySocialPlatformAction(post, { action, hidden = true, platforms = [] } = {}) {
+  const selectedPlatforms = normalizePlatformActionSelection(platforms)
+  const pageAccessToken = selectedPlatforms.length > 0 ? await getResolvedPageAccessToken() : ''
+
+  if (selectedPlatforms.length > 0 && !pageAccessToken) {
+    throw new HttpError(400, 'Facebook and Instagram are not connected, so live platform posts cannot be changed.')
+  }
+
+  return Promise.all(
+    post.platformResults.map(async (result) => {
+      if (!selectedPlatforms.includes(result.platform) || result.status !== 'published' || !result.externalId) {
+        return result
+      }
+
+      try {
+        if (action === 'hide') {
+          if (result.platform !== 'facebook') {
+            return normalizePlatformResult({
+              ...result,
+              message: 'Instagram posts cannot be hidden through the API. Use delete to remove the Instagram post.',
+            })
+          }
+
+          await setFacebookPostHidden({ postId: result.externalId, accessToken: pageAccessToken, hidden })
+          return normalizePlatformResult({ ...result, message: hidden ? 'Hidden on Facebook.' : 'Unhidden on Facebook.' })
+        }
+
+        if (action === 'delete') {
+          await deletePlatformPost({ postId: result.externalId, accessToken: pageAccessToken })
+          return normalizePlatformResult({ ...result, status: 'deleted', message: `Deleted from ${PLATFORM_LABELS[result.platform] || result.platform}.` })
+        }
+      } catch (error) {
+        return normalizePlatformResult({
+          ...result,
+          message: `Live ${result.platform} ${action} failed: ${getSocialPublishErrorMessage(error, result.platform)}`,
+        })
+      }
+
+      return result
+    }),
+  )
+}
+
+async function getSocialPostDoc(postId) {
+  const normalizedId = String(postId ?? '').trim()
+
+  if (!normalizedId) {
+    throw new HttpError(400, 'A post id is required.')
+  }
+
+  const docRef = getDb().collection(SOCIAL_POST_COLLECTION).doc(normalizedId)
+  const snapshot = await docRef.get()
+
+  if (!snapshot.exists) {
+    throw new HttpError(404, 'That social post could not be found.')
+  }
+
+  return { docRef, post: normalizeSocialPostRecord(snapshot.id, snapshot.data()) }
+}
+
+async function listSocialPostsForProperty(propertySlug, { includeHidden = false, includeDeleted = false } = {}) {
   const normalizedSlug = normalizePropertySlug(propertySlug)
 
   try {
@@ -488,6 +869,8 @@ async function listSocialPostsForProperty(propertySlug) {
 
     return snapshot.docs
       .map((document) => normalizeSocialPostRecord(document.id, document.data()))
+      .filter((post) => includeDeleted || !post.deletedAt)
+      .filter((post) => includeHidden || !post.hidden)
       .sort((a, b) => (a.createdAt < b.createdAt ? 1 : a.createdAt > b.createdAt ? -1 : 0))
   } catch (error) {
     if (isFirestoreUnavailableError(error)) {
@@ -498,17 +881,32 @@ async function listSocialPostsForProperty(propertySlug) {
   }
 }
 
-async function createSocialPost(payload, adminUser, property) {
+async function publishSocialPostToPlatforms({ property, baseMessage, imageUrl, videoUrl, platforms }) {
   const normalizedProperty = normalizePublishedProperty(property)
   const propertySlug = normalizedProperty.slug
-  const propertyName = normalizedProperty.name
-  const message = normalizeMessage(payload?.message)
-  const imageUrl = normalizeImageUrl(payload?.imageUrl)
-  const platforms = normalizePlatforms(payload?.platforms)
+  const propertyUrl = buildPropertyUrl(normalizedProperty)
   const config = getSocialMediaConfig()
   const connection = getSocialConnectionStatus()
+  let pageAccessToken = config.pageAccessToken
 
-  const platformResults = await Promise.all(
+  if ((connection.facebookConfigured || connection.instagramConfigured) && config.pageId && config.pageAccessToken) {
+    pageAccessToken = await resolveFacebookPageAccessToken({
+      pageId: config.pageId,
+      accessToken: config.pageAccessToken,
+    })
+  }
+
+  const shouldPrepareImage = Boolean(
+    imageUrl
+      && ((platforms.includes('facebook') && connection.facebookConfigured)
+        || (platforms.includes('instagram') && connection.instagramConfigured)),
+  )
+  const preparedImage = shouldPrepareImage ? await prepareSocialPostImage(imageUrl, propertySlug) : null
+  const publishingImageUrl = preparedImage?.url || imageUrl
+
+  let platformResults
+
+  platformResults = await Promise.all(
     platforms.map(async (platform) => {
       if (platform === 'facebook' && !connection.facebookConfigured) {
         return normalizePlatformResult({
@@ -532,9 +930,11 @@ async function createSocialPost(payload, adminUser, property) {
         if (platform === 'facebook') {
           const { externalId } = await publishFacebookPost({
             pageId: config.pageId,
-            accessToken: config.pageAccessToken,
-            message,
-            imageUrl,
+            accessToken: pageAccessToken,
+            message: createPlatformMessage(baseMessage, normalizedProperty, platform),
+            imageUrl: publishingImageUrl,
+            videoUrl,
+            linkUrl: publishingImageUrl || videoUrl ? '' : propertyUrl,
           })
 
           return normalizePlatformResult({ platform, status: 'published', externalId })
@@ -542,9 +942,10 @@ async function createSocialPost(payload, adminUser, property) {
 
         const { externalId } = await publishInstagramPost({
           igUserId: config.instagramBusinessAccountId,
-          accessToken: config.pageAccessToken,
-          message,
-          imageUrl,
+          accessToken: pageAccessToken,
+          message: createPlatformMessage(baseMessage, normalizedProperty, platform),
+          imageUrl: publishingImageUrl,
+          videoUrl,
         })
 
         return normalizePlatformResult({ platform, status: 'published', externalId })
@@ -552,14 +953,34 @@ async function createSocialPost(payload, adminUser, property) {
         return normalizePlatformResult({
           platform,
           status: 'failed',
-          message: error instanceof Error ? error.message : 'Publishing failed.',
+          message: getSocialPublishErrorMessage(error, platform),
         })
       }
     }),
   )
 
-  const status = computePostStatus(platformResults)
+  return platformResults
+}
 
+async function createSocialPost(payload, adminUser, property) {
+  cleanupExpiredSocialPostImages().catch(() => {})
+
+  const normalizedProperty = normalizePublishedProperty(property)
+  const propertySlug = normalizedProperty.slug
+  const propertyName = normalizedProperty.name
+  const baseMessage = normalizeMessage(payload?.message)
+  const message = appendPropertyLinkToMessage(baseMessage, normalizedProperty)
+  const { imageUrl, videoUrl } = normalizePostMedia(payload)
+  const platforms = normalizePlatforms(payload?.platforms)
+  const platformResults = await publishSocialPostToPlatforms({
+    property: normalizedProperty,
+    baseMessage,
+    imageUrl,
+    videoUrl,
+    platforms,
+  })
+
+  const status = computePostStatus(platformResults)
   const db = getDb()
   const docRef = db.collection(SOCIAL_POST_COLLECTION).doc()
   const nowIso = new Date().toISOString()
@@ -568,14 +989,233 @@ async function createSocialPost(payload, adminUser, property) {
     propertyName,
     message,
     imageUrl,
+    videoUrl,
     status,
     platformResults,
     createdAt: nowIso,
     updatedAt: nowIso,
-    createdBy: adminUser.email || adminUser.uid,
+    createdBy: formatActor(adminUser),
   }
 
   await docRef.set({ ...record, createdAt: getServerTimestamp(), updatedAt: getServerTimestamp() })
+
+  return normalizeSocialPostRecord(docRef.id, record)
+}
+
+async function updateSocialPost(postId, payload = {}, adminUser = {}) {
+  const { docRef, post } = await getSocialPostDoc(postId)
+  const message = normalizeMessage(payload?.message)
+  const { imageUrl, videoUrl } = normalizePostMedia({ ...payload, videoUrl: payload.videoUrl ?? post.videoUrl })
+  const updatedAtIso = new Date().toISOString()
+  const config = getSocialMediaConfig()
+  const connection = getSocialConnectionStatus()
+  let pageAccessToken = config.pageAccessToken
+
+  if (connection.facebookConfigured && config.pageId && config.pageAccessToken) {
+    pageAccessToken = await resolveFacebookPageAccessToken({
+      pageId: config.pageId,
+      accessToken: config.pageAccessToken,
+    })
+  }
+
+  const platformResults = await Promise.all(
+    post.platformResults.map(async (result) => {
+      if (result.platform !== 'facebook' || result.status !== 'published' || !result.externalId) {
+        return result
+      }
+
+      if (!connection.facebookConfigured || !pageAccessToken) {
+        return normalizePlatformResult({
+          ...result,
+          message: 'CMS caption saved, but Facebook is not connected so the live Facebook post was not updated.',
+        })
+      }
+
+      try {
+        await updateFacebookPostMessage({ postId: result.externalId, accessToken: pageAccessToken, message, isVideo: Boolean(post.videoUrl) })
+        return normalizePlatformResult({ ...result, message: '' })
+      } catch (error) {
+        return normalizePlatformResult({
+          ...result,
+          message: `CMS caption saved, but the live Facebook post was not updated: ${getSocialPublishErrorMessage(error, 'facebook')}`,
+        })
+      }
+    }),
+  )
+  const patch = {
+    imageUrl,
+    videoUrl,
+    message,
+    platformResults,
+    updatedAt: getServerTimestamp(),
+    updatedBy: formatActor(adminUser),
+  }
+
+  await docRef.update(patch)
+  return normalizeSocialPostRecord(post.id, { ...post, imageUrl, videoUrl, message, platformResults, updatedAt: updatedAtIso, updatedBy: patch.updatedBy })
+}
+
+async function retrySocialPost(postId, adminUser = {}, property) {
+  cleanupExpiredSocialPostImages().catch(() => {})
+
+  const { docRef, post } = await getSocialPostDoc(postId)
+
+  if (post.deletedAt) {
+    throw new HttpError(400, 'Deleted social posts cannot be retried.')
+  }
+
+  const retryPlatforms = post.platformResults
+    .filter((result) => result.status !== 'published')
+    .map((result) => result.platform)
+    .filter((platform) => ALLOWED_PLATFORMS.has(platform))
+
+  if (retryPlatforms.length === 0) {
+    throw new HttpError(400, 'This post has no failed or incomplete platforms to retry.')
+  }
+
+  const normalizedProperty = normalizePublishedProperty(property || {
+    slug: post.propertySlug,
+    name: post.propertyName,
+  })
+  const retryResults = await publishSocialPostToPlatforms({
+    property: normalizedProperty,
+    baseMessage: post.message,
+    imageUrl: post.imageUrl,
+    videoUrl: post.videoUrl,
+    platforms: retryPlatforms,
+  })
+  const retryResultByPlatform = new Map(retryResults.map((result) => [result.platform, result]))
+  const platformResults = post.platformResults.map((result) => retryResultByPlatform.get(result.platform) || result)
+  const status = computePostStatus(platformResults)
+  const actor = formatActor(adminUser)
+  const nowIso = new Date().toISOString()
+
+  await docRef.update({
+    status,
+    platformResults,
+    updatedAt: getServerTimestamp(),
+    updatedBy: actor,
+  })
+
+  return normalizeSocialPostRecord(post.id, {
+    ...post,
+    status,
+    platformResults,
+    updatedAt: nowIso,
+    updatedBy: actor,
+  })
+}
+
+async function setSocialPostHidden(postId, hidden, adminUser = {}, options = {}) {
+  const { docRef, post } = await getSocialPostDoc(postId)
+  const normalizedHidden = hidden === true
+  const nowIso = new Date().toISOString()
+  const actor = formatActor(adminUser)
+  const platformResults = await applySocialPlatformAction(post, {
+    action: 'hide',
+    hidden: normalizedHidden,
+    platforms: options.platforms,
+  })
+  const patch = normalizedHidden
+    ? {
+        hidden: true,
+        hiddenAt: getServerTimestamp(),
+        hiddenBy: actor,
+        platformResults,
+        updatedAt: getServerTimestamp(),
+        updatedBy: actor,
+      }
+    : {
+        hidden: false,
+        hiddenAt: '',
+        hiddenBy: '',
+        platformResults,
+        updatedAt: getServerTimestamp(),
+        updatedBy: actor,
+      }
+
+  await docRef.update(patch)
+
+  return normalizeSocialPostRecord(post.id, {
+    ...post,
+    hidden: normalizedHidden,
+    hiddenAt: normalizedHidden ? nowIso : '',
+    hiddenBy: normalizedHidden ? actor : '',
+    platformResults,
+    updatedAt: nowIso,
+  })
+}
+
+async function deleteSocialPost(postId, adminUser = {}, options = {}) {
+  const { docRef, post } = await getSocialPostDoc(postId)
+  const nowIso = new Date().toISOString()
+  const actor = formatActor(adminUser)
+  const platformResults = await applySocialPlatformAction(post, {
+    action: 'delete',
+    platforms: options.platforms,
+  })
+
+  await docRef.update({
+    deletedAt: getServerTimestamp(),
+    deletedBy: actor,
+    hidden: true,
+    hiddenAt: getServerTimestamp(),
+    hiddenBy: actor,
+    platformResults,
+    updatedAt: getServerTimestamp(),
+    updatedBy: actor,
+  })
+
+  return normalizeSocialPostRecord(post.id, {
+    ...post,
+    deletedAt: nowIso,
+    deletedBy: actor,
+    hidden: true,
+    hiddenAt: nowIso,
+    hiddenBy: actor,
+    platformResults,
+    updatedAt: nowIso,
+  })
+}
+
+async function hideExternalSocialPost(payload = {}, adminUser = {}) {
+  const propertySlug = normalizePropertySlug(payload?.propertySlug)
+  const platform = String(payload?.platform ?? '').trim().toLowerCase()
+  const externalId = String(payload?.externalId ?? '').trim()
+
+  if (!ALLOWED_PLATFORMS.has(platform) || !externalId) {
+    throw new HttpError(400, 'A Facebook or Instagram post id is required.')
+  }
+
+  const actor = formatActor(adminUser)
+  const db = getDb()
+  const docRef = db.collection(SOCIAL_POST_COLLECTION).doc()
+  const nowIso = new Date().toISOString()
+  const record = {
+    propertySlug,
+    propertyName: String(payload?.propertyName ?? '').trim(),
+    message: String(payload?.message ?? '').trim() || 'External social post hidden from CMS history.',
+    imageUrl: String(payload?.imageUrl ?? '').trim(),
+    status: 'published',
+    platformResults: [normalizePlatformResult({ platform, status: 'published', externalId })],
+    createdAt: nowIso,
+    updatedAt: nowIso,
+    createdBy: actor,
+    updatedBy: actor,
+    hidden: true,
+    hiddenAt: nowIso,
+    hiddenBy: actor,
+    deletedAt: nowIso,
+    deletedBy: actor,
+  }
+
+  await docRef.set({
+    ...record,
+    createdAt: getServerTimestamp(),
+    updatedAt: getServerTimestamp(),
+    hiddenAt: getServerTimestamp(),
+    deletedAt: getServerTimestamp(),
+  })
 
   return normalizeSocialPostRecord(docRef.id, record)
 }
@@ -637,16 +1277,28 @@ function normalizeSummaryDateRange({ startDate, endDate } = {}) {
   return { startDate: addDays(today, -DEFAULT_SUMMARY_WINDOW_DAYS), endDate: today }
 }
 
-async function getPropertySocialSummary({ propertySlug, startDate, endDate }) {
-  const normalizedSlug = normalizePropertySlug(propertySlug)
+async function getPropertySocialSummary({ propertySlug, property, startDate, endDate, includeHidden = false }) {
+  const normalizedSlug = normalizePropertySlug(propertySlug || property?.slug)
   const dateRange = normalizeSummaryDateRange({ startDate, endDate })
+  const normalizedProperty = property || { slug: normalizedSlug }
 
-  const [visitorEngagement, posts] = await Promise.all([
+  const [visitorEngagement, posts, allStoredPosts, relatedPosts] = await Promise.all([
     getPropertyEngagementSummary({ itemType: 'property', itemId: normalizedSlug, ...dateRange }),
-    listSocialPostsForProperty(normalizedSlug),
+    listSocialPostsForProperty(normalizedSlug, { includeHidden }),
+    listSocialPostsForProperty(normalizedSlug, { includeHidden: true, includeDeleted: true }),
+    findSocialPostsForProperty(normalizedProperty, dateRange).catch((error) => ({
+      status: 'unavailable',
+      message: error instanceof Error ? error.message : 'Unable to load related social posts.',
+      dateRange,
+      posts: [],
+    })),
   ])
+  const suppressedExternalPostKeys = allStoredPosts
+    .flatMap((post) => post.platformResults)
+    .map((result) => `${String(result.platform ?? '').trim().toLowerCase()}:${String(result.externalId ?? '').trim()}`)
+    .filter((key) => !key.endsWith(':'))
 
-  return { propertySlug: normalizedSlug, dateRange, visitorEngagement, posts }
+  return { propertySlug: normalizedSlug, dateRange, visitorEngagement, posts, relatedPosts, suppressedExternalPostKeys }
 }
 
 // --- Finding existing Facebook posts made outside this app ------------------
@@ -1042,19 +1694,37 @@ async function lookupFacebookPostByUrl(url) {
 }
 
 exports.createSocialPost = createSocialPost
+exports.createSocialVideoUpload = createSocialVideoUpload
+exports.deleteSocialPost = deleteSocialPost
 exports.findFacebookPostsForProperty = findFacebookPostsForProperty
 exports.findInstagramPostsForProperty = findInstagramPostsForProperty
 exports.findSocialPostsForProperty = findSocialPostsForProperty
 exports.getPropertySocialSummary = getPropertySocialSummary
 exports.getSocialConnectionStatus = getSocialConnectionStatus
+exports.hideExternalSocialPost = hideExternalSocialPost
 exports.listSocialPostsForProperty = listSocialPostsForProperty
 exports.lookupFacebookPostByUrl = lookupFacebookPostByUrl
 exports.refreshSocialPostMetrics = refreshSocialPostMetrics
+exports.retrySocialPost = retrySocialPost
+exports.setSocialPostHidden = setSocialPostHidden
 exports.SOCIAL_MEDIA_SECRETS = SOCIAL_MEDIA_SECRETS
+exports.updateSocialPost = updateSocialPost
 exports._test = {
+  buildDownloadUrl,
+  appendPropertyLinkToMessage,
+  createPlatformMessage,
+  cleanupExpiredSocialPostImages,
   computePostStatus,
   extractFacebookPostReference,
+  getDateFromSocialPostImagePath,
+  getSocialPublishErrorMessage,
   getPropertyMatchTerms,
+  normalizeImageUrl,
+  normalizeVideoUrl,
+  normalizePostMedia,
+  publishFacebookPost,
+  publishInstagramPost,
+  waitForInstagramVideo,
   normalizePlatforms,
   normalizePublishedProperty,
   normalizeSocialPostRecord,
