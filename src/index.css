@@ -9319,7 +9319,7 @@ button.admin-auth-badge {
   align-items: start;
 }
 
-.admin-field span {
+.admin-field > span {
   color: var(--brand-navy);
   font-size: 0.82rem;
   font-weight: 700;
@@ -9647,7 +9647,7 @@ button.admin-auth-badge {
   line-height: 1.05;
 }
 
-.admin-document-grid--content .admin-field span {
+.admin-document-grid--content .admin-field > span {
   font-size: 0.76rem;
   letter-spacing: 0.06em;
 }
@@ -14425,3 +14425,93 @@ button.admin-auth-badge {
 .admin-social-empty {
   color: #4b5563;
 }
+
+/* Ferry sections share the car barge typography, cards, schedules and rate rows. */
+.passenger-ferry-title-lines > span { display: block; }
+
+.car-barge-schedule-columns.passenger-ferry-period-columns {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.passenger-ferry-period-columns > .car-barge-schedule-column + .car-barge-schedule-column {
+  margin-top: 0;
+  padding: 0.75rem 0 0 0.9rem;
+  border-top: 0;
+  border-left: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.passenger-ferry-period-columns .car-barge-schedule-column {
+  min-width: 0;
+  padding: 0.45rem 0.55rem 0 0;
+}
+
+.passenger-ferry-period-columns > .car-barge-schedule-column + .car-barge-schedule-column {
+  padding: 0.45rem 0 0 0.55rem;
+}
+
+.passenger-ferry-period-columns .passenger-ferry-time-grid {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1rem;
+  margin-top: 0.2rem;
+  align-content: start;
+}
+
+.passenger-ferry-time-grid .car-barge-time-entry {
+  flex: 0 0 auto;
+  min-width: 0;
+  margin: 0;
+  padding: 0.18rem 0;
+  font-size: 0.85rem;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.passenger-ferry-schedule-heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 0.5rem 1rem;
+}
+
+.passenger-ferry-schedule-heading .car-barge-schedule-tab-list {
+  flex: 0 0 auto;
+}
+
+.car-barge-schedule-columns.passenger-ferry-period-columns--toggle {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.passenger-ferry-period-columns--toggle > .car-barge-schedule-column,
+.passenger-ferry-period-columns--toggle > .car-barge-schedule-column + .car-barge-schedule-column {
+  align-content: start;
+  padding: 0.45rem 0 0;
+  border: 0;
+  margin: 0;
+}
+
+.passenger-ferry-period-columns--toggle > .car-barge-schedule-column[hidden] {
+  display: none;
+}
+
+.car-barge-operator-meta.passenger-ferry-information-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.passenger-ferry-information-websites {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.3rem 0.65rem;
+  margin-top: 0.65rem;
+  font-weight: 400;
+}
+
+@media (max-width: 640px) {
+  .car-barge-operator-meta.passenger-ferry-information-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+.passenger-ferry-information-section { margin-top: 1.5rem; }

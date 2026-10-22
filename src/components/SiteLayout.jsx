@@ -1,6 +1,7 @@
 import { useEffect, useEffectEvent, useRef, useState } from 'react'
 import { Link, useLocation } from '../lib/router'
 import { resolveLinkRenderConfig } from '../lib/linkRecords'
+import { richTextValueToPlainText } from '../lib/richTextValue'
 import { getSiteThemeCssProperties, getSiteThemeRuleOverrideCssText } from '../lib/siteThemeSettings'
 import { useAdminSession } from '../lib/useAdminSession'
 import { useSiteShellContent } from '../lib/useSiteContent'
@@ -385,6 +386,7 @@ export function SiteFrame({ children, interactive = true, pathname, siteShell })
   const mobileNavRef = useRef(null)
   const header = siteShell?.header ?? {}
   const footer = siteShell?.footer ?? {}
+  const isJohnnyLuceCredit = /^Developed by Johnny Luce$/i.test(richTextValueToPlainText(footer.designCredit))
   const baseNavItems = expandLocalAttractionsNavItems(header.primaryNav)
   const siteNavItems = interactive && isAdmin ? [...baseNavItems, ADMIN_NAV_ITEM] : baseNavItems
   const footerNavItems = expandLocalAttractionsNavItems(footer.primaryNav)
@@ -583,7 +585,16 @@ export function SiteFrame({ children, interactive = true, pathname, siteShell })
         <div className="footer-bottom">
           <div className="footer-bottom-inner">
             <RichTextValue as="p" className="footer-copyright" value={footer.copyright} />
-            <RichTextValue as="p" className="footer-design" value={footer.designCredit} />
+            {isJohnnyLuceCredit ? (
+              <p className="footer-design">
+                Developed by{' '}
+                <NavText href="https://johnnyluce.com" interactive={interactive}>
+                  Johnny Luce
+                </NavText>
+              </p>
+            ) : (
+              <RichTextValue as="p" className="footer-design" value={footer.designCredit} />
+            )}
           </div>
         </div>
       </footer>

@@ -264,6 +264,8 @@ Current coded slice:
 - The harness is excluded from production builds and stores a saved fixture only in browser session storage after an explicit user action.
 - A deterministic Playwright scenario now covers new empty page creation, add, Inspector field edit, insert, duplicate, move up, move down, hide, show, delete, undo, redo, explicit save, reload, and browser refresh recovery.
 - The browser scenario is part of `npm run check`; it does not save, publish, seed, or otherwise mutate site content.
+- `npm run test:passenger-ferry-editor` checks font-size presets, custom sizes, repeated changes, and preview rendering using an in-memory ferry page. Formatting menus rendered outside the canvas remain part of the active editor.
+- `npm run test:rich-text-formatting` checks computed text sizes across existing inline styles, partial selections, multiple blocks, and Default resets while preserving links, emphasis, and colors.
 
 ### Phase 3: Schema-Driven Inspector
 

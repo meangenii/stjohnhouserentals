@@ -844,6 +844,62 @@ function cleanupRichTextStyleSpans(root) {
   })
 }
 
+function normalizeFontSizeWrapper(wrapper, normalizedValue) {
+  // Selected content can already contain sized spans. Their more specific sizes
+  // would otherwise override the size just applied to the surrounding wrapper.
+  Array.from(wrapper.querySelectorAll('[style]')).forEach((element) => {
+    element.style.removeProperty('font-size')
+
+    if (!element.getAttribute('style')) {
+      element.removeAttribute('style')
+    }
+  })
+
+  const blockSelector = 'blockquote, div, h1, h2, h3, h4, h5, h6, li, ol, p, table, tbody, td, th, thead, tr, ul'
+
+  if (!wrapper.querySelector(blockSelector)) {
+    return wrapper
+  }
+
+  // Paragraph and heading CSS sets its own font size. Keep size spans inside
+  // those blocks so both the editor and public page render the requested size.
+  wrapper.style.removeProperty('font-size')
+  let lastSizedWrapper = null
+
+  function wrapInlineChildren(container) {
+    let inlineWrapper = null
+
+    Array.from(container.childNodes).forEach((child) => {
+      if (child instanceof Element && (child.matches(blockSelector) || child.querySelector(blockSelector))) {
+        inlineWrapper = null
+        wrapInlineChildren(child)
+        return
+      }
+
+      if (!inlineWrapper) {
+        inlineWrapper = document.createElement('span')
+        inlineWrapper.style.fontSize = normalizedValue
+        container.insertBefore(inlineWrapper, child)
+      }
+
+      inlineWrapper.append(child)
+      lastSizedWrapper = inlineWrapper
+    })
+  }
+
+  wrapInlineChildren(wrapper)
+
+  if (!wrapper.getAttribute('style')) {
+    wrapper.removeAttribute('style')
+  }
+
+  if (wrapper.attributes.length === 0) {
+    unwrapElement(wrapper)
+  }
+
+  return lastSizedWrapper
+}
+
 function clearRichTextFontSize(root, range) {
   let changed = false
   const selectedSpans = Array.from(root.querySelectorAll('span[style]')).filter(
@@ -1095,8 +1151,9 @@ export function applyRichTextFontSize(root, nextValue, { collapsedBehavior = 'se
         }
 
         blockElement.appendChild(blockWrapper)
+        const sizedWrapper = normalizeFontSizeWrapper(blockWrapper, normalizedValue)
         cleanupRichTextStyleSpans(root)
-        selectNodeContents(blockWrapper)
+        selectNodeContents(sizedWrapper)
         return true
       }
 
@@ -1116,19 +1173,22 @@ export function applyRichTextFontSize(root, nextValue, { collapsedBehavior = 'se
       }
 
       root.appendChild(wrapperAtRoot)
+      const sizedWrapper = normalizeFontSizeWrapper(wrapperAtRoot, normalizedValue)
       cleanupRichTextStyleSpans(root)
-      selectNodeContents(wrapperAtRoot)
+      selectNodeContents(sizedWrapper)
       return true
     }
 
     anchorSizedSpan.style.fontSize = normalizedValue
+    normalizeFontSizeWrapper(anchorSizedSpan, normalizedValue)
     cleanupRichTextStyleSpans(root)
     return true
   }
 
   surroundRangeWithElement(range, wrapper)
+  const sizedWrapper = normalizeFontSizeWrapper(wrapper, normalizedValue)
   cleanupRichTextStyleSpans(root)
-  selectNodeContents(wrapper)
+  selectNodeContents(sizedWrapper)
   return true
 }
 

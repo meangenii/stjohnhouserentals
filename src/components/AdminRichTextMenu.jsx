@@ -290,6 +290,7 @@ export function AdminRichTextMenu({
           <div
             ref={panelRef}
             className={`admin-rich-text-menu-panel admin-rich-text-menu-panel--portal admin-rich-text-menu-panel--${menuKind}`}
+            data-admin-inline-editable="true"
             role="listbox"
             aria-label={label}
             style={{

@@ -1,0 +1,152 @@
+{
+  "capturedAt": "2026-10-22T15:51:54.133Z",
+  "snapshotDate": "2026-10-22",
+  "source": "https://www.stjohnhouserentals.com/api/charters",
+  "charterCount": 6,
+  "charters": [
+    {
+      "id": "mandolin",
+      "slug": "mandolin",
+      "path": "/charter-boat-rentals/mandolin",
+      "name": "Mandolin | St. John Charter Boat | St. John House Rentals",
+      "active": true,
+      "sortOrder": 0,
+      "shortDescription": "Mandolin a private 36-foot ketch sailing out of Coral Bay, St. John, offering customized half-day, full-day, and sunset charters for up to 6 guests, plus transport to Lime Out VI.",
+      "phoneNumber": "617-312-2138",
+      "email": "",
+      "website": "https://coralbaystjohn.com/charter-boats/",
+      "heroImage": {
+        "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fcharters%2Fmandolin%2Fmandolin-a-classic-36ft-ketch-02.avif?alt=media&token=625c9237-dcbf-49db-805e-722be0fa2696",
+        "alt": "Mandolin, a classic 36-foot ketch sailboat captained by USCG Captain Robert Silverman",
+        "title": "Mandolin",
+        "width": null,
+        "height": null,
+        "originalWidth": null,
+        "originalHeight": null
+      },
+      "pageTitle": "Mandolin | St. John Charter Boat | St. John House Rentals",
+      "contentHtml": "",
+      "externalLinks": []
+    },
+    {
+      "id": "private-luxury-power-catamaran-adventures",
+      "slug": "private-luxury-power-catamaran-adventures",
+      "path": "/charter-boat-rentals/private-luxury-power-catamaran-adventures",
+      "name": "Salty Viking | St. John Charter Boat | St. John House Rentals",
+      "active": true,
+      "sortOrder": 1,
+      "shortDescription": "Discover the US & British Virgin Islands on Salty Viking- Premier choice for luxury boat charters.",
+      "phoneNumber": "",
+      "email": "info@saltyvikingcharters.com",
+      "website": "https://saltyvikingcharters.com/",
+      "heroImage": {
+        "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fcharters%2Fprivate-luxury-power-catamaran-adventures%2Fprivate-luxury-power-catamaran-adventures-hero.webp?alt=media&token=d269d142-0cac-4ea4-9ae0-1f2166fa10db",
+        "alt": "",
+        "title": "Salty Viking",
+        "width": null,
+        "height": null,
+        "originalWidth": null,
+        "originalHeight": null
+      },
+      "pageTitle": "Salty Viking | St. John Charter Boat | St. John House Rentals",
+      "contentHtml": "",
+      "externalLinks": []
+    },
+    {
+      "id": "tacoboatstjohn",
+      "slug": "tacoboatstjohn",
+      "path": "/charter-boat-rentals/tacoboatstjohn",
+      "name": "Tacoboatstjohn | St. John Charter Boat | St. John House Rentals",
+      "active": true,
+      "sortOrder": 2,
+      "shortDescription": "Daily shuttle to Lime Out.\n\nEnjoy a few hours going out to the famous floating taco bar in Coral Bay.",
+      "phoneNumber": "1-727-317-8174",
+      "email": "",
+      "website": "https://tacoboatstjohn.com/",
+      "heroImage": {
+        "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fcharters%2Ftacoboatstjohn%2Ftacoboatstjohn-hero.png?alt=media&token=efa28005-8a75-48fd-857a-ef875523ae92",
+        "alt": "Daily shuttle to the Taco Boat in Coral Bay St John",
+        "title": "Tacoboatstjohn",
+        "width": null,
+        "height": null,
+        "originalWidth": null,
+        "originalHeight": null
+      },
+      "pageTitle": "Tacoboatstjohn | St. John Charter Boat | St. John House Rentals",
+      "contentHtml": "",
+      "externalLinks": []
+    },
+    {
+      "id": "flyaway-charters-vi",
+      "slug": "flyaway-charters-vi",
+      "path": "/charter-boat-rentals/flyaway-charters-vi",
+      "name": "FlyAway Charters VI | St. John Charter Boat | St. John House Rentals",
+      "active": true,
+      "sortOrder": 3,
+      "shortDescription": "Every charter at FlyAway Charters is private and customized.",
+      "phoneNumber": "340-514-9627",
+      "email": "info@flyawaychartersvi.com",
+      "website": "https://flyawaychartersvi.com/",
+      "heroImage": {
+        "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fcharters%2Fflyaway-charters-vi%2Fflyaway-charters-vi-hero.jpg?alt=media&token=69af6352-a492-4ff5-ab58-6496b167735e",
+        "alt": "",
+        "title": "FlyAway Charters VI",
+        "width": null,
+        "height": null,
+        "originalWidth": null,
+        "originalHeight": null
+      },
+      "pageTitle": "FlyAway Charters VI | St. John Charter Boat | St. John House Rentals",
+      "contentHtml": "",
+      "externalLinks": []
+    },
+    {
+      "id": "island-roots",
+      "slug": "island-roots",
+      "path": "/charter-boat-rentals/island-roots",
+      "name": "Island Roots | St. John Charter Boat | St. John House Rentals",
+      "active": true,
+      "sortOrder": 4,
+      "shortDescription": "Island Roots Charters utilize a fleet of Power Catamarans ranging from 20’ to 33’. All our boats operate out of St. John, USVI.",
+      "phoneNumber": "1-340-643-5000",
+      "email": "IslandRootsCharters@gmail.com",
+      "website": "https://www.islandrootscharters.com/",
+      "heroImage": {
+        "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fcharters%2Fisland-roots%2Fisland-roots-hero.jpg?alt=media&token=0c59ddb8-1773-41a9-959a-edef9e84dbf5",
+        "alt": "",
+        "title": "Island Roots",
+        "width": null,
+        "height": null,
+        "originalWidth": null,
+        "originalHeight": null
+      },
+      "pageTitle": "Island Roots | St. John Charter Boat | St. John House Rentals",
+      "contentHtml": "",
+      "externalLinks": []
+    },
+    {
+      "id": "boat-bvi",
+      "slug": "boat-bvi",
+      "path": "/charter-boat-rentals/boat-bvi",
+      "name": "Boat BVI | St. John Charter Boat | St. John House Rentals",
+      "active": true,
+      "sortOrder": 5,
+      "shortDescription": "The British Virgin Islands has always been and continues to be recognized as a world leader of great places to go sailing.",
+      "phoneNumber": "508-388-1768",
+      "email": "charters@luxuryachtvacation.com",
+      "website": "https://luxuryachtvacation.com/british-virgin-islands/",
+      "heroImage": {
+        "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fcharters%2Fboat-bvi%2Fboat-bvi-hero.jpg?alt=media&token=6a80d58a-c965-4776-ab84-41b53a53969a",
+        "alt": "",
+        "title": "Boat BVI",
+        "width": null,
+        "height": null,
+        "originalWidth": null,
+        "originalHeight": null
+      },
+      "pageTitle": "Boat BVI | St. John Charter Boat | St. John House Rentals",
+      "contentHtml": "",
+      "externalLinks": []
+    }
+  ]
+}
