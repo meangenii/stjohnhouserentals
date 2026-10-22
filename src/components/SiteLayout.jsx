@@ -12,8 +12,8 @@ import { RichTextValue } from './RichTextValue'
 const ADMIN_NAV_ITEM = { label: 'Editor', path: '/admin', matchPaths: ['/admin'] }
 const DESKTOP_NAV_MEDIA_QUERY = '(min-width: 900px)'
 const LOCAL_ATTRACTIONS_NAV_ITEMS = [
-  { label: 'Beaches', path: '/map#island-map', matchPaths: ['/map'] },
   { label: 'Restaurants', path: '/map#dining-guide', matchPaths: ['/map'] },
+  { label: 'Beaches', path: '/map#island-map', matchPaths: ['/map'] },
 ]
 
 function getMediaQueryMatches(query, fallback = false) {
@@ -73,7 +73,7 @@ function normalizeKnownNavLabel(item) {
 }
 
 function expandLocalAttractionsNavItems(items = []) {
-  return (Array.isArray(items) ? items : []).flatMap((item) => {
+  const expandedItems = (Array.isArray(items) ? items : []).flatMap((item) => {
     const normalizedItem = normalizeKnownNavLabel(item)
 
     if (isLocalAttractionsNavItem(normalizedItem)) {
@@ -91,6 +91,22 @@ function expandLocalAttractionsNavItems(items = []) {
 
     return [normalizedItem]
   })
+
+  function isMapSection(item, hash) {
+    const destination = String(item?.path || item?.href || '')
+    return normalizeNavPath(destination) === '/map' && destination.split('#')[1] === hash
+  }
+
+  const beachIndex = expandedItems.findIndex(item => isMapSection(item, 'island-map'))
+  const restaurantIndex = expandedItems.findIndex(item => isMapSection(item, 'dining-guide'))
+
+  if (beachIndex >= 0 && restaurantIndex >= 0 && beachIndex < restaurantIndex) {
+    const [beaches] = expandedItems.splice(beachIndex, 1)
+    const nextRestaurantIndex = expandedItems.findIndex(item => isMapSection(item, 'dining-guide'))
+    expandedItems.splice(nextRestaurantIndex + 1, 0, beaches)
+  }
+
+  return expandedItems
 }
 
 function scrollCurrentPageHashLink(destination = '') {

@@ -1,8 +1,10 @@
-import { useLayoutEffect, useState } from 'react'
+import { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { useLocation } from '../lib/router'
 import { EditableBackgroundSection, EditableImage, EditableLink, EditableText } from '../components/AdminInlinePageEdit'
 import { PageLoadingState } from '../components/PageLoadingState'
 import { RestaurantDirectoryPanel } from '../components/RestaurantDirectoryPanel'
+import { RichTextValue } from '../components/RichTextValue'
+import { HeroQuickNav } from '../components/TravelPageQuickNav'
 import { buildPhoneHref } from '../lib/contactLinks'
 import { getContentImageSrc } from '../lib/contentAssets'
 import { buildRestaurantOnlineHref } from '../lib/restaurantLinks'
@@ -23,6 +25,35 @@ const DINING_FOOD_FILTERS = [
   { id: 'food-trucks', label: 'Food Trucks', pattern: /food truck/i },
 ]
 const LOCAL_ATTRACTIONS_HASH_TARGETS = new Set(['island-map', 'dining-guide'])
+
+function FullMapOverlay({ image, label }) {
+  const dialogRef = useRef(null)
+  const [open, setOpen] = useState(false)
+
+  useEffect(() => {
+    if (!open) return undefined
+    const dialog = dialogRef.current
+    const previousOverflow = document.body.style.overflow
+    dialog.showModal()
+    document.body.style.overflow = 'hidden'
+    return () => {
+      dialog.close()
+      document.body.style.overflow = previousOverflow
+    }
+  }, [open])
+
+  return <>
+    <button className="button-link local-attractions-map-button" type="button" onClick={() => setOpen(true)}>
+      <RichTextValue value={label || 'View Full Map'} />
+    </button>
+    <dialog ref={dialogRef} className="local-attractions-map-dialog" aria-label="Full island map" onCancel={() => setOpen(false)} onClose={() => setOpen(false)} onClick={event => { if (event.target === event.currentTarget) setOpen(false) }}>
+      <div className="local-attractions-map-dialog-content">
+        <button autoFocus type="button" className="button-link local-attractions-map-dialog-close" aria-label="Close full map" onClick={() => setOpen(false)}>Close map ×</button>
+        <img src={getContentImageSrc(image)} alt={image?.alt || 'Full map of St. John'} />
+      </div>
+    </dialog>
+  </>
+}
 
 function readLocalAttractionsHashTarget(hash = '') {
   if (!hash) {
@@ -150,7 +181,9 @@ function DiningSection({ restaurants, sectionIndex, title }) {
                   </div>
                 )}
               </div>
-            </article>
+
+
+    </article>
           )
         })}
       </div>
@@ -250,59 +283,10 @@ export function LocalAttractionsPage() {
         </div>
       </EditableBackgroundSection>
 
-      <section className="local-attractions-map-section" id="island-map">
-        <div className="local-attractions-intro-row">
-          <div className="local-attractions-intro-copy">
-            <p className="local-attractions-eyebrow">Plan your island day</p>
-            <EditableText as="h2" label="Intro Title" multiline path={['intro', 'title']} rows={3} value={page.intro.title}>
-              {page.intro.title}
-            </EditableText>
-            {page.intro.paragraphs.map((paragraph, index) => {
-              const displayParagraph = normalizeMapPositionCopy(paragraph)
-
-              return (
-                <EditableText as="p" key={index} label={`Intro Paragraph ${index + 1}`} multiline path={['intro', 'paragraphs', index]} rows={5} value={displayParagraph}>
-                  {displayParagraph}
-                </EditableText>
-              )
-            })}
-          </div>
-
-          <EditableLink
-            className="local-attractions-map-button"
-            destination={mapActionUrl}
-            destinationLabel="Map Button Link"
-            destinationPath={['map', 'action', 'href']}
-            external
-            link={page.map.action}
-            linkPath={['map', 'action']}
-            label={page.map.action.label}
-            labelLabel="Map Button Text"
-            labelPath={['map', 'action', 'label']}
-            presentation="button"
-          />
-        </div>
-
-        <div className="local-attractions-map-card">
-          <EditableImage
-            alt={page.map.image.alt}
-            className="local-attractions-map-image"
-            decoding="async"
-            fetchPriority="low"
-            image={page.map.image}
-            path={['map', 'image']}
-            height="900"
-            loading="lazy"
-            onLoad={handleMapImageLoad}
-            src={mapImageUrl}
-            width="1400"
-          />
-          <div className="local-attractions-map-caption">
-            <span>Virgin Islands National Park</span>
-            <span>Tap &quot;View Full Map&quot; for a closer look</span>
-          </div>
-        </div>
-      </section>
+      <HeroQuickNav sections={[
+        { id: 'dining-guide', label: 'Restaurants' },
+        { id: 'island-map', label: 'Beaches' },
+      ]} />
 
       <section className="local-attractions-dining-section" id="dining-guide">
         <header className="local-attractions-dining-header">
@@ -360,6 +344,59 @@ export function LocalAttractionsPage() {
         {diningSections.map((section) => (
           <DiningSection key={section.sectionIndex} restaurants={section.restaurants} sectionIndex={section.sectionIndex} title={section.title} />
         ))}
+      </section>
+      <section className="local-attractions-map-section" id="island-map">
+        <div className="local-attractions-intro-row">
+          <div className="local-attractions-intro-copy">
+            <p className="local-attractions-eyebrow">Plan your island day</p>
+            <EditableText as="h2" label="Intro Title" multiline path={['intro', 'title']} rows={3} value={page.intro.title}>
+              {page.intro.title}
+            </EditableText>
+            {page.intro.paragraphs.map((paragraph, index) => {
+              const displayParagraph = normalizeMapPositionCopy(paragraph)
+
+              return (
+                <EditableText as="p" key={index} label={`Intro Paragraph ${index + 1}`} multiline path={['intro', 'paragraphs', index]} rows={5} value={displayParagraph}>
+                  {displayParagraph}
+                </EditableText>
+              )
+            })}
+          </div>
+
+          {pageEditor ? <EditableLink
+            className="local-attractions-map-button"
+            destination={mapActionUrl}
+            destinationLabel="Map Button Link"
+            destinationPath={['map', 'action', 'href']}
+            external
+            link={page.map.action}
+            linkPath={['map', 'action']}
+            label={page.map.action.label}
+            labelLabel="Map Button Text"
+            labelPath={['map', 'action', 'label']}
+            presentation="button"
+          /> : <FullMapOverlay image={page.map.image} label={page.map.action.label} />}
+        </div>
+
+        <div className="local-attractions-map-card">
+          <EditableImage
+            alt={page.map.image.alt}
+            className="local-attractions-map-image"
+            decoding="async"
+            fetchPriority="low"
+            image={page.map.image}
+            path={['map', 'image']}
+            height="900"
+            loading="lazy"
+            onLoad={handleMapImageLoad}
+            src={mapImageUrl}
+            width="1400"
+          />
+          <div className="local-attractions-map-caption">
+            <span>Virgin Islands National Park</span>
+            <span>Tap &quot;View Full Map&quot; for a closer look</span>
+          </div>
+        </div>
       </section>
     </article>
   )
