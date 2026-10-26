@@ -604,7 +604,7 @@ export function SiteFrame({ children, interactive = true, pathname, siteShell })
             {isJohnnyLuceCredit ? (
               <p className="footer-design">
                 Developed by{' '}
-                <NavText href="https://johnnyluce.com" interactive={interactive}>
+                <NavText href="https://johnnyluce.com" interactive={interactive} target="_blank" rel="noopener noreferrer">
                   Johnny Luce
                 </NavText>
               </p>
