@@ -35,6 +35,8 @@ API references: [Meta Instagram publishing collection](https://www.postman.com/m
 
 ## Invoice Reporting Periods
 
+Invoice social searches recognize `Serenity Villa` (including hashtags and hyphenated links) as an alias for `Serenity Vista Villa` on Facebook and Instagram. Known aliases live alongside `getPropertyMatchTerms` in `functions/src/socialPostRepository.js` and apply only to the matching property. Deploy Functions to enable the search change, then use **Refresh stats** on an existing draft invoice to replace its saved social statistics for its existing reporting period. This code change does not update saved invoices or property names. Run `npm run test:social-posts` for matching regression checks.
+
 The Clients analytics panel and new invoices use `src/lib/invoicePeriods.js` for the same annual statistics window. An explicit property renewal date starts the billed service year. Without one, a past subscription start establishes the anniversary: bill the renewal following the last completed subscription year (or the first renewal if the initial year is still underway). A future subscription start remains the first service start. Statistics cover the preceding subscription year, ending the day before the billed year starts. For example, a June 1, 2025 subscription with no renewal date, viewed in September 2026, bills June 1, 2026 through May 31, 2027 and reports June 1, 2025 through May 31, 2026.
 
 Missing dates require setting property billing through the admin UI; they do not fall back to recent traffic. Derived anniversaries do not modify billing records, and existing invoices retain their stored periods. Run `npm run test:invoice-analytics` to check invoice/PDF contracts and browser agreement between Clients and invoice generation.

@@ -98,6 +98,37 @@ async function main() {
   assert.equal(solLaVieTerms.includes('sol-la-vie'), true)
   assert.equal(solLaVieTerms.includes('sollavie'), true)
   assert.equal(solLaVieTerms.includes('rentalpropertiessollavie'), true)
+  const serenityTerms = socialTest.getPropertyMatchTerms({
+    name: 'Serenity Vista Villa',
+    slug: 'serenity-vista-villa',
+    path: '/rental-properties/serenity-vista-villa',
+  })
+  for (const message of [
+    'Book Serenity Villa on St. John.',
+    'A new look at Serenity Vista Villa.',
+    'Sunset at #SerenityVilla!',
+    'SERENITY VILLA is ready for your visit.',
+    'https://www.stjohnhouserentals.com/rental-properties/serenity-vista-villa',
+    'https://www.stjohnhouserentals.com/serenity-villa',
+  ]) {
+    assert.equal(socialTest.postMentionsProperty({ message }, serenityTerms), true, message)
+    assert.equal(socialTest.postMentionsProperty({ caption: message }, serenityTerms), true, message)
+  }
+  for (const message of ['Enjoy serenity at this villa.', 'Visit Vista Villa.', 'Serenity Bay has a new listing.']) {
+    assert.equal(socialTest.postMentionsProperty({ message }, serenityTerms), false, message)
+  }
+  assert.equal(
+    socialTest.postMentionsProperty({ message: 'Book Serenity Villa.' }, solLaVieTerms),
+    false,
+  )
+  assert.equal(
+    socialTest.getPropertyMatchTerms({ slug: 'serenity-vista-villa' }).includes('serenity villa'),
+    true,
+  )
+  assert.equal(
+    socialTest.getPropertyMatchTerms({ slug: 'renamed-property', adminOriginalSlug: 'serenity-vista-villa' }).includes('serenity villa'),
+    true,
+  )
   assert.equal(
     socialTest.postMentionsProperty(
       { caption: 'Sunset season at #SolLaVie in Coral Bay.' },

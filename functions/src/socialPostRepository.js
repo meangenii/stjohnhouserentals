@@ -1317,12 +1317,20 @@ function normalizeCompactSearchText(value) {
   return normalizeSearchText(value).replace(/[^a-z0-9]+/g, '')
 }
 
+// Keep known social listing names scoped to their canonical property; dropping
+// words from every property name would attribute unrelated posts to invoices.
+const PROPERTY_SOCIAL_SEARCH_ALIASES = new Map([
+  ['serenityvistavilla', ['Serenity Villa']],
+])
+
 // Matches on whole phrases (full property name, full slug/URL) rather than individual
 // words, so a short/common word in a property name ("The Nest") can't match unrelated
 // posts on its own.
 function getPropertyMatchTerms(property) {
   const propertyPath = property?.path || (property?.slug ? `/rental-properties/${property.slug}` : '')
-  const terms = [property?.name, property?.slug, property?.adminOriginalSlug, propertyPath]
+  const aliases = [property?.slug, property?.adminOriginalSlug, property?.name]
+    .flatMap((identity) => PROPERTY_SOCIAL_SEARCH_ALIASES.get(normalizeCompactSearchText(identity)) ?? [])
+  const terms = [property?.name, property?.slug, property?.adminOriginalSlug, propertyPath, ...aliases]
     .map((term) => normalizeSearchText(term))
     .filter((term) => term.length > 2)
 
