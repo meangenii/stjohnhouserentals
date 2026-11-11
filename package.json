@@ -44,7 +44,7 @@
     "test:link-records": "node ./scripts/test-link-records.mjs",
     "test:page-routes": "node ./scripts/test-page-route-settings.mjs",
     "test:server-page-routes": "node ./functions/scripts/test-structured-page-routes.js",
-    "test:edit-locks": "node ./functions/scripts/test-edit-lock-repository.js",
+    "test:edit-locks": "node ./functions/scripts/test-edit-lock-repository.js && node ./scripts/test-edit-lock-retry.mjs",
     "test:firebase-admin-timestamps": "node ./functions/scripts/test-firebase-admin-timestamps.js",
     "test:calendar": "node ./functions/scripts/test-calendar-repository.js",
     "test:invoice-analytics": "node ./functions/scripts/test-invoice-analytics-contract.js && node ./scripts/test-client-analytics.mjs",

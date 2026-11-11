@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { getAdminIdToken } from './adminAuth'
+import { retryEditLock } from './editLockRetry'
 import { acquireEditLock, heartbeatEditLock, releaseEditLock, takeOverEditLock } from './editLockRepository'
 
 const HEARTBEAT_INTERVAL_MS = 15000
@@ -96,7 +97,13 @@ export function useEditLock({ resourceType, resourceId, enabled = true }) {
     async function acquire() {
       setState({ status: 'acquiring', lockedByEmail: '', lockedAt: null, leaseId: '', message: '' })
 
-      const authToken = await getAdminIdToken()
+      let authToken
+      try {
+        authToken = await getAdminIdToken()
+      } catch (error) {
+        if (!isStale()) setState(lockStateFromError(error))
+        return
+      }
 
       if (isStale()) {
         return
@@ -108,7 +115,7 @@ export function useEditLock({ resourceType, resourceId, enabled = true }) {
       }
 
       try {
-        await acquireEditLock(resourceType, resourceId, { authToken, leaseId })
+        await retryEditLock(() => acquireEditLock(resourceType, resourceId, { authToken, leaseId }), { isCancelled: isStale })
 
         if (isStale()) {
           releaseEditLock(resourceType, resourceId, { authToken, leaseId }).catch(() => {})
@@ -127,7 +134,7 @@ export function useEditLock({ resourceType, resourceId, enabled = true }) {
             }
 
             lastAuthToken = heartbeatToken
-            await heartbeatEditLock(resourceType, resourceId, { authToken: heartbeatToken, leaseId })
+            await retryEditLock(() => heartbeatEditLock(resourceType, resourceId, { authToken: heartbeatToken, leaseId }), { isCancelled: isStale })
           } catch (error) {
             if (isStale()) {
               return
@@ -143,7 +150,7 @@ export function useEditLock({ resourceType, resourceId, enabled = true }) {
                   return
                 }
 
-                await acquireEditLock(resourceType, resourceId, { authToken: recoveryToken, leaseId })
+                await retryEditLock(() => acquireEditLock(resourceType, resourceId, { authToken: recoveryToken, leaseId }), { isCancelled: isStale })
                 lastAuthToken = recoveryToken
                 setState({ status: 'editing', lockedByEmail: '', lockedAt: null, leaseId, message: '' })
                 return
@@ -218,6 +225,7 @@ export function useEditLock({ resourceType, resourceId, enabled = true }) {
     leaseId: state.leaseId,
     message: state.message,
     takeOver,
+    retry: () => setTakeoverSeq((currentSeq) => currentSeq + 1),
     isBlocked: state.status === 'locked-by-other',
     isReady: !enabled || !resourceType || !resourceId || state.status === 'editing',
   }

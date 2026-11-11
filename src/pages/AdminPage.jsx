@@ -1259,9 +1259,12 @@ function AdminEditLockNotice({ lock, resourceLabel }) {
 
   if (lock.status === 'error') {
     return (
-      <p className="admin-feedback admin-feedback--error" role="alert">
-        Editing is disabled because edit access could not be secured. {lock.message || 'Refresh the editor and try again.'}
-      </p>
+      <div className="admin-feedback admin-feedback--error" role="alert">
+        <span>Editing is paused because edit access could not be secured. Your draft is still in this editor. {lock.message}</span>
+        <button className="button-link button-link--primary" type="button" onClick={lock.retry}>
+          Retry edit access
+        </button>
+      </div>
     )
   }
 
@@ -1368,6 +1371,7 @@ export function AdminPage() {
     activeSlug: preferredPropertyMode === 'edit' ? preferredPropertySlug : '',
   }))
   const propertyEditorSessionRef = useRef(0)
+  const propertySaveInFlightRef = useRef(false)
   const pageEditorSessionRef = useRef(0)
   const [propertyPreviewViewState, setPropertyPreviewViewState] = useState(() => ({
     key: '',
@@ -2380,6 +2384,8 @@ export function AdminPage() {
   }
 
   async function persistPropertyForm(nextFormState, successMessage = '') {
+    if (propertySaveInFlightRef.current) return null
+    propertySaveInFlightRef.current = true
     const sessionAtStart = propertyEditorSessionRef.current
 
     try {
@@ -2398,8 +2404,15 @@ export function AdminPage() {
         editorMode === 'edit' ? formStateToPersist.originalSlug : '',
         requestOptions,
       )
-      const properties = await listAllProperties(requestOptions)
-      setWorkspaceState({ status: 'ready', properties })
+      // A successful save is authoritative even if refreshing the catalog fails.
+      // Commit the saved identity before any further network request so a new
+      // house cannot remain in create mode after it has already been created.
+      setWorkspaceState((current) => ({
+        ...current,
+        status: 'ready',
+        properties: [...current.properties.filter((property) =>
+          property.slug !== savedProperty.slug && property.slug !== formStateToPersist.originalSlug), savedProperty],
+      }))
 
       if (propertyEditorSessionRef.current !== sessionAtStart) {
         // The editor has since switched to a different property draft; don't clobber it with this save's result.
@@ -2433,6 +2446,8 @@ export function AdminPage() {
 
       setFeedback(error instanceof Error ? error.message : 'Unable to save property changes.')
       return null
+    } finally {
+      propertySaveInFlightRef.current = false
     }
   }
 
