@@ -1,0 +1,1502 @@
+{
+  "auditedAt": "2026-10-28T19:54:43.155Z",
+  "mode": "read-only",
+  "importedRecords": 55,
+  "publicImportedRecords": 45,
+  "reviewRecords": 10,
+  "pageSummaries": [
+    {
+      "sourceUrl": "https://stjohnlinks.com/",
+      "category": "information",
+      "directoryDestinations": 2,
+      "contactAnchors": 0,
+      "counts": {
+        "missing": 1,
+        "other-category-only": 1
+      }
+    },
+    {
+      "sourceUrl": "https://stjohnlinks.com/weddings/",
+      "category": "weddings",
+      "directoryDestinations": 14,
+      "contactAnchors": 0,
+      "counts": {
+        "covered": 9,
+        "held-for-review": 4,
+        "missing": 1
+      }
+    },
+    {
+      "sourceUrl": "https://stjohnlinks.com/scuba-diving/",
+      "category": "scuba-diving",
+      "directoryDestinations": 3,
+      "contactAnchors": 0,
+      "counts": {
+        "covered": 3
+      }
+    },
+    {
+      "sourceUrl": "https://stjohnlinks.com/information/",
+      "category": "information",
+      "directoryDestinations": 19,
+      "contactAnchors": 27,
+      "counts": {
+        "covered": 14,
+        "held-for-review": 4,
+        "missing": 1
+      }
+    },
+    {
+      "sourceUrl": "https://stjohnlinks.com/charter-boats/",
+      "category": "charter-boats",
+      "directoryDestinations": 3,
+      "contactAnchors": 1,
+      "counts": {
+        "covered": 3
+      }
+    },
+    {
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "category": "dining-st-john",
+      "directoryDestinations": 58,
+      "contactAnchors": 46,
+      "counts": {
+        "covered": 13,
+        "shared-record-missing-website": 43,
+        "held-for-review": 2
+      }
+    },
+    {
+      "sourceUrl": "https://stjohnlinks.com/car-rentals/",
+      "category": "car-rentals",
+      "directoryDestinations": 13,
+      "contactAnchors": 18,
+      "counts": {
+        "covered": 13
+      }
+    },
+    {
+      "sourceUrl": "https://stjohnlinks.com/ferry-and-barges/",
+      "category": "ferry-and-barges",
+      "directoryDestinations": 1,
+      "contactAnchors": 7,
+      "counts": {
+        "covered": 1
+      }
+    },
+    {
+      "sourceUrl": "https://stjohnlinks.com/shelley-gorny-schoenherr/",
+      "category": "information",
+      "directoryDestinations": 0,
+      "contactAnchors": 2,
+      "counts": {}
+    }
+  ],
+  "internalPages": [
+    "/",
+    "/car-rentals/",
+    "/charter-boats/",
+    "/dining-st-john/",
+    "/disclaimer/",
+    "/ferry-and-barges/",
+    "/index.php/charter-boats/",
+    "/information/",
+    "/privacy-policy/",
+    "/scuba-diving/",
+    "/shelley-gorny-schoenherr/",
+    "/weddings/"
+  ],
+  "issues": [
+    {
+      "title": "Shelley Gorny Schoenherr",
+      "url": "http://stjohnlinks.com/shelley-gorny-schoenherr/",
+      "category": "information",
+      "sourceUrl": "https://stjohnlinks.com/",
+      "imageOnly": false,
+      "status": "missing"
+    },
+    {
+      "title": "The Island Hook Bracelet",
+      "url": "https://theislandhookbracelet.com/",
+      "category": "information",
+      "sourceUrl": "https://stjohnlinks.com/",
+      "imageOnly": false,
+      "status": "other-category-only",
+      "foundCategories": [
+        "weddings"
+      ]
+    },
+    {
+      "title": "Wedding Massages",
+      "url": "https://massagestjohnvi.com/",
+      "category": "weddings",
+      "sourceUrl": "https://stjohnlinks.com/weddings/",
+      "imageOnly": true,
+      "status": "missing"
+    },
+    {
+      "title": "bmv.vi.gov",
+      "url": "https://bmv.vi.gov/drivers-license/",
+      "category": "information",
+      "sourceUrl": "https://stjohnlinks.com/information/",
+      "bareUrl": true,
+      "status": "missing"
+    },
+    {
+      "title": "Banana Deck",
+      "url": "http://www.thebananadeck.com/",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "imageOnly": false,
+      "phones": [
+        "(340) 693-5055"
+      ],
+      "status": "shared-record-missing-website"
+    },
+    {
+      "title": "Beach Bar",
+      "url": "http://beachbarstjohn.com/",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "imageOnly": false,
+      "phones": [
+        "(340) 777-4220"
+      ],
+      "status": "shared-record-missing-website"
+    },
+    {
+      "title": "Cap’s Place",
+      "url": "https://www.facebook.com/pages/Caps-Place/219911098025854",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "imageOnly": false,
+      "phones": [
+        "(340) 777-2379"
+      ],
+      "status": "shared-record-missing-website"
+    },
+    {
+      "title": "Café Roma",
+      "url": "https://caferomastjohn.com/",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "imageOnly": false,
+      "phones": [
+        "(340) 776-6524"
+      ],
+      "status": "shared-record-missing-website"
+    },
+    {
+      "title": "Cool Desires Ice Cream",
+      "url": "https://www.facebook.com/pages/Cool-Desires/631765270352146",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "imageOnly": false,
+      "status": "shared-record-missing-website"
+    },
+    {
+      "title": "Cruz Bay Landing",
+      "url": "http://www.cruzbaylanding.com/",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "imageOnly": false,
+      "phones": [
+        "(340) 776-6908"
+      ],
+      "status": "shared-record-missing-website"
+    },
+    {
+      "title": "Dave & Jerry’s Island Steakhouse",
+      "url": "https://www.daveandjerrys.com/",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "imageOnly": false,
+      "phones": [
+        "(340) 779-9614"
+      ],
+      "status": "shared-record-missing-website"
+    },
+    {
+      "title": "Extra Virgin Bistro",
+      "url": "http://www.extravirginbistro.com/",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "imageOnly": false,
+      "phones": [
+        "(340) 715-1864"
+      ],
+      "status": "shared-record-missing-website"
+    },
+    {
+      "title": "Greengo’s Caribbean Cantina",
+      "url": "https://greengoscantina.com/",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "imageOnly": false,
+      "phones": [
+        "(340) 777-8226"
+      ],
+      "status": "shared-record-missing-website"
+    },
+    {
+      "title": "Gwen’s",
+      "url": "https://www.facebook.com/gwensplacestjohn/",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "imageOnly": false,
+      "phones": [
+        "(340) 642-0338"
+      ],
+      "status": "shared-record-missing-website"
+    },
+    {
+      "title": "High Tide",
+      "url": "http://www.hightidevi.com/",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "imageOnly": false,
+      "phones": [
+        "(340) 714-6169"
+      ],
+      "status": "shared-record-missing-website"
+    },
+    {
+      "title": "Irie Pops",
+      "url": "https://www.facebook.com/iriepopsvi/",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "imageOnly": false,
+      "status": "shared-record-missing-website"
+    },
+    {
+      "title": "La Tapa",
+      "url": "http://www.latapastjohn.com/",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "imageOnly": false,
+      "phones": [
+        "(340) 693-7755"
+      ],
+      "status": "shared-record-missing-website"
+    },
+    {
+      "title": "Lime Inn",
+      "url": "http://www.limeinn.com/",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "imageOnly": false,
+      "phones": [
+        "(340) 779-4199"
+      ],
+      "status": "shared-record-missing-website"
+    },
+    {
+      "title": "Little Olive",
+      "url": "https://www.facebook.com/pg/littleolivefoodtruck/about/",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "imageOnly": false,
+      "phones": [
+        "(340) 727-8777"
+      ],
+      "status": "shared-record-missing-website"
+    },
+    {
+      "title": "Long Board",
+      "url": "https://www.thelongboardstjohn.com/",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "imageOnly": false,
+      "phones": [
+        "(340) 715-2210"
+      ],
+      "status": "shared-record-missing-website"
+    },
+    {
+      "title": "Morgan’s Mango",
+      "url": "http://morgansmango.com/",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "imageOnly": false,
+      "phones": [
+        "(340) 693-8141"
+      ],
+      "status": "shared-record-missing-website"
+    },
+    {
+      "title": "Nella’s Lounge",
+      "url": "https://whattodo-vi.com/places/nellas-lounge-ww/",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "imageOnly": false,
+      "status": "shared-record-missing-website"
+    },
+    {
+      "title": "North Shore Deli",
+      "url": "http://northshoredeli.restaurantsnapshot.com/",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "imageOnly": false,
+      "phones": [
+        "(340) 777-3061"
+      ],
+      "status": "shared-record-missing-website"
+    },
+    {
+      "title": "Ocean 362",
+      "url": "http://www.ocean362.com/",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "imageOnly": false,
+      "phones": [
+        "(340) 776-0001"
+      ],
+      "status": "shared-record-missing-website"
+    },
+    {
+      "title": "P and P’s By The Sea",
+      "url": "https://www.facebook.com/P-and-Ps-By-The-Sea-1935797469983782",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "imageOnly": false,
+      "phones": [
+        "(340) 693-8587"
+      ],
+      "status": "shared-record-missing-website"
+    },
+    {
+      "title": "The Windmill Bar",
+      "url": "https://windmillbar.com/",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "imageOnly": false,
+      "phones": [
+        "(340) 244-6002"
+      ],
+      "status": "shared-record-missing-website"
+    },
+    {
+      "title": "Ronnie’s Pizza",
+      "url": "https://www.facebook.com/Ronnies-Pizza-an-mo-173384446015419/",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "imageOnly": false,
+      "phones": [
+        "(340) 693-7700"
+      ],
+      "status": "shared-record-missing-website"
+    },
+    {
+      "title": "Shambles Bar and Grill",
+      "url": "https://shamblesvi.com/",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "imageOnly": false,
+      "phones": [
+        "340-777-4015"
+      ],
+      "status": "shared-record-missing-website"
+    },
+    {
+      "title": "Sam & Jack’s Deli",
+      "url": "http://www.samandjacksdeli.com/",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "imageOnly": false,
+      "status": "shared-record-missing-website"
+    },
+    {
+      "title": "Shaibu’s Gourmet Grab & Go",
+      "url": "https://www.facebook.com/oasisprivatechefs/",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "imageOnly": false,
+      "status": "shared-record-missing-website"
+    },
+    {
+      "title": "St. John Scoops",
+      "url": "https://stjohnscoops.myshopify.com/",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "imageOnly": false,
+      "status": "shared-record-missing-website"
+    },
+    {
+      "title": "Sun Dog Café",
+      "url": "http://www.sundogcafe.com/",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "imageOnly": false,
+      "phones": [
+        "(340) 693-8340"
+      ],
+      "status": "shared-record-missing-website"
+    },
+    {
+      "title": "The Tap & Still",
+      "url": "http://www.tapandstill.com/cruzbay.php",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "imageOnly": false,
+      "phones": [
+        "(340) 474-1902"
+      ],
+      "status": "shared-record-missing-website"
+    },
+    {
+      "title": "Tap Room",
+      "url": "http://www.stjohnbrewers.com/",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "imageOnly": false,
+      "phones": [
+        "(340) 715-7775"
+      ],
+      "status": "shared-record-missing-website"
+    },
+    {
+      "title": "The Terrace",
+      "url": "https://www.theterracestjohn.com/",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "imageOnly": false,
+      "phones": [
+        "(340) 779-8550"
+      ],
+      "status": "shared-record-missing-website"
+    },
+    {
+      "title": "Tonys Kitchen",
+      "url": "https://www.facebook.com/p/Tonys-Kitchen-Food-Truck-100078731322037/",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "imageOnly": false,
+      "status": "shared-record-missing-website"
+    },
+    {
+      "title": "St. John Scoops",
+      "url": "https://mongoosejunctionstjohn.com/st-john-scoops",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "imageOnly": false,
+      "status": "shared-record-missing-website"
+    },
+    {
+      "title": "Uncle Joe’s BBQ",
+      "url": "https://www.facebook.com/pages/Uncle-Joes-BBQ/169073239778674",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "imageOnly": false,
+      "phones": [
+        "(340) 693-8806"
+      ],
+      "status": "shared-record-missing-website"
+    },
+    {
+      "title": "Woody’s Seafood Saloon",
+      "url": "http://www.woodysseafood.com/",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "imageOnly": false,
+      "phones": [
+        "(340) 779-4625"
+      ],
+      "status": "shared-record-missing-website"
+    },
+    {
+      "title": "Bajo el Sol Art Bar",
+      "url": "https://bajo-el-sol-gallery.business.site/?utm_source=gmb&utm_medium=referral",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "imageOnly": false,
+      "status": "shared-record-missing-website"
+    },
+    {
+      "title": "Lime Out",
+      "url": "https://www.limeoutvi.com/",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "imageOnly": false,
+      "status": "shared-record-missing-website"
+    },
+    {
+      "title": "Love City Cafe",
+      "url": "https://www.lovecitycafe.com/",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "imageOnly": false,
+      "phones": [
+        "(340) 642-4786"
+      ],
+      "status": "shared-record-missing-website"
+    },
+    {
+      "title": "Ekaete Pink Corner",
+      "url": "https://www.facebook.com/p/Ekaete-Pink-Corner-100054597483043/",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "imageOnly": false,
+      "phones": [
+        "(340) 244-8583"
+      ],
+      "status": "shared-record-missing-website"
+    },
+    {
+      "title": "Miss Lucy’s",
+      "url": "https://www.facebook.com/MissLucysVI/",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "imageOnly": false,
+      "phones": [
+        "(340) 693-5244"
+      ],
+      "status": "shared-record-missing-website"
+    },
+    {
+      "title": "Skinny Legs",
+      "url": "http://www.skinnylegs.com/",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "imageOnly": false,
+      "phones": [
+        "(340) 779-4982"
+      ],
+      "status": "shared-record-missing-website"
+    },
+    {
+      "title": "Johnny Lime",
+      "url": "https://www.johnnylime.com/",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "imageOnly": false,
+      "phones": [
+        "340.513.0032"
+      ],
+      "status": "shared-record-missing-website"
+    },
+    {
+      "title": "Surf Club Cantina",
+      "url": "https://www.isolashoppes.com/",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "imageOnly": false,
+      "phones": [
+        "(340) 473-0521"
+      ],
+      "status": "shared-record-missing-website"
+    }
+  ],
+  "heldForReview": [
+    {
+      "title": "Toes in the Sand",
+      "url": "https://toesinthesandphotography.net/",
+      "category": "weddings",
+      "sourceUrl": "https://stjohnlinks.com/weddings/",
+      "imageOnly": false,
+      "status": "held-for-review"
+    },
+    {
+      "title": "Florist for St. John Weddings",
+      "url": "https://www.sallysbou-quet.com/",
+      "category": "weddings",
+      "sourceUrl": "https://stjohnlinks.com/weddings/",
+      "imageOnly": false,
+      "status": "held-for-review"
+    },
+    {
+      "title": "Rich Greengold Music",
+      "url": "https://www.richgreengoldmusic.com/",
+      "category": "weddings",
+      "sourceUrl": "https://stjohnlinks.com/weddings/",
+      "imageOnly": false,
+      "status": "held-for-review"
+    },
+    {
+      "title": "Queen of Tarts",
+      "url": "https://www.queenoftartsvi.com/weddingcakes/",
+      "category": "weddings",
+      "sourceUrl": "https://stjohnlinks.com/weddings/",
+      "imageOnly": false,
+      "status": "held-for-review"
+    },
+    {
+      "title": "Bethany Moravian Church",
+      "url": "https://antiguanice.com/client.php?id=423&cat=34",
+      "category": "information",
+      "sourceUrl": "https://stjohnlinks.com/information/",
+      "imageOnly": false,
+      "status": "held-for-review"
+    },
+    {
+      "title": "Our Lady of Mount Carmel Catholic Mission",
+      "url": "https://olmc1.org/",
+      "category": "information",
+      "sourceUrl": "https://stjohnlinks.com/information/",
+      "imageOnly": false,
+      "status": "held-for-review"
+    },
+    {
+      "title": "St. John Missionary Baptist Church",
+      "url": "https://www.stjohnmbc.org/",
+      "category": "information",
+      "sourceUrl": "https://stjohnlinks.com/information/",
+      "imageOnly": false,
+      "status": "held-for-review"
+    },
+    {
+      "title": "St. Ursula’s Anglican Church",
+      "url": "https://www.stursula.ch/",
+      "category": "information",
+      "sourceUrl": "https://stjohnlinks.com/information/",
+      "imageOnly": false,
+      "status": "held-for-review"
+    },
+    {
+      "title": "Gecko Gazebo",
+      "url": "http://www.mongoosejunctionstjohn.com/stores/geckogazebobar.html",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "imageOnly": false,
+      "phones": [
+        "(340) 693-8340"
+      ],
+      "status": "held-for-review"
+    },
+    {
+      "title": "Joe’s Rum Hut",
+      "url": "https://rumhutstjohn.com/",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "imageOnly": false,
+      "phones": [
+        "(340) 775-5200"
+      ],
+      "status": "held-for-review"
+    }
+  ],
+  "coveredCount": 56,
+  "contactCoverage": [
+    {
+      "title": "(340) 776-5283",
+      "href": "tel:3407765283",
+      "category": "information",
+      "sourceUrl": "https://stjohnlinks.com/information/",
+      "status": "not-represented-or-source-differs"
+    },
+    {
+      "title": "(340) 776-6400",
+      "href": "tel:3407766400",
+      "category": "information",
+      "sourceUrl": "https://stjohnlinks.com/information/",
+      "status": "not-represented-or-source-differs"
+    },
+    {
+      "title": "(340) 776-6201",
+      "href": "tel:3407766201",
+      "category": "information",
+      "sourceUrl": "https://stjohnlinks.com/information/",
+      "status": "not-represented-or-source-differs"
+    },
+    {
+      "title": "(800)372-8784",
+      "href": "tel:8003728784",
+      "category": "information",
+      "sourceUrl": "https://stjohnlinks.com/information/",
+      "status": "not-represented-or-source-differs"
+    },
+    {
+      "title": "(340) 776-6450",
+      "href": "tel:3407766450",
+      "category": "information",
+      "sourceUrl": "https://stjohnlinks.com/information/",
+      "status": "not-represented-or-source-differs"
+    },
+    {
+      "title": "(340) 776 1277",
+      "href": "tel:3407761277",
+      "category": "information",
+      "sourceUrl": "https://stjohnlinks.com/information/",
+      "status": "not-represented-or-source-differs"
+    },
+    {
+      "title": "(340) 776-6789",
+      "href": "tel:3407766789",
+      "category": "information",
+      "sourceUrl": "https://stjohnlinks.com/information/",
+      "status": "not-represented-or-source-differs"
+    },
+    {
+      "title": "(340) 693-8900",
+      "href": "tel:3406938900",
+      "category": "information",
+      "sourceUrl": "https://stjohnlinks.com/information/",
+      "status": "not-represented-or-source-differs"
+    },
+    {
+      "title": "(340) 776-8311",
+      "href": "tel:3407768311",
+      "category": "information",
+      "sourceUrl": "https://stjohnlinks.com/information/",
+      "status": "not-represented-or-source-differs"
+    },
+    {
+      "title": "(340) 774-4279",
+      "href": "tel:3407744279",
+      "category": "information",
+      "sourceUrl": "https://stjohnlinks.com/information/",
+      "status": "not-represented-or-source-differs"
+    },
+    {
+      "title": "340-776-6731",
+      "href": "tel:3407766731",
+      "category": "information",
+      "sourceUrl": "https://stjohnlinks.com/information/",
+      "status": "not-represented-or-source-differs"
+    },
+    {
+      "title": "(787) 502-5146",
+      "href": "tel:7875025146",
+      "category": "information",
+      "sourceUrl": "https://stjohnlinks.com/information/",
+      "status": "not-represented-or-source-differs"
+    },
+    {
+      "title": "(340) 776 6254",
+      "href": "tel:3407766254",
+      "category": "information",
+      "sourceUrl": "https://stjohnlinks.com/information/",
+      "status": "not-represented-or-source-differs"
+    },
+    {
+      "title": "(340) 776 6291",
+      "href": "tel:3407766291",
+      "category": "information",
+      "sourceUrl": "https://stjohnlinks.com/information/",
+      "status": "not-represented-or-source-differs"
+    },
+    {
+      "title": "(340) 776 6273",
+      "href": "tel:3407766273",
+      "category": "information",
+      "sourceUrl": "https://stjohnlinks.com/information/",
+      "status": "not-represented-or-source-differs"
+    },
+    {
+      "title": "(340) 776 6315",
+      "href": "tel:3407766315",
+      "category": "information",
+      "sourceUrl": "https://stjohnlinks.com/information/",
+      "status": "not-represented-or-source-differs"
+    },
+    {
+      "title": "(340) 779 4477",
+      "href": "tel:3407794477",
+      "category": "information",
+      "sourceUrl": "https://stjohnlinks.com/information/",
+      "status": "not-represented-or-source-differs"
+    },
+    {
+      "title": "(340) 776 6713",
+      "href": "tel:3407766713",
+      "category": "information",
+      "sourceUrl": "https://stjohnlinks.com/information/",
+      "status": "not-represented-or-source-differs"
+    },
+    {
+      "title": "(340) 776 6339",
+      "href": "tel:3407766339",
+      "category": "information",
+      "sourceUrl": "https://stjohnlinks.com/information/",
+      "status": "not-represented-or-source-differs"
+    },
+    {
+      "title": "(340) 693 8884",
+      "href": "tel:3406938884",
+      "category": "information",
+      "sourceUrl": "https://stjohnlinks.com/information/",
+      "status": "not-represented-or-source-differs"
+    },
+    {
+      "title": "(340) 693 8580",
+      "href": "tel:3406938580",
+      "category": "information",
+      "sourceUrl": "https://stjohnlinks.com/information/",
+      "status": "not-represented-or-source-differs"
+    },
+    {
+      "title": "(340) 998-9269",
+      "href": "tel:3409989269",
+      "category": "information",
+      "sourceUrl": "https://stjohnlinks.com/information/",
+      "status": "not-represented-or-source-differs"
+    },
+    {
+      "title": "(340) 693 8830",
+      "href": "tel:3406938830",
+      "category": "information",
+      "sourceUrl": "https://stjohnlinks.com/information/",
+      "status": "not-represented-or-source-differs"
+    },
+    {
+      "title": "(340)776 6881",
+      "href": "tel:3407766881",
+      "category": "information",
+      "sourceUrl": "https://stjohnlinks.com/information/",
+      "status": "covered"
+    },
+    {
+      "title": "(340) 779-2265",
+      "href": "tel:3407792265",
+      "category": "information",
+      "sourceUrl": "https://stjohnlinks.com/information/",
+      "status": "not-represented-or-source-differs"
+    },
+    {
+      "title": "(340) 779-4994",
+      "href": "tel:3407794994",
+      "category": "information",
+      "sourceUrl": "https://stjohnlinks.com/information/",
+      "status": "not-represented-or-source-differs"
+    },
+    {
+      "title": "340.714.4249",
+      "href": "tel:3407144249",
+      "category": "information",
+      "sourceUrl": "https://stjohnlinks.com/information/",
+      "status": "not-represented-or-source-differs"
+    },
+    {
+      "title": "1-727-317-8174",
+      "href": "tel:17273178174",
+      "category": "charter-boats",
+      "sourceUrl": "https://stjohnlinks.com/charter-boats/",
+      "status": "covered"
+    },
+    {
+      "title": "340) 228-4672",
+      "href": "tel:3402284672",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "status": "covered"
+    },
+    {
+      "title": "(340) 693-5055",
+      "href": "tel:3406935055",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "status": "covered"
+    },
+    {
+      "title": "(340) 777-4220",
+      "href": "tel:3407774220",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "status": "covered"
+    },
+    {
+      "title": "(340) 779-2155",
+      "href": "tel:3407792155",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "status": "covered"
+    },
+    {
+      "title": "(340) 777-2379",
+      "href": "tel:3407772379",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "status": "not-represented-or-source-differs"
+    },
+    {
+      "title": "(340) 776-6524",
+      "href": "tel:3407766542",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "status": "source-phone-conflict"
+    },
+    {
+      "title": "(340) 715-5227",
+      "href": "tel:3407155227",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "status": "covered"
+    },
+    {
+      "title": "(340) 776-6908",
+      "href": "tel:3407766908",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "status": "covered"
+    },
+    {
+      "title": "(340) 779-9614",
+      "href": "tel:3407799614",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "status": "covered"
+    },
+    {
+      "title": "(864) 923-6595",
+      "href": "tel:8649236595",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "status": "covered"
+    },
+    {
+      "title": "(340) 715-1864",
+      "href": "tel:3407151864",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "status": "covered"
+    },
+    {
+      "title": "(340) 693-8340",
+      "href": "tel:3406938340",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "status": "covered"
+    },
+    {
+      "title": "(340) 777-8226",
+      "href": "tel:3407778226",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "status": "covered"
+    },
+    {
+      "title": "(340) 642-0338",
+      "href": "tel:3406420338",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "status": "covered"
+    },
+    {
+      "title": "(340) 776-6352",
+      "href": "tel:3407766352",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "status": "covered"
+    },
+    {
+      "title": "(340) 714-6169",
+      "href": "tel:3407146169",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "status": "covered"
+    },
+    {
+      "title": "(340) 201-3054",
+      "href": "tel:3402013054",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "status": "covered"
+    },
+    {
+      "title": "(340) 775-5200",
+      "href": "tel:3407755200",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "status": "held-for-review"
+    },
+    {
+      "title": "(340) 693-7755",
+      "href": "tel:3406937755",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "status": "covered"
+    },
+    {
+      "title": "(340) 779-4199",
+      "href": "tel:3407794199",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "status": "not-represented-or-source-differs"
+    },
+    {
+      "title": "(340) 727-8777",
+      "href": "tel:3407278777",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "status": "covered"
+    },
+    {
+      "title": "(340) 715-2210",
+      "href": "tel:3407152210",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "status": "covered"
+    },
+    {
+      "title": "(340) 693-8400",
+      "href": "tel:3406938400",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "status": "covered"
+    },
+    {
+      "title": "(340) 693-8141",
+      "href": "tel:3406938141",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "status": "covered"
+    },
+    {
+      "title": "(340) 777-3061",
+      "href": "tel:3407773061",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "status": "covered"
+    },
+    {
+      "title": "(340) 776-0001",
+      "href": "tel:3407760001",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "status": "covered"
+    },
+    {
+      "title": "(340) 693-8587",
+      "href": "tel:3406938587",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "status": "covered"
+    },
+    {
+      "title": "(340) 643-4674",
+      "href": "tel:3406434674",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "status": "covered"
+    },
+    {
+      "title": "(340) 244-6002",
+      "href": "tel:3402446002",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "status": "covered"
+    },
+    {
+      "title": "(340) 693-7700",
+      "href": "tel:3406937700",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "status": "covered"
+    },
+    {
+      "title": "340-777-4015",
+      "href": "tel:3407774015",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "status": "covered"
+    },
+    {
+      "title": "(340) 474-1902",
+      "href": "tel:3404741902",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "status": "covered"
+    },
+    {
+      "title": "(340) 715-7775",
+      "href": "tel:3407157775",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "status": "covered"
+    },
+    {
+      "title": "(340) 779-8550",
+      "href": "tel:3407798550",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "status": "covered"
+    },
+    {
+      "title": "(340) 693-8806",
+      "href": "tel:3406938806",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "status": "covered"
+    },
+    {
+      "title": "(340) 779-4625",
+      "href": "tel:3407794625",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "status": "covered"
+    },
+    {
+      "title": "(340) 642-4786",
+      "href": "tel:3406424786",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "status": "not-represented-or-source-differs"
+    },
+    {
+      "title": "(340) 244-8583",
+      "href": "tel:3402448583",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "status": "not-represented-or-source-differs"
+    },
+    {
+      "title": "(340) 693-5244",
+      "href": "tel:3406935244",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "status": "covered"
+    },
+    {
+      "title": "(340) 201-1183",
+      "href": "tel:3402011183",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "status": "covered"
+    },
+    {
+      "title": "(340) 779-4982",
+      "href": "tel:3407794982",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "status": "covered"
+    },
+    {
+      "title": "340.513.0032",
+      "href": "tel:3405130032",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "status": "covered"
+    },
+    {
+      "title": "info@sharkysvi.com",
+      "href": "mailto:info@sharkysvi.com",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "status": "not-represented-or-source-differs"
+    },
+    {
+      "title": "(340) 473-0521",
+      "href": "tel:3404730521",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "status": "not-represented-or-source-differs"
+    },
+    {
+      "title": "1-727-317-8174",
+      "href": "tel:17273178174",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "status": "not-represented-or-source-differs"
+    },
+    {
+      "title": "340-693-8164",
+      "href": "tel:3406938164",
+      "category": "car-rentals",
+      "sourceUrl": "https://stjohnlinks.com/car-rentals/",
+      "status": "covered"
+    },
+    {
+      "title": "340-776-6650",
+      "href": "tel:3407766650",
+      "category": "car-rentals",
+      "sourceUrl": "https://stjohnlinks.com/car-rentals/",
+      "status": "covered"
+    },
+    {
+      "title": "340-776-6343",
+      "href": "tel:3407766343",
+      "category": "car-rentals",
+      "sourceUrl": "https://stjohnlinks.com/car-rentals/",
+      "status": "covered"
+    },
+    {
+      "title": "340-776-1120",
+      "href": "tel:3407761120",
+      "category": "car-rentals",
+      "sourceUrl": "https://stjohnlinks.com/car-rentals/",
+      "status": "covered"
+    },
+    {
+      "title": "340-693-7580",
+      "href": "tel:3406937580",
+      "category": "car-rentals",
+      "sourceUrl": "https://stjohnlinks.com/car-rentals/",
+      "status": "covered"
+    },
+    {
+      "title": "340-776-6103",
+      "href": "tel:3407766103",
+      "category": "car-rentals",
+      "sourceUrl": "https://stjohnlinks.com/car-rentals/",
+      "status": "covered"
+    },
+    {
+      "title": "340-776-2782",
+      "href": "tel:3407762782",
+      "category": "car-rentals",
+      "sourceUrl": "https://stjohnlinks.com/car-rentals/",
+      "status": "covered"
+    },
+    {
+      "title": "340-690-1786",
+      "href": "tel:3406901786",
+      "category": "car-rentals",
+      "sourceUrl": "https://stjohnlinks.com/car-rentals/",
+      "status": "covered"
+    },
+    {
+      "title": "340-776-6530",
+      "href": "tel:3407766530",
+      "category": "car-rentals",
+      "sourceUrl": "https://stjohnlinks.com/car-rentals/",
+      "status": "covered"
+    },
+    {
+      "title": "340-776-6588",
+      "href": "tel:3407766588",
+      "category": "car-rentals",
+      "sourceUrl": "https://stjohnlinks.com/car-rentals/",
+      "status": "covered"
+    },
+    {
+      "title": "340-776-6637",
+      "href": "tel:3407766637",
+      "category": "car-rentals",
+      "sourceUrl": "https://stjohnlinks.com/car-rentals/",
+      "status": "covered"
+    },
+    {
+      "title": "340-227-0138",
+      "href": "tel:3402270138",
+      "category": "car-rentals",
+      "sourceUrl": "https://stjohnlinks.com/car-rentals/",
+      "status": "covered"
+    },
+    {
+      "title": "340-626-4552",
+      "href": "tel:3406264552",
+      "category": "car-rentals",
+      "sourceUrl": "https://stjohnlinks.com/car-rentals/",
+      "status": "covered"
+    },
+    {
+      "title": "340-693-8784",
+      "href": "tel:3406938784",
+      "category": "car-rentals",
+      "sourceUrl": "https://stjohnlinks.com/car-rentals/",
+      "status": "covered"
+    },
+    {
+      "title": "888-776-6628",
+      "href": "tel:8887766628",
+      "category": "car-rentals",
+      "sourceUrl": "https://stjohnlinks.com/car-rentals/",
+      "status": "covered"
+    },
+    {
+      "title": "1-800-626-4516",
+      "href": "tel:18006264516",
+      "category": "car-rentals",
+      "sourceUrl": "https://stjohnlinks.com/car-rentals/",
+      "status": "covered"
+    },
+    {
+      "title": "340-776-5774",
+      "href": "tel:3407765774",
+      "category": "car-rentals",
+      "sourceUrl": "https://stjohnlinks.com/car-rentals/",
+      "status": "covered"
+    },
+    {
+      "title": "1-800-522-3076",
+      "href": "tel:18005223076",
+      "category": "car-rentals",
+      "sourceUrl": "https://stjohnlinks.com/car-rentals/",
+      "status": "covered"
+    },
+    {
+      "title": "(340) 776-6282",
+      "href": "tel:3407766282",
+      "category": "ferry-and-barges",
+      "sourceUrl": "https://stjohnlinks.com/ferry-and-barges/",
+      "status": "covered"
+    },
+    {
+      "title": "(340) 776-6412",
+      "href": "tel:3407766412",
+      "category": "ferry-and-barges",
+      "sourceUrl": "https://stjohnlinks.com/ferry-and-barges/",
+      "status": "covered"
+    },
+    {
+      "title": "(340) 779-4000",
+      "href": "tel:3407794000",
+      "category": "ferry-and-barges",
+      "sourceUrl": "https://stjohnlinks.com/ferry-and-barges/",
+      "status": "covered"
+    },
+    {
+      "title": "(340) 642-8893",
+      "href": "tel:3406428893",
+      "category": "ferry-and-barges",
+      "sourceUrl": "https://stjohnlinks.com/ferry-and-barges/",
+      "status": "covered"
+    },
+    {
+      "title": "(340) 779-1739",
+      "href": "tel:3407791739",
+      "category": "ferry-and-barges",
+      "sourceUrl": "https://stjohnlinks.com/ferry-and-barges/",
+      "status": "covered"
+    },
+    {
+      "title": "(340) 227-0918",
+      "href": "tel:3402270918",
+      "category": "ferry-and-barges",
+      "sourceUrl": "https://stjohnlinks.com/ferry-and-barges/",
+      "status": "covered"
+    },
+    {
+      "title": "ShelleySGSart@aol.com",
+      "href": "mailto:ShelleySGSart@aol.com?subject=Artwork%20by%20Shelley%20sjl&cc=jean@stjohnlinks.com",
+      "category": "information",
+      "sourceUrl": "https://stjohnlinks.com/shelley-gorny-schoenherr/",
+      "status": "not-represented-or-source-differs"
+    }
+  ],
+  "crossPromotions": [
+    {
+      "title": "Ride to Lime Out Taco Boat",
+      "currentCategory": "dining-st-john",
+      "suggestedCategory": "charter-boats",
+      "reason": "Boat transportation advertisement on the dining page; already shared as a charter."
+    }
+  ],
+  "excluded": [
+    {
+      "title": "Car rentals",
+      "url": "http://stjohnlinks.com/car-rentals/",
+      "reason": "Category/legal navigation",
+      "sourceUrl": "https://stjohnlinks.com/"
+    },
+    {
+      "title": "Dining Out",
+      "url": "https://stjohnlinks.com/dining-st-john/",
+      "reason": "Category/legal navigation",
+      "sourceUrl": "https://stjohnlinks.com/"
+    },
+    {
+      "title": "Accommodations",
+      "url": "https://stjohnhouserentals.com/information-chart/",
+      "reason": "Sister-site navigation (already shared)",
+      "sourceUrl": "https://stjohnlinks.com/"
+    },
+    {
+      "title": "Charter Boats",
+      "url": "https://stjohnhouserentals.com/charter-boats",
+      "reason": "Sister-site navigation (already shared)",
+      "sourceUrl": "https://stjohnlinks.com/"
+    },
+    {
+      "title": "Property For Sale",
+      "url": "https://stjohnhouserentals.com/property-for-sale/",
+      "reason": "Sister-site navigation (already shared)",
+      "sourceUrl": "https://stjohnlinks.com/"
+    },
+    {
+      "title": "St John Links Information",
+      "url": "https://stjohnlinks.com/information/",
+      "reason": "Category/legal navigation",
+      "sourceUrl": "https://stjohnlinks.com/"
+    },
+    {
+      "title": "St John Links Charter Boats",
+      "url": "http://stjohnlinks.com/index.php/charter-boats/",
+      "reason": "Category/legal navigation",
+      "sourceUrl": "https://stjohnlinks.com/"
+    },
+    {
+      "title": "Ferry Information",
+      "url": "https://web.archive.org/web/20241129170856/http://stjohnlinks.com/ferry-and-barges/",
+      "reason": "Archive/video embed",
+      "sourceUrl": "https://stjohnlinks.com/"
+    },
+    {
+      "title": "St John House Rentals",
+      "url": "https://stjohnhouserentals.com/",
+      "reason": "Sister-site navigation (already shared)",
+      "sourceUrl": "https://stjohnlinks.com/"
+    },
+    {
+      "title": "Hurricane Guide",
+      "url": "https://www.855dolor55.com/en/hurricane-guide/",
+      "reason": "Legal sponsor/advertisement",
+      "sourceUrl": "https://stjohnlinks.com/"
+    },
+    {
+      "title": "Maritime Injury Center",
+      "url": "https://www.maritimeinjurycenter.com/",
+      "reason": "Legal sponsor/advertisement",
+      "sourceUrl": "https://stjohnlinks.com/"
+    },
+    {
+      "title": "maritime injuries",
+      "url": "https://www.maritimeinjurycenter.com/accidents-and-injuries/",
+      "reason": "Legal sponsor/advertisement",
+      "sourceUrl": "https://stjohnlinks.com/"
+    },
+    {
+      "title": "Jones Act",
+      "url": "https://www.maritimeinjurycenter.com/jones-act/",
+      "reason": "Legal sponsor/advertisement",
+      "sourceUrl": "https://stjohnlinks.com/"
+    },
+    {
+      "title": "vacation rentals",
+      "url": "https://stjohnhouserentals.com/",
+      "reason": "Sister-site navigation (already shared)",
+      "sourceUrl": "https://stjohnlinks.com/weddings/"
+    },
+    {
+      "title": "Maritime Injury Center",
+      "url": "https://www.maritimeinjurycenter.com/",
+      "reason": "Legal sponsor/advertisement",
+      "sourceUrl": "https://stjohnlinks.com/scuba-diving/"
+    },
+    {
+      "title": "maritime injuries",
+      "url": "https://www.maritimeinjurycenter.com/accidents-and-injuries/",
+      "reason": "Legal sponsor/advertisement",
+      "sourceUrl": "https://stjohnlinks.com/scuba-diving/"
+    },
+    {
+      "title": "Jones Act",
+      "url": "https://www.maritimeinjurycenter.com/jones-act/",
+      "reason": "Legal sponsor/advertisement",
+      "sourceUrl": "https://stjohnlinks.com/scuba-diving/"
+    },
+    {
+      "title": "Hurricane Guide",
+      "url": "https://www.855dolor55.com/en/hurricane-guide/",
+      "reason": "Legal sponsor/advertisement",
+      "sourceUrl": "https://stjohnlinks.com/information/"
+    },
+    {
+      "title": "Waterlemon Cay",
+      "url": "http://stjohnlinks.com/wp-content/uploads/2015/11/Glitters-at-Honeymoon-Bay-1.jpg",
+      "reason": "Media asset",
+      "sourceUrl": "https://stjohnlinks.com/shelley-gorny-schoenherr/"
+    },
+    {
+      "title": "Glitters-at-Honeymoon-Bay",
+      "url": "http://stjohnlinks.com/wp-content/uploads/2015/11/Glitters-at-Honeymoon-Bay-1.jpg",
+      "reason": "Media asset",
+      "sourceUrl": "https://stjohnlinks.com/shelley-gorny-schoenherr/"
+    },
+    {
+      "title": "",
+      "url": "https://stjohnlinks.com/wp-content/uploads/2015/11/View-from-Blue-Tang.jpg",
+      "reason": "Media asset",
+      "sourceUrl": "https://stjohnlinks.com/shelley-gorny-schoenherr/"
+    }
+  ]
+}

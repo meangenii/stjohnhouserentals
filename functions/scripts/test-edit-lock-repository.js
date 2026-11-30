@@ -65,6 +65,9 @@ function createFakeDb() {
         set(docRef, data) {
           documents.set(getDocumentKey(docRef), { ...data })
         },
+        delete(docRef) {
+          documents.delete(getDocumentKey(docRef))
+        },
         update(docRef, patch) {
           documents.set(getDocumentKey(docRef), {
             ...(documents.get(getDocumentKey(docRef)) ?? {}),
@@ -99,7 +102,7 @@ require.cache[firebaseAdminPath] = {
 
 delete require.cache[require.resolve('../src/editLockRepository')]
 
-const { acquireLock, heartbeatLock, releaseLock, takeOverLock } = require('../src/editLockRepository')
+const { acquireLock, heartbeatLock, releaseLock, takeOverLock, assertActiveEditLease } = require('../src/editLockRepository')
 
 const adminUser = { email: 'johnnyluce@gmail.com', uid: 'same-user' }
 const otherAdmin = { email: 'other@example.com', uid: 'other-user' }
@@ -145,14 +148,39 @@ async function main() {
   assert.equal(fakeDb.getDocumentData(lockDocumentKey), undefined)
 
   await acquireLock('structuredPage', 'test', adminUser, 'expired-lease')
-  fakeDb.getDocumentData(lockDocumentKey).lastHeartbeat = makeTimestamp(Date.now() - 130000)
+  fakeDb.getDocumentData(lockDocumentKey).lastHeartbeat = makeTimestamp(Date.now() - 110000)
 
   await assertRejectsWithStatus(
     acquireLock('structuredPage', 'test', adminUser, 'new-lease-after-expiry'),
     409,
-    'A stale lock must not be replaced automatically; the next editor must take over explicitly.',
+    'A lease must remain protected during the two-minute heartbeat grace period.',
   )
   assert.equal(fakeDb.getDocumentData(lockDocumentKey).leaseId, 'expired-lease')
+
+  fakeDb.getDocumentData(lockDocumentKey).lastHeartbeat = makeTimestamp(Date.now() - 130000)
+  await assertRejectsWithStatus(
+    acquireLock('structuredPage', 'test', otherAdmin, 'other-user-lease'),
+    409,
+    'Even a stale lock from another account must require explicit takeover.',
+  )
+  const reclaimed = await acquireLock('structuredPage', 'test', adminUser, 'reclaimed-lease')
+  assert.equal(reclaimed.lock.leaseId, undefined, 'Serialized lock details must not expose lease ids.')
+  assert.equal(fakeDb.getDocumentData(lockDocumentKey).leaseId, 'reclaimed-lease')
+
+  await releaseLock('structuredPage', 'test', adminUser, 'expired-lease')
+  assert.equal(fakeDb.getDocumentData(lockDocumentKey).leaseId, 'reclaimed-lease', 'Old tabs cannot release a reclaimed lock.')
+  await assertRejectsWithStatus(
+    heartbeatLock('structuredPage', 'test', adminUser, 'expired-lease'),
+    409,
+    'Old tabs cannot renew a reclaimed lock.',
+  )
+  await assert.rejects(
+    fakeDb.runTransaction((transaction) =>
+      assertActiveEditLease(transaction, 'structuredPage', 'test', adminUser, 'expired-lease'),
+    ),
+    (error) => error.status === 409 && error.message.startsWith('This page '),
+    'Old tabs cannot save after their abandoned lease is reclaimed.',
+  )
 
   const takeover = await takeOverLock('structuredPage', 'test', adminUser, 'new-lease-after-expiry')
   assert.equal(takeover.previousLock.leaseId, undefined, 'Serialized lock details must not expose lease ids.')
@@ -169,6 +197,18 @@ async function main() {
     'new-lease-after-expiry',
     'A delayed heartbeat from the same browser lease should recover its own expired lock.',
   )
+
+  const unknownActivityLock = fakeDb.getDocumentData(lockDocumentKey)
+  unknownActivityLock.lastHeartbeat = null
+  unknownActivityLock.lockedAt = null
+  await assertRejectsWithStatus(
+    acquireLock('structuredPage', 'test', adminUser, 'unknown-activity-lease'),
+    409,
+    'Locks without reliable activity timestamps must require explicit takeover.',
+  )
+  unknownActivityLock.lockedAt = makeTimestamp(Date.now() - 130000)
+  await acquireLock('structuredPage', 'test', adminUser, 'legacy-lease')
+  assert.equal(fakeDb.getDocumentData(lockDocumentKey).leaseId, 'legacy-lease', 'Legacy locks can use lockedAt as a fallback.')
 
   console.log('Edit lock repository tests passed.')
 }

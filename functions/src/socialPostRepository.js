@@ -4,6 +4,7 @@ const sharp = require('sharp')
 const { HttpError, getDb, getServerTimestamp, getStorageBucket, isFirestoreUnavailableError } = require('./firebaseAdmin')
 const { getPropertyEngagementSummary } = require('./engagementRepository')
 const { isFirebaseStorageUrl } = require('./imagePolicy')
+const { assertNoLinksMediaReferences } = require('./mediaScope')
 
 const SOCIAL_POST_COLLECTION = 'cmsSocialPosts'
 const SITE_ORIGIN = 'https://www.stjohnhouserentals.com'
@@ -530,6 +531,7 @@ function createPlatformMessage(message, property, platform) {
 const STATIC_MEDIA_URL_PATTERN = /^https:\/\/static\.[a-z]{3}static\.com\/media\//i
 
 function normalizeImageUrl(value) {
+  assertNoLinksMediaReferences(value)
   const normalized = String(value ?? '').trim()
 
   if (!normalized) {
@@ -544,6 +546,7 @@ function normalizeImageUrl(value) {
 }
 
 function normalizeVideoUrl(value) {
+  assertNoLinksMediaReferences(value)
   const normalized = String(value ?? '').trim()
   if (!normalized) return ''
   if (!normalized.startsWith('https://') || !isFirebaseStorageUrl(normalized)) {

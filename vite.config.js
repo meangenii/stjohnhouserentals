@@ -1,6 +1,27 @@
 import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
 
+function localAdminAuthHost() {
+  return {
+    name: 'local-admin-auth-host',
+    configureServer(devServer) {
+      devServer.middlewares.use((request, response, next) => {
+        // Firebase authorizes localhost, but not numeric loopback addresses.
+        const loopback = /^(?:127\.0\.0\.1|\[::1\])(?::(\d+))?$/.exec(request.headers.host || '')
+        if (!loopback || !/^\/admin(?:\/|\?|$)/.test(request.url || '')) {
+          next()
+          return
+        }
+
+        response.statusCode = 302
+        response.setHeader('Location', `http://localhost${loopback[1] ? `:${loopback[1]}` : ''}${request.url}`)
+        response.setHeader('Cache-Control', 'no-store')
+        response.end()
+      })
+    },
+  }
+}
+
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
   const projectId = String(env.VITE_FIREBASE_PROJECT_ID ?? '').trim()
@@ -36,7 +57,7 @@ export default defineConfig(({ mode }) => {
       : { host: true }
 
   return {
-    plugins: [react()],
+    plugins: [localAdminAuthHost(), react()],
     server,
   }
 })

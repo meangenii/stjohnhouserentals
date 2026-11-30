@@ -12,6 +12,7 @@ const ignoredPathParts = new Set([
   '.git',
   'node_modules',
   'dist',
+  'dist-stjohnlinks',
   'coverage',
 ])
 

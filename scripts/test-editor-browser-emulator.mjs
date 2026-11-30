@@ -136,13 +136,19 @@ try {
   let revisionListRequests = 0
   page.on('pageerror', (error) => pageErrors.push(error.message))
   page.on('request', (request) => {
-    if (/\/admin\/content\/pages\/[^/]+\/revisions\/?$/.test(new URL(request.url()).pathname)) {
+    if (new URL(request.url()).pathname.replace(/\/$/, '') === `/api/admin/content/pages/${PAGE_KEY}/revisions`) {
       revisionListRequests += 1
     }
   })
 
   await page.goto(`http://127.0.0.1:${address.port}/admin`)
-  await page.getByRole('heading', { name: 'Page Editor', exact: true }).waitFor({ timeout: 20000 })
+  try {
+    await page.locator('.admin-section-select select').waitFor({ timeout: 20000 })
+  } catch (error) {
+    const bodyText = await page.locator('body').innerText().catch(() => '')
+    throw new Error(`Admin editor did not load. Page errors: ${pageErrors.join(' | ') || 'none'}. Body: ${bodyText}`, { cause: error })
+  }
+  assert.equal(await page.locator('.admin-section-select select').inputValue(), 'pages')
   assert.equal(await page.getByRole('button', { name: 'Sign in with Google', exact: true }).count(), 0)
 
   await page.getByRole('button', { name: 'New page', exact: true }).click()

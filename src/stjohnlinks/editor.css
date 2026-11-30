@@ -1,0 +1,149 @@
+.links-editor {
+  max-width:none;
+  margin:0;
+  padding:6px 8px;
+  border:0;
+  background:#fff;
+  color:#202020;
+  font:12px/1.25 "Segoe UI",Tahoma,sans-serif;
+}
+.links-editor-site { font-size:11px; letter-spacing:.08em; color:#4d4d4d; }
+.links-editor label { display:grid; gap:1px; margin:2px 0; }
+.links-editor input,.links-editor select {
+  box-sizing:border-box;
+  width:100%;
+  height:24px;
+  min-height:24px;
+  padding:2px 5px;
+  border:1px solid #8a8a8a;
+  border-radius:0;
+  background:#fff;
+  color:#202020;
+  font:inherit;
+}
+.links-editor input:focus,.links-editor select:focus,.links-editor button:focus-visible { outline:2px solid #005fcc; outline-offset:-1px; }
+.links-editor button {
+  min-height:24px;
+  padding:2px 8px;
+  border:1px solid #8a8a8a;
+  border-radius:0;
+  background:#f0f0f0;
+  color:#202020;
+  cursor:pointer;
+  font:inherit;
+}
+.links-editor button:hover:not(:disabled) { background:#e5f1fb; border-color:#0078d4; }
+.links-editor button:disabled { opacity:.55; cursor:default; }
+.links-editor fieldset { min-width:0; margin:5px 0; padding:0; border:0; }
+.links-editor legend { margin:0 0 3px; padding:0; font-weight:600; }
+.links-editor p { margin:3px 0; }
+.links-editor h1 { margin:4px 0; font-size:20px; }
+.links-editor h2 { margin:0; font-size:13px; font-weight:600; }
+.links-editor-actions { display:flex; gap:4px; align-items:center; flex-wrap:wrap; margin:4px 0; }
+.links-editor .links-editor-checkbox { display:flex; gap:4px; align-items:center; align-self:end; min-height:24px; }
+.links-editor-checkbox input { width:auto; min-height:0; margin:0; }
+.links-editor-category-row { display:flex; gap:4px; align-items:center; margin:0 0 5px; }
+.links-editor-category { flex:1; margin:0; }
+.links-editor .links-editor-add-category { display:grid; place-items:center; flex:0 0 24px; width:24px; height:24px; min-height:24px; padding:0; font:18px/1 "Segoe UI",sans-serif; }
+
+.links-editor-category-settings {
+  display:block;
+  padding:5px 6px;
+  background:#f5f5f5;
+}
+.links-category-controls { display:flex; gap:8px; align-items:center; width:100%; overflow-x:auto; padding:2px 0 5px; white-space:nowrap; }
+.links-category-controls>label { display:flex; flex:0 0 auto; grid-template-columns:none; gap:4px; align-items:center; margin:0; }
+.links-category-name-control input { width:240px; }
+.links-layout-control select { width:170px; }
+.links-category-controls .links-editor-checkbox { align-self:center; }
+.links-category-controls .links-editor-add-category { margin-left:auto; }
+.links-editor-category-settings>.links-homepage-editor { margin-top:3px; padding:5px 6px; background:#fff; }
+.links-homepage-editor-grid { display:grid; grid-template-columns:5fr 3fr 4fr; gap:5px; width:100%; min-height:300px; padding:5px; background:#ded1b5; align-items:start; }
+.links-homepage-column { display:flex; flex-direction:column; gap:4px; min-width:0; min-height:290px; padding:4px; background:#f2e5c680; }
+.links-homepage-column-cards { display:grid; gap:5px; min-height:40px; }
+.links-homepage-column-cards>.links-ad { position:relative; margin:0; cursor:pointer; }
+.links-homepage-column-cards>.links-ad.is-hidden { opacity:.45; filter:grayscale(.7); }
+.links-homepage-column-cards>.links-card-live-preview.is-current { outline:3px solid #005fcc; outline-offset:-3px; cursor:default; }
+.links-editor .links-card-drag-handle { position:absolute; z-index:5; top:2px; right:2px; width:24px; height:20px; min-height:20px; padding:0; background:#ffffffe6; cursor:grab; }
+.links-editor .links-card-drag-handle:active { cursor:grabbing; }
+.links-card-designer-toolbar { display:flex; gap:6px; align-items:end; margin-bottom:5px; }
+.links-card-designer-toolbar>label { width:170px; }
+.links-color-menu { position:relative; }
+.links-color-menu>summary { display:flex; gap:5px; align-items:center; height:24px; padding:2px 7px; border:1px solid #8a8a8a; background:#f0f0f0; cursor:pointer; list-style:none; }
+.links-color-menu>summary::-webkit-details-marker { display:none; }
+.links-color-menu>summary::after { content:'▾'; margin-left:3px; }
+.links-color-current { width:14px; height:14px; border:1px solid #666; }
+.links-color-options { position:absolute; z-index:10; top:27px; left:0; display:flex; gap:4px; align-items:center; width:max-content; padding:6px; border:1px solid #767676; background:#fff; box-shadow:2px 2px 5px #0004; }
+.links-editor .links-color-swatch { width:26px; height:26px; min-height:26px; padding:0; }
+.links-editor .links-color-swatch[aria-pressed="true"] { box-shadow:inset 0 0 0 2px #fff,0 0 0 2px #005fcc; }
+.links-custom-color-button { position:relative; display:flex!important; grid-template-columns:none!important; flex-direction:row; gap:4px!important; align-items:center; height:26px; margin:0!important; padding:2px 7px; overflow:hidden; border:1px solid #555; background:linear-gradient(120deg,#ff4d4d,#ffd84d,#54bd72,#4da6ff,#a45cff); color:#111; cursor:pointer; font-weight:600; text-shadow:0 1px #fff; }
+.links-custom-color-button input { position:absolute; inset:0; width:100%; height:100%; min-height:0; padding:0; opacity:0; cursor:pointer; }
+
+.links-card-live-preview { display:grid; grid-template-rows:minmax(150px,1.35fr) minmax(80px,.65fr); width:min(720px,100%); min-height:300px; overflow:hidden; border:1px solid #777; background:#fff; box-shadow:0 1px 3px #0003; }
+.links-card-live-preview>.links-image-field--preview { min-width:0; min-height:0; }
+.links-card-live-copy { display:flex; flex-direction:column; justify-content:center; gap:7px; min-width:0; padding:14px; border-top:8px solid var(--links-card-color); background:#f8f8f8; }
+.links-editor .links-card-live-copy input { height:auto; min-height:34px; padding:3px 6px; border:1px dashed transparent; background:transparent; }
+.links-editor .links-card-live-copy input:hover,.links-editor .links-card-live-copy input:focus { border-color:#777; background:#fff; }
+.links-editor .links-card-title-input { color:var(--links-card-color); font-size:24px; font-weight:700; }
+.links-editor .links-card-subtitle-input { font-size:15px; }
+.links-image-field--preview { position:relative; display:block; margin:0; }
+.links-editor .links-image-preview-button { width:100%; height:100%; min-height:0; padding:0; border:0; background:#d7d7d7; }
+.links-image-preview-button img { display:block; width:100%; height:100%; object-fit:cover; }
+.links-image-preview-button span { font-weight:600; }
+.links-editor .links-image-use-default { position:absolute; right:5px; bottom:5px; min-height:22px; background:#ffffffe6; }
+.links-card-live-preview--weddings { grid-template-columns:minmax(180px,42%) 1fr; grid-template-rows:300px; }
+.links-card-live-preview--weddings .links-card-live-copy { border-top:0; border-left:8px solid var(--links-card-color); }
+.links-card-live-preview--information { grid-template-columns:minmax(140px,30%) 1fr; grid-template-rows:240px; min-height:240px; }
+.links-card-live-preview--information .links-card-live-copy { border-top:0; border-left:8px solid var(--links-card-color); }
+.links-card-live-preview--car-rentals { grid-template-columns:1fr; grid-template-rows:105px 85px; min-height:190px; height:190px; }
+.links-card-live-preview--car-rentals .links-card-live-copy { border-top:8px solid var(--links-card-color); border-left:0; padding-block:8px; }
+.links-card-live-preview--property-for-sale { grid-template-columns:minmax(220px,45%) 1fr; grid-template-rows:280px; min-height:280px; }
+.links-card-live-preview--property-for-sale .links-card-live-copy { border-top:0; border-left:8px solid var(--links-card-color); }
+
+.links-directory-list { overflow-x:auto; }
+.links-directory-list-toolbar { display:flex; gap:8px; align-items:center; min-width:760px; padding:3px 0; border-bottom:1px solid #aaa; }
+.links-directory-list-toolbar>span { color:#555; }
+.links-directory-list-toolbar>button { margin-left:auto; }
+.links-directory-list-toolbar>select { width:220px; }
+.links-directory-list-toolbar>select+button { margin-left:0; white-space:nowrap; }
+.links-directory-rows { min-width:760px; }
+.links-directory-row { display:grid; grid-template-columns:78px 20px minmax(0,1fr); gap:5px; align-items:start; padding:3px 2px; border-bottom:1px solid #d2d2d2; }
+.links-directory-row:nth-child(even) { background:#f7f7f7; }
+.links-directory-order { display:grid; grid-template-columns:22px 24px 24px; gap:2px; align-items:center; }
+.links-directory-order>span { text-align:center; font-weight:600; }
+.links-directory-order button { width:24px; min-height:22px; padding:0; }
+.links-directory-include { width:auto!important; min-height:0!important; margin:5px 0 0!important; }
+.links-directory-shared-content { display:grid; grid-template-columns:minmax(130px,1fr) minmax(170px,1.4fr) minmax(90px,.7fr) minmax(110px,.8fr) minmax(150px,1.2fr) minmax(120px,.8fr); gap:6px; align-items:center; min-height:24px; }
+.links-directory-shared-content>* { min-width:0; overflow-wrap:anywhere; }
+.links-directory-shared-content small { color:#555; }
+.links-directory-edit-fields { display:grid; grid-template-columns:1.1fr 1.3fr 1.5fr .8fr .9fr .9fr .7fr auto; gap:4px; align-items:end; }
+.links-directory-edit-fields>.links-image-field img { display:none; }
+.links-directory-edit-fields>.links-image-field { margin:0; }
+.links-directory-edit-fields>.links-image-field button { white-space:nowrap; }
+.links-directory-remove { align-self:end; }
+
+.links-image-field { display:grid; gap:2px; margin:2px 0; }
+.links-image-field>img { width:90px; max-height:54px; object-fit:cover; }
+.links-media-dialog { width:min(900px,90vw); max-height:85vh; overflow:auto; color:#202020; background:#fff; border:1px solid #767676; font:13px/1.3 "Segoe UI",Tahoma,sans-serif; }
+.links-media-dialog::backdrop { background:#0008; }
+.links-media-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(120px,1fr)); gap:6px; }
+.links-media-grid img { width:100%; height:90px; object-fit:cover; }
+
+@media (max-width:900px) {
+  .links-directory-edit-fields { grid-template-columns:repeat(3,minmax(140px,1fr)); }
+  .links-directory-shared-content { grid-template-columns:repeat(3,minmax(150px,1fr)); }
+  .links-homepage-editor-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .links-homepage-column { min-height:0; }
+  .links-homepage-column:nth-child(3) { grid-column:1/-1; }
+}
+@media (max-width:560px) {
+  .links-editor { padding:7px; }
+  .links-directory-edit-fields { grid-template-columns:repeat(2,minmax(140px,1fr)); }
+  .links-homepage-editor-grid { grid-template-columns:1fr; }
+  .links-homepage-column:nth-child(3) { grid-column:auto; }
+  .links-card-designer-toolbar { align-items:stretch; flex-direction:column; }
+  .links-card-designer-toolbar>label { width:100%; }
+  .links-card-live-preview,.links-card-live-preview--weddings,.links-card-live-preview--information,.links-card-live-preview--car-rentals,.links-card-live-preview--property-for-sale { grid-template-columns:1fr; grid-template-rows:150px auto; min-height:250px; }
+  .links-card-live-preview--weddings .links-card-live-copy,.links-card-live-preview--information .links-card-live-copy,.links-card-live-preview--car-rentals .links-card-live-copy,.links-card-live-preview--property-for-sale .links-card-live-copy { border-top:8px solid var(--links-card-color); border-left:0; }
+  .links-card-live-preview--car-rentals { grid-template-rows:90px 80px; min-height:170px; height:170px; }
+}

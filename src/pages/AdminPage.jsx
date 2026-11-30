@@ -16,6 +16,7 @@ import { PageChangeSummaryPanel } from '../components/PageChangeSummaryPanel'
 import { PageQualityPanel } from '../components/PageQualityPanel'
 import { PageRevisionHistoryPanel } from '../components/PageRevisionHistoryPanel'
 import { CarRentalCompaniesPanel } from '../components/AdminStructuredPageEditor'
+import { LinksEditor } from '../stjohnlinks/LinksEditor'
 import { AdminPropertyPreview } from '../components/AdminPropertyPreview'
 import { AdminCharterEditorPreview } from '../components/AdminCharterEditorPreview'
 import { AdminMediaManager } from '../components/AdminMediaManager'
@@ -242,6 +243,7 @@ const STRUCTURED_PAGE_EDITOR_FORM_ID = 'admin-structured-page-editor-form'
 const PROPERTY_EDITOR_FORM_ID = 'admin-property-editor-form'
 const CHARTER_EDITOR_FORM_ID = 'admin-charter-editor-form'
 const ADMIN_EDITOR_TABS = new Set([
+  'stjohnlinks',
   'site-shell',
   'pages',
   'styles',
@@ -254,6 +256,7 @@ const ADMIN_EDITOR_TABS = new Set([
   'backups',
 ])
 const ADMIN_EDITOR_TAB_OPTIONS = [
+  { label: 'St. John Links', value: 'stjohnlinks' },
   { label: 'Header & Footer', value: 'site-shell' },
   { label: 'Pages', value: 'pages' },
   { label: 'Styles', value: 'styles' },
@@ -3938,7 +3941,7 @@ export function AdminPage() {
   return (
     <article className={`admin-page admin-page--app-shell${activeTab === 'pages' ? ' admin-page--editor-workspace' : ''}`}>
       <h1 className="visually-hidden">Site administration</h1>
-      {!activeLivePageButtonVisible ? <AdminBackToSiteButton onBeforeNavigate={confirmLivePageNavigation} /> : null}
+      {!activeLivePageButtonVisible ? <AdminBackToSiteButton onBeforeNavigate={confirmLivePageNavigation} path={activeTab === 'stjohnlinks' ? 'https://stjohnlinks.com/' : '/'} /> : null}
 
       <section className="page-section admin-command-bar" aria-label="Admin toolbar">
         <div className="admin-page-editor-heading-toolbar">
@@ -4228,6 +4231,7 @@ export function AdminPage() {
       </section>
 
       <section className={`page-section admin-shell${activeTab === 'pages' ? ' admin-shell--page-editor' : ''}`}>
+        {activeTab === 'stjohnlinks' ? <LinksEditor /> : null}
         <div className="admin-panel-stack">
           {activeTab === 'site-shell' ? (
             <section className="admin-panel admin-panel--page-editor">

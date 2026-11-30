@@ -29,7 +29,7 @@ export function AdminViewLiveButton({ onBeforeNavigate, path = '' }) {
   )
 }
 
-export function AdminBackToSiteButton({ onBeforeNavigate }) {
+export function AdminBackToSiteButton({ onBeforeNavigate, path = '/' }) {
   function handleClick(event) {
     if (typeof onBeforeNavigate === 'function' && !onBeforeNavigate()) {
       event.preventDefault()
@@ -41,7 +41,7 @@ export function AdminBackToSiteButton({ onBeforeNavigate }) {
       aria-label="Back to site"
       className="admin-mode-toggle admin-mode-toggle--back"
       title="Back to site"
-      to="/"
+      to={path}
       onClick={handleClick}
     >
       <span aria-hidden="true" className="admin-mode-toggle-icon">

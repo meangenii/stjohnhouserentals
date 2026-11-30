@@ -1,0 +1,191 @@
+[
+  {
+    "id": "charter-boats",
+    "label": "Charter Boats",
+    "visible": true,
+    "style": "sea",
+    "column": 0,
+    "layout": "charter-boats",
+    "card": {
+      "imageUrl": "",
+      "imageKey": "charter-boats",
+      "title": "A different kind of blue.",
+      "subtitle": "Sail, snorkel, or spend the day out on the water."
+    },
+    "header": {
+      "imageUrl": "",
+      "imageKey": "",
+      "title": "Charter Boats",
+      "subtitle": "A different kind of blue."
+    }
+  },
+  {
+    "id": "weddings",
+    "label": "Weddings",
+    "visible": true,
+    "style": "rose",
+    "column": 0,
+    "layout": "weddings",
+    "card": {
+      "imageUrl": "",
+      "imageKey": "weddings",
+      "title": "Say yes to the island.",
+      "subtitle": "A place for your wedding, and all the little details around it."
+    },
+    "header": {
+      "imageUrl": "",
+      "imageKey": "",
+      "title": "Weddings",
+      "subtitle": "Say yes to the island."
+    }
+  },
+  {
+    "id": "information",
+    "label": "Information",
+    "visible": true,
+    "style": "paper",
+    "column": 1,
+    "layout": "information",
+    "sections": [
+      "Important Phone Numbers",
+      "Medical Services",
+      "Pharmacy",
+      "Travel Information",
+      "Places of Worship",
+      "Banking",
+      "Postal Services"
+    ],
+    "card": {
+      "imageUrl": "",
+      "imageKey": "information",
+      "title": "A little local knowledge.",
+      "subtitle": "Island information and everyday services for your stay."
+    },
+    "header": {
+      "imageUrl": "",
+      "imageKey": "",
+      "title": "Information",
+      "subtitle": "A little local knowledge."
+    }
+  },
+  {
+    "id": "car-rentals",
+    "label": "Car Rentals",
+    "visible": true,
+    "style": "sand",
+    "column": 0,
+    "layout": "car-rentals",
+    "card": {
+      "imageUrl": "",
+      "imageKey": "car-rentals",
+      "title": "Take the scenic way.",
+      "subtitle": "Find your wheels for exploring St. John."
+    },
+    "header": {
+      "imageUrl": "",
+      "imageKey": "",
+      "title": "Car Rentals",
+      "subtitle": "Take the scenic way."
+    }
+  },
+  {
+    "id": "vacation-rentals",
+    "label": "Vacation Rentals",
+    "visible": true,
+    "style": "sage",
+    "column": 2,
+    "layout": "vacation-rentals",
+    "card": {
+      "imageUrl": "",
+      "imageKey": "vacation-rentals",
+      "title": "Your home on St. John.",
+      "subtitle": "Discover villas, cottages, and island homes with St. John House Rentals."
+    },
+    "header": {
+      "imageUrl": "",
+      "imageKey": "",
+      "title": "Vacation Rentals",
+      "subtitle": "Your home on St. John."
+    }
+  },
+  {
+    "id": "property-for-sale",
+    "label": "Property For Sale",
+    "visible": true,
+    "style": "paper",
+    "column": 2,
+    "layout": "property-for-sale",
+    "card": {
+      "imageUrl": "",
+      "imageKey": "property-for-sale",
+      "title": "Stay a little longer.",
+      "subtitle": "Explore property for sale through our sister site."
+    },
+    "header": {
+      "imageUrl": "",
+      "imageKey": "",
+      "title": "Property For Sale",
+      "subtitle": "Stay a little longer."
+    }
+  },
+  {
+    "id": "dining-st-john",
+    "label": "Dining",
+    "visible": true,
+    "style": "ochre",
+    "column": 1,
+    "layout": "dining-st-john",
+    "card": {
+      "imageUrl": "",
+      "imageKey": "dining-st-john",
+      "title": "Good food. Island time.",
+      "subtitle": "Find a table in Cruz Bay or Coral Bay."
+    },
+    "header": {
+      "imageUrl": "",
+      "imageKey": "",
+      "title": "Dining",
+      "subtitle": "Good food. Island time."
+    }
+  },
+  {
+    "id": "ferry-and-barges",
+    "label": "Ferry and Barges",
+    "visible": true,
+    "style": "sea",
+    "column": 1,
+    "layout": "ferry-and-barges",
+    "card": {
+      "imageUrl": "",
+      "imageKey": "ferry-and-barges",
+      "title": "Every good trip starts here.",
+      "subtitle": "Passenger ferries and car barges: the connections to St. John."
+    },
+    "header": {
+      "imageUrl": "",
+      "imageKey": "",
+      "title": "Ferry and Barges",
+      "subtitle": "Every good trip starts here."
+    }
+  },
+  {
+    "id": "scuba-diving",
+    "label": "Scuba Diving",
+    "visible": true,
+    "style": "sage",
+    "column": 2,
+    "layout": "scuba-diving",
+    "card": {
+      "imageUrl": "",
+      "imageKey": "scuba-diving",
+      "title": "There\u2019s more below.",
+      "subtitle": "Explore the underwater side of the Virgin Islands."
+    },
+    "header": {
+      "imageUrl": "",
+      "imageKey": "",
+      "title": "Scuba Diving",
+      "subtitle": "There\u2019s more below."
+    }
+  }
+]

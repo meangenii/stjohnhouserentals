@@ -1,6 +1,20 @@
 const { HttpError, getDb, getServerTimestamp, isFirestoreUnavailableError } = require('./firebaseAdmin')
 
 const EDIT_LOCK_COLLECTION = 'cmsEditLocks'
+const ABANDONED_LOCK_TIMEOUT_MS = 120000
+
+function resourceLabel(type) {
+  return { structuredPage: 'page', siteShell: 'site layout' }[type] || type
+}
+
+function canReclaimOwnAbandonedLock(lock, adminUser) {
+  if (lock?.lockedBy !== adminUser.uid) {
+    return false
+  }
+
+  const lastActivity = (lock.lastHeartbeat || lock.lockedAt)?.toMillis?.()
+  return Number.isFinite(lastActivity) && Date.now() - lastActivity >= ABANDONED_LOCK_TIMEOUT_MS
+}
 
 function normalizeResourceType(resourceType) {
   const type = String(resourceType ?? '').trim()
@@ -70,13 +84,13 @@ exports.acquireLock = async function acquireLock(resourceType, resourceId, admin
       const existing = snapshot.exists ? snapshot.data() : null
       const heldByRequesterSession = existing?.lockedBy === adminUser.uid && existing?.leaseId === normalizedLeaseId
 
-      if (existing && !heldByRequesterSession) {
+      if (existing && !heldByRequesterSession && !canReclaimOwnAbandonedLock(existing, adminUser)) {
         const ownerLabel =
           existing.lockedBy === adminUser.uid
             ? 'another tab under your account'
             : existing.lockedByEmail || 'another admin'
 
-        throw new HttpError(409, `This ${type} is currently being edited by ${ownerLabel}.`, {
+        throw new HttpError(409, `This ${resourceLabel(type)} is currently being edited by ${ownerLabel}.`, {
           lock: serializeLock(existing),
         })
       }
@@ -227,15 +241,18 @@ exports.releaseLock = async function releaseLock(resourceType, resourceId, admin
   const docRef = getDb().collection(EDIT_LOCK_COLLECTION).doc(buildLockDocId(type, id))
 
   try {
-    const snapshot = await docRef.get()
+    // Compare ownership and delete atomically so an old tab cannot release a reclaimed lease.
+    await getDb().runTransaction(async (transaction) => {
+      const snapshot = await transaction.get(docRef)
 
-    if (
-      snapshot.exists &&
-      snapshot.data()?.lockedBy === adminUser.uid &&
-      snapshot.data()?.leaseId === normalizedLeaseId
-    ) {
-      await docRef.delete()
-    }
+      if (
+        snapshot.exists &&
+        snapshot.data()?.lockedBy === adminUser.uid &&
+        snapshot.data()?.leaseId === normalizedLeaseId
+      ) {
+        transaction.delete(docRef)
+      }
+    })
 
     return { released: true }
   } catch (error) {
@@ -268,7 +285,7 @@ exports.assertActiveEditLease = async function assertActiveEditLease(
   if (!owned) {
     const activeLock = existing || null
     const message = activeLock
-      ? `This ${type} is currently being edited by ${activeLock.lockedByEmail || 'another admin'}.`
+      ? `This ${resourceLabel(type)} is currently being edited by ${activeLock.lockedByEmail || 'another admin'}.`
       : 'Your edit lock is no longer active. Take over editing before making more changes.'
 
     throw new HttpError(409, message, { lock: serializeLock(activeLock) })

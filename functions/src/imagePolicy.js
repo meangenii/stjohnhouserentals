@@ -1,4 +1,5 @@
 const { HttpError } = require('./firebaseAdmin')
+const { assertNoLinksMediaReferences } = require('./mediaScope')
 
 function getExpectedStorageBucket() {
   const firebaseConfigRaw = String(process.env.FIREBASE_CONFIG ?? '').trim()
@@ -67,6 +68,7 @@ function isFirebaseStorageUrl(value) {
 }
 
 function assertStorageUrl(value, label) {
+  assertNoLinksMediaReferences(value)
   const candidate = String(value ?? '').trim()
 
   if (!candidate) {
@@ -139,6 +141,7 @@ function assertStorageHtmlImages(value, label) {
 }
 
 function assertStorageImagesInValue(value, label = 'Image') {
+  if (typeof value === 'string') assertNoLinksMediaReferences(value)
   if (Array.isArray(value)) {
     value.forEach((entry, index) => {
       assertStorageImagesInValue(entry, `${label} ${index + 1}`)

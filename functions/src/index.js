@@ -1,4 +1,6 @@
 const { onRequest } = require('firebase-functions/v2/https')
+const { handleLinksDirectoryRequest } = require('./linksDirectoryRoutes')
+const { handleLinksMediaRequest } = require('./linksMediaRoutes')
 const { readFileSync } = require('node:fs')
 const { join } = require('node:path')
 const { listAdvertiseInquiries, saveAdvertiseInquiry } = require('./advertiseInquiryRepository')
@@ -431,6 +433,8 @@ async function handleSiteApiRequest(request, response, { serviceName, databaseId
   response.set('X-Site-Api-Variant', mode)
 
   try {
+    if (await handleLinksMediaRequest(request, response, path)) return
+    if (await handleLinksDirectoryRequest(request, response, path)) return
     if (request.method === 'GET' && (path === '' || path === 'health')) {
       response.json({
         service: serviceName,

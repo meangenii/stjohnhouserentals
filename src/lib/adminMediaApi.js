@@ -13,7 +13,7 @@ const SUPPORTED_IMAGE_CONTENT_TYPES = new Set([
   'image/avif',
 ])
 
-function inferImageContentType(file) {
+export function inferImageContentType(file) {
   const normalizedType = String(file?.type ?? '').trim().toLowerCase()
 
   if (normalizedType.startsWith('image/')) {
@@ -57,7 +57,7 @@ function inferImageContentType(file) {
   return ''
 }
 
-function readFileAsBase64(file) {
+export function readFileAsBase64(file) {
   return new Promise((resolve, reject) => {
     const reader = new FileReader()
 

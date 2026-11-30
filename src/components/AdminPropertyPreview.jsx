@@ -1881,6 +1881,10 @@ export function AdminPropertyPreview({
                         onAddGalleryImage?.(nextUrl, entry)
                         setGalleryAddImagePickerOpen(false)
                       }}
+                      onSelectEntries={(entries) => {
+                        onAddGalleryFolderImages?.(entries)
+                        setGalleryAddImagePickerOpen(false)
+                      }}
                       preferredOwnerKey={formState.slug}
                       preferredOwnerName={formState.name}
                       preferredOwnerType="property"

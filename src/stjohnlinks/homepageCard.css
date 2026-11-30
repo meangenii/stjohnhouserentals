@@ -1,0 +1,117 @@
+/* The public homepage and CMS preview share these nine original card templates. */
+.links-grid .links-home-card.links-ad--charter-boats { background:#d4e0d3a6; }
+.links-grid .links-home-card.links-ad--charter-boats .links-category-photo { height:175px; }
+.links-grid .links-home-card.links-ad--charter-boats h3 { margin:6px 0; color:#235c70; font:900 clamp(15px,6.2cqi,38px)/.95 "Arial Narrow",Impact,sans-serif; text-transform:uppercase; transform:none; }
+.links-grid .links-home-card.links-ad--charter-boats>p:not(.links-ad-category) { max-width:none; font:bold 12px/1.2 "Arial Narrow",Arial,sans-serif; text-transform:uppercase; }
+
+.links-grid .links-home-card.links-ad--weddings { border:3px double #7d7e87; background:#efc3acbb; }
+.links-grid .links-home-card.links-ad--weddings .links-category-photo { height:120px; object-fit:cover; }
+.links-grid .links-home-card.links-ad--weddings h3 { margin:8px 0; color:#874333; font:italic 36px/1 Georgia,serif; }
+.links-grid .links-home-card.links-ad--weddings>p:not(.links-ad-category) { margin:6px auto 10px; }
+
+.links-grid .links-home-card.links-ad--information .links-category-photo { height:80px; object-position:center 45%; }
+.links-grid .links-home-card.links-ad--information h3 { color:#3d633f; font:italic bold 25px/.9 Georgia,serif; }
+
+.links-grid .links-home-card.links-ad--car-rentals { background:#efd16cbb; }
+.links-grid .links-home-card.links-ad--car-rentals .links-category-photo { height:85px; object-position:center 20%; }
+.links-grid .links-home-card.links-ad--car-rentals h3 { color:#285575; font:900 clamp(11px,6.3cqi,28px)/.9 "Arial Narrow",Arial,sans-serif; text-transform:uppercase; }
+
+.links-grid .links-home-card.links-ad--vacation-rentals { background:#c6d594aa; }
+.links-grid .links-home-card.links-ad--vacation-rentals .links-category-photo { height:125px; }
+.links-grid .links-home-card.links-ad--vacation-rentals h3 { color:#3d633f; font:bold clamp(11px,6.3cqi,28px)/.95 "Arial Narrow",Arial,sans-serif; text-transform:uppercase; }
+
+.links-grid .links-home-card.links-ad--property-for-sale { background:#afc8ccaa; }
+.links-grid .links-home-card.links-ad--property-for-sale .links-category-photo { height:125px; }
+.links-grid .links-home-card.links-ad--property-for-sale h3 { color:#315d80; font:italic 34px/.95 Georgia,serif; }
+
+.links-grid .links-home-card.links-ad--dining-st-john { background:#ebc78ccc; }
+.links-grid .links-home-card.links-ad--dining-st-john .links-category-photo { height:115px; }
+.links-grid .links-home-card.links-ad--dining-st-john h3 { margin:10px 0 6px; color:#744323; font:italic bold 35px/.95 Georgia,serif; }
+
+.links-grid .links-home-card.links-ad--ferry-and-barges { background:#87c4ca99; }
+.links-grid .links-home-card.links-ad--ferry-and-barges .links-category-photo { height:70px; }
+.links-grid .links-home-card.links-ad--ferry-and-barges h3 { font-size:23px; }
+
+.links-grid .links-home-card.links-ad--scuba-diving { background:#9bcac1a6; }
+.links-grid .links-home-card.links-ad--scuba-diving .links-category-photo { width:100%; height:85px; float:none; margin:0; }
+.links-grid .links-home-card.links-ad--scuba-diving h3 { font:italic bold 23px/1 Georgia,serif; }
+
+/* Editor version of the same card markup and template values. */
+.links-homepage-editor-grid .links-ad {
+  min-width:0;
+  overflow:hidden;
+  padding:5px 7px;
+  border:1px solid #7f8190;
+  background:#f4e4b9aa;
+  color:#48483e;
+  container-type:inline-size;
+  font-family:"Times New Roman",Georgia,serif;
+  text-align:center;
+}
+.links-homepage-editor-grid .links-ad-category { margin:-4px -6px 5px; padding:3px; color:#fffdf0; font:bold 14px/1 Arial,sans-serif; }
+.links-homepage-editor-grid .links-category-photo { display:block; width:100%; height:94px; object-fit:cover; border:1px solid #8b8c80; filter:saturate(.85) sepia(.17) contrast(.92); }
+.links-homepage-editor-grid .links-ad h3 { margin:6px 0; font:bold clamp(11px,7cqi,36px)/1.05 "Times New Roman",serif; letter-spacing:-.045em; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+.links-homepage-editor-grid .links-ad>p:not(.links-ad-category) { margin:5px auto 2px; font:12px/1.12 "Times New Roman",serif; }
+.links-card-live-preview.links-home-card {
+  display:block;
+  width:100%;
+  height:auto;
+  min-height:0;
+  overflow:hidden;
+  padding:5px 7px;
+  border:1px solid #7f8190;
+  background:#f4e4b9aa;
+  box-shadow:none;
+  color:#48483e;
+  container-type:inline-size;
+  font-family:"Times New Roman",Georgia,serif;
+  text-align:center;
+}
+.links-card-live-preview .links-ad-category { margin:-4px -6px 5px; padding:3px; color:#fffdf0; font:bold 14px/1 Arial,sans-serif; }
+.links-card-live-preview .links-image-field--preview { display:block; width:100%; margin:0; }
+.links-card-live-preview .links-image-preview-button { display:block; width:100%; min-height:0; border:1px solid #8b8c80; }
+.links-card-live-preview .links-image-preview-button img { display:block; width:100%; height:100%; object-fit:cover; filter:saturate(.85) sepia(.17) contrast(.92); }
+.links-card-live-preview .links-card-live-copy { display:block; padding:0; border:0; background:transparent; }
+.links-editor .links-card-live-preview .links-card-live-copy input { width:100%; min-height:0; margin:0; padding:0; border:1px dashed transparent; background:transparent; color:inherit; text-align:center; }
+.links-editor .links-card-live-preview .links-card-live-copy input:hover,
+.links-editor .links-card-live-preview .links-card-live-copy input:focus { border-color:#777; background:#fff; }
+.links-editor .links-card-live-preview .links-card-title-input { height:38px; margin:4px 0 1px; font:bold 27px/.95 "Times New Roman",serif; letter-spacing:-.045em; }
+.links-editor .links-card-live-preview .links-card-subtitle-input { height:24px; margin:2px 0 0; font:12px/1.12 "Times New Roman",serif; }
+
+.links-card-live-preview.links-ad--charter-boats { background:#d4e0d3a6; }
+.links-card-live-preview.links-ad--charter-boats .links-image-preview-button { height:175px; }
+.links-editor .links-card-live-preview.links-ad--charter-boats .links-card-title-input { color:#235c70; font:900 32px/.95 "Arial Narrow",Impact,sans-serif; text-transform:uppercase; }
+.links-editor .links-card-live-preview.links-ad--charter-boats .links-card-subtitle-input { font:bold 12px/1.2 "Arial Narrow",Arial,sans-serif; text-transform:uppercase; }
+
+.links-card-live-preview.links-ad--weddings { border:3px double #7d7e87; background:#efc3acbb; }
+.links-card-live-preview.links-ad--weddings .links-image-preview-button { height:120px; }
+.links-editor .links-card-live-preview.links-ad--weddings .links-card-title-input { color:#874333; font:italic 36px/1 Georgia,serif; }
+
+.links-card-live-preview.links-ad--information .links-image-preview-button { height:80px; }
+.links-card-live-preview.links-ad--information .links-image-preview-button img { object-position:center 45%; }
+.links-editor .links-card-live-preview.links-ad--information .links-card-title-input { color:#3d633f; font:italic bold 25px/.9 Georgia,serif; }
+
+.links-card-live-preview.links-ad--car-rentals { background:#efd16cbb; }
+.links-card-live-preview.links-ad--car-rentals .links-image-preview-button { height:85px; }
+.links-card-live-preview.links-ad--car-rentals .links-image-preview-button img { object-position:center 20%; }
+.links-editor .links-card-live-preview.links-ad--car-rentals .links-card-title-input { height:31px; color:#285575; font:900 clamp(17px,6.3cqi,28px)/.9 "Arial Narrow",Arial,sans-serif; text-transform:uppercase; }
+
+.links-card-live-preview.links-ad--vacation-rentals { background:#c6d594aa; }
+.links-card-live-preview.links-ad--vacation-rentals .links-image-preview-button { height:125px; }
+.links-editor .links-card-live-preview.links-ad--vacation-rentals .links-card-title-input { color:#3d633f; font:bold 28px/.95 "Arial Narrow",Arial,sans-serif; text-transform:uppercase; }
+
+.links-card-live-preview.links-ad--property-for-sale { background:#afc8ccaa; }
+.links-card-live-preview.links-ad--property-for-sale .links-image-preview-button { height:125px; }
+.links-editor .links-card-live-preview.links-ad--property-for-sale .links-card-title-input { color:#315d80; font:italic 34px/.95 Georgia,serif; }
+
+.links-card-live-preview.links-ad--dining-st-john { background:#ebc78ccc; }
+.links-card-live-preview.links-ad--dining-st-john .links-image-preview-button { height:115px; }
+.links-editor .links-card-live-preview.links-ad--dining-st-john .links-card-title-input { color:#744323; font:italic bold 35px/.95 Georgia,serif; }
+
+.links-card-live-preview.links-ad--ferry-and-barges { background:#87c4ca99; }
+.links-card-live-preview.links-ad--ferry-and-barges .links-image-preview-button { height:70px; }
+.links-editor .links-card-live-preview.links-ad--ferry-and-barges .links-card-title-input { font-size:23px; }
+
+.links-card-live-preview.links-ad--scuba-diving { background:#9bcac1a6; }
+.links-card-live-preview.links-ad--scuba-diving .links-image-preview-button { height:85px; }
+.links-editor .links-card-live-preview.links-ad--scuba-diving .links-card-title-input { font:italic bold 23px/1 Georgia,serif; }

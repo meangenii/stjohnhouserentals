@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <rect width="64" height="64" rx="8" fill="#eae3cf"/>
+  <path d="M9 43c8-7 15-10 23-10s15 3 23 10v12H9Z" fill="#496785"/>
+  <path d="M13 37c6-13 15-21 27-25-2 8-1 16 3 24-10-3-20-3-30 1Z" fill="#687d5e"/>
+  <text x="32" y="49" fill="#fff" font-family="Georgia,serif" font-size="19" font-weight="700" text-anchor="middle">SJ</text>
+</svg>

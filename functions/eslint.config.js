@@ -12,4 +12,9 @@ module.exports = defineConfig([
       globals: globals.node,
     },
   },
+  {
+    files: ['src/**/*.mjs'],
+    extends: [js.configs.recommended],
+    languageOptions: { ecmaVersion: 'latest', sourceType: 'module', globals: globals.node },
+  },
 ])

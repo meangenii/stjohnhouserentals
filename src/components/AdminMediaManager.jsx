@@ -941,6 +941,7 @@ export function AdminMediaManager({
   onClear,
   onRequestClose,
   onSelect,
+  onSelectEntries,
   onSelectFolderEntries,
   folderActionLabel = 'Use folder images',
   preferredOwnerKey = '',
@@ -1003,7 +1004,7 @@ export function AdminMediaManager({
     status: defaultOpen || !showToggle ? 'loading' : 'idle',
   })
   const isOpen = showToggle ? open : true
-  const shouldRenderAsModal = displayMode === 'modal' || (displayMode === 'auto' && Boolean(onSelect))
+  const shouldRenderAsModal = displayMode === 'modal' || (displayMode === 'auto' && Boolean(onSelect || onSelectEntries))
   const normalizedCurrentUrl = String(currentUrl ?? '').trim()
   const normalizedTitle = String(title ?? '').trim()
   const modalTitle = normalizedTitle || 'Media Library'
@@ -2164,6 +2165,13 @@ export function AdminMediaManager({
   }
 
   function handleUseEntry(entry) {
+    const entriesToUse = selectedEntryIdSet.has(entry.id) && selectedEntries.length > 0 ? selectedEntries : [entry]
+
+    if (onSelectEntries && (entriesToUse.length > 1 || !onSelect)) {
+      handleUseEntries(entriesToUse)
+      return
+    }
+
     if (!onSelect) {
       return
     }
@@ -2174,6 +2182,16 @@ export function AdminMediaManager({
     if (showToggle || onRequestClose) {
       handleCloseLibrary()
     }
+  }
+
+  function handleUseEntries(entries = selectedEntries) {
+    if (!onSelectEntries || entries.length === 0) {
+      return
+    }
+
+    onSelectEntries(entries.map((entry) => getEntryWithDimensions(entry)))
+    setCopyStatus('')
+    handleCloseLibrary()
   }
 
   function handleUseCurrentFolderEntries() {
@@ -2264,9 +2282,11 @@ export function AdminMediaManager({
         </div>
 
         <div className="admin-media-details-actions" aria-label="Selected image actions">
-          {onSelect ? (
+          {onSelect || onSelectEntries ? (
             <button className="button-link button-link--ghost admin-action" disabled={disabled} type="button" onClick={() => handleUseEntry(selectedEntry)}>
-              Use image
+              {onSelectEntries && selectedEntryIdSet.has(selectedEntry.id) && selectedEntries.length > 1
+                ? `Use ${selectedEntries.length} selected images`
+                : 'Use image'}
             </button>
           ) : null}
           {selectedEntries.length === 0 && canConvertAvifEntries ? (
@@ -2492,8 +2512,9 @@ export function AdminMediaManager({
                 {shouldRenderAsModal || normalizedTitle ? <h6>{modalTitle}</h6> : <span />}
               </div>
               {shouldRenderAsModal ? (
-                <button className="button-link button-link--ghost admin-action admin-media-manager-close" disabled={uploadProgress.active || avifConversionActive} type="button" onClick={handleCloseLibrary}>
-                  Close
+                <button aria-label="Close media library" className="button-link button-link--ghost admin-action admin-media-manager-close" disabled={uploadProgress.active || avifConversionActive} type="button" onClick={handleCloseLibrary}>
+                  <span aria-hidden="true">&times;</span>
+                  <span>Close</span>
                 </button>
               ) : null}
             </div>
@@ -2664,6 +2685,16 @@ export function AdminMediaManager({
                     {selectedEntries.length > 0 ? (
                       <div className="admin-media-selection-actions" aria-label="Selected image actions">
                         <span className="admin-media-selection-actions-label">{formatItemCountLabel(selectedEntries.length, 'image')} selected</span>
+                        {onSelectEntries ? (
+                          <button
+                            className="button-link button-link--ghost admin-action"
+                            disabled={disabled}
+                            type="button"
+                            onClick={() => handleUseEntries()}
+                          >
+                            {`Use ${selectedEntries.length} selected image${selectedEntries.length === 1 ? '' : 's'}`}
+                          </button>
+                        ) : null}
                         <button
                           className="button-link button-link--ghost admin-action"
                           disabled={libraryMutationBusy}

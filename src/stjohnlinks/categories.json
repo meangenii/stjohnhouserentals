@@ -1,0 +1,11 @@
+﻿[
+  { "id": "charter-boats", "label": "Charter Boats", "url": "https://stjohnlinks.com/charter-boats/", "headline": "A different kind of blue.", "description": "Sail, snorkel, or spend the day out on the water.", "style": "sea" },
+  { "id": "weddings", "label": "Weddings", "url": "https://stjohnlinks.com/weddings/", "headline": "Say yes to the island.", "description": "A place for your wedding, and all the little details around it.", "style": "rose" },
+  { "id": "information", "label": "Information", "url": "https://stjohnlinks.com/information/", "headline": "A little local knowledge.", "description": "Island information and everyday services for your stay.", "style": "paper" },
+  { "id": "car-rentals", "label": "Car Rentals", "url": "https://stjohnlinks.com/car-rentals/", "headline": "Take the scenic way.", "description": "Find your wheels for exploring St. John.", "style": "sand" },
+  { "id": "vacation-rentals", "label": "Vacation Rentals", "url": "https://stjohnhouserentals.com/", "headline": "Your home on St. John.", "description": "Discover villas, cottages, and island homes with St. John House Rentals.", "style": "sage" },
+  { "id": "property-for-sale", "label": "Property For Sale", "url": "https://stjohnhouserentals.com/property-for-sale/", "headline": "Stay a little longer.", "description": "Explore property for sale through our sister site.", "style": "paper" },
+  { "id": "dining-st-john", "label": "Dining", "url": "https://stjohnlinks.com/dining-st-john/", "headline": "Good food. Island time.", "description": "Find a table in Cruz Bay or Coral Bay.", "style": "ochre" },
+  { "id": "ferry-and-barges", "label": "Ferry and Barges", "url": "https://stjohnlinks.com/ferry-and-barges/", "headline": "Every good trip starts here.", "description": "Passenger ferries and car barges: the connections to St. John.", "style": "sea" },
+  { "id": "scuba-diving", "label": "Scuba Diving", "url": "https://stjohnlinks.com/scuba-diving/", "headline": "There’s more below.", "description": "Explore the underwater side of the Virgin Islands.", "style": "sage" }
+]

@@ -15,6 +15,7 @@ Phase one is a React rebuild of the current public site using Firebase Hosting f
 - Owner-only admin endpoints protect backup, staging cutover, and seed-reset operations separately from ordinary CMS editing.
 - Route-level navigation uses the local browser-history router in `src/lib/router.jsx`; the app does not depend on `react-router-dom`.
 - `npm run dev` keeps the frontend on `/api` and proxies those requests through the deployed Firebase Hosting `/api` rewrite by default; set `VITE_USE_FUNCTIONS_EMULATOR=true` to point it at `127.0.0.1:5001` while running `npm run emulators`.
+- Open the local CMS at `http://localhost:5173/admin?tab=stjohnlinks`. Firebase Google sign-in authorizes `localhost`; the dev server redirects numeric loopback `/admin` URLs there, preserving the selected editor section.
 - `/admin` supports localhost-only Firebase auto sign-in through `VITE_ADMIN_AUTO_LOGIN_EMAIL` and `VITE_ADMIN_AUTO_LOGIN_PASSWORD` when you want live editing without the manual sign-in form on every session.
 
 Start with these docs:
@@ -22,6 +23,13 @@ Start with these docs:
 - [HOWTO.md](./HOWTO.md)
 - [DESIGN.md](./DESIGN.md)
 - [AGENTS.md](./AGENTS.md)
+- [STJOHNLINKS.md](./STJOHNLINKS.md): separate St. John Links frontend, single-section shared CMS editor, and Firebase setup.
+
+## Editor access
+
+Editing locks identify each browser tab with a lease retained across same-tab refreshes. Active tabs send a heartbeat every 15 seconds. When entering an editor, your account can reclaim its own abandoned lock after two minutes without activity. Another account's lock always requires **Take Over Editing**. A suspended tab that loses its lease must take over before saving again. Ownership checks and releases are transactional so an old tab cannot save through or delete the replacement lease.
+
+If the editor reports another tab under your account, close any other editor tabs and choose **Take Over Editing** to continue immediately. This changes editing ownership; it does not restore or overwrite page content. Deploy Functions to apply changes to the lock policy. Run `npm run test:edit-locks` for the local mocked lock regression checks.
 
 ## Social video posts
 

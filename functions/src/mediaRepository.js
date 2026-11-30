@@ -3,6 +3,7 @@ const path = require('node:path')
 const sharp = require('sharp')
 const { HttpError, getDb, getServerTimestamp, getStorageBucket, isStagingRuntime } = require('./firebaseAdmin')
 const mediaUploadConfig = require('./mediaUploadConfig.json')
+const { LINKS_MEDIA_ROOT, canAccessMedia, assertMediaScope, assertFolderScope } = require('./mediaScope')
 const { listAllProperties } = require('./propertyRepository')
 const { listAllCharters } = require('./charterRepository')
 const { listAllStructuredPageContent, getAdminSiteShellContent } = require('./siteContentRepository')
@@ -340,7 +341,7 @@ async function ensureFolderRecords(folderPath, actor, displayName = '') {
   await batch.commit()
 }
 
-async function createMediaFolder(parentPath, folderName, actor) {
+async function createMediaFolder(parentPath, folderName, actor, scope = 'rentals') {
   const normalizedFolderName = normalizeString(folderName)
   const slug = slugifySegment(normalizedFolderName)
 
@@ -350,6 +351,7 @@ async function createMediaFolder(parentPath, folderName, actor) {
 
   const normalizedParentPath = sanitizeFolderPath(parentPath || 'media')
   const folderPath = `${normalizedParentPath}/${slug}`
+  assertFolderScope(folderPath, scope)
   await ensureFolderRecords(folderPath, actor, normalizedFolderName)
 
   return {
@@ -359,8 +361,9 @@ async function createMediaFolder(parentPath, folderName, actor) {
   }
 }
 
-async function uploadMediaAsset(draft, actor) {
+async function uploadMediaAsset(draft, actor, scope = 'rentals') {
   const folderPath = sanitizeFolderPath(draft?.folderPath || 'media')
+  assertFolderScope(folderPath, scope)
   const originalContentType = inferContentType(draft?.fileName, draft?.contentType)
   const base64Payload = normalizeString(draft?.dataBase64)
 
@@ -448,7 +451,7 @@ async function uploadMediaAsset(draft, actor) {
   }
 }
 
-async function deleteMediaAssets(mediaIds) {
+async function deleteMediaAssets(mediaIds, scope = 'rentals') {
   if (isStagingRuntime()) {
     throw new HttpError(
       403,
@@ -472,6 +475,7 @@ async function deleteMediaAssets(mediaIds) {
   }
 
   const deletedMedia = []
+  mediaDocuments.forEach((document) => assertMediaScope(document.data(), scope))
 
   for (const mediaDocument of mediaDocuments) {
     const mediaRecord = mediaDocument.data() ?? {}
@@ -512,18 +516,18 @@ async function deleteMediaAssets(mediaIds) {
   return deletedMedia
 }
 
-async function deleteMediaAsset(mediaId) {
+async function deleteMediaAsset(mediaId, scope = 'rentals') {
   const normalizedMediaId = normalizeString(mediaId)
 
   if (!normalizedMediaId) {
     throw new HttpError(400, 'Choose a media item before deleting it.')
   }
 
-  const [deletedMedia] = await deleteMediaAssets([normalizedMediaId])
+  const [deletedMedia] = await deleteMediaAssets([normalizedMediaId], scope)
   return deletedMedia
 }
 
-async function moveMediaAssets(mediaIds, folderPath, actor) {
+async function moveMediaAssets(mediaIds, folderPath, actor, scope = 'rentals') {
   const normalizedMediaIds = [...new Set((Array.isArray(mediaIds) ? mediaIds : [mediaIds]).map((value) => normalizeString(value)).filter(Boolean))]
 
   if (!normalizedMediaIds.length) {
@@ -531,6 +535,7 @@ async function moveMediaAssets(mediaIds, folderPath, actor) {
   }
 
   const normalizedFolderPath = sanitizeFolderPath(folderPath || 'media')
+  assertFolderScope(normalizedFolderPath, scope)
   const db = getDb()
   const mediaDocumentRefs = normalizedMediaIds.map((mediaId) => db.collection(MEDIA_LIBRARY_COLLECTION).doc(mediaId))
   const mediaDocuments = await Promise.all(mediaDocumentRefs.map((reference) => reference.get()))
@@ -540,6 +545,7 @@ async function moveMediaAssets(mediaIds, folderPath, actor) {
     throw new HttpError(404, 'One or more selected media items no longer exist.')
   }
 
+  mediaDocuments.forEach((document) => assertMediaScope(document.data(), scope))
   await ensureFolderRecords(normalizedFolderPath, actor)
 
   const moved = []
@@ -588,7 +594,7 @@ async function moveMediaAssets(mediaIds, folderPath, actor) {
   }
 }
 
-async function deleteMediaFolder(folderPath, actor) {
+async function deleteMediaFolder(folderPath, actor, scope = 'rentals') {
   if (isStagingRuntime()) {
     throw new HttpError(
       403,
@@ -597,6 +603,7 @@ async function deleteMediaFolder(folderPath, actor) {
   }
 
   const normalizedFolderPath = sanitizeFolderPath(folderPath)
+  assertFolderScope(normalizedFolderPath, scope)
 
   if (normalizedFolderPath === 'media') {
     throw new HttpError(400, 'The root media folder cannot be deleted.')
@@ -623,7 +630,7 @@ async function deleteMediaFolder(folderPath, actor) {
   })
 
   if (mediaDocsToDelete.length > 0) {
-    await deleteMediaAssets(mediaDocsToDelete.map((document) => document.id))
+    await deleteMediaAssets(mediaDocsToDelete.map((document) => document.id), scope)
   }
 
   for (let index = 0; index < folderDocsToDelete.length; index += 400) {
@@ -640,13 +647,15 @@ async function deleteMediaFolder(folderPath, actor) {
   }
 }
 
-async function listMediaLibrary() {
+async function listMediaLibrary(scope = 'rentals') {
   const [entrySnapshot, folderSnapshot] = await Promise.all([
     getDb().collection(MEDIA_LIBRARY_COLLECTION).orderBy('storagePath').get(),
     getDb().collection(MEDIA_FOLDER_COLLECTION).orderBy('path').get(),
   ])
-  const bucket = entrySnapshot.docs.find((document) => document.data()?.bucket)?.data()?.bucket || getStorageBucket().name
-  const generatedAt = entrySnapshot.docs.reduce((latest, document) => {
+  const entryDocuments = entrySnapshot.docs.filter((document) => canAccessMedia(document.data(), scope))
+  const folderDocuments = folderSnapshot.docs.filter((document) => canAccessMedia({ path: document.data().path }, scope))
+  const bucket = entryDocuments.find((document) => document.data()?.bucket)?.data()?.bucket || getStorageBucket().name
+  const generatedAt = entryDocuments.reduce((latest, document) => {
     const updatedAt = document.data()?.updatedAt ?? document.data()?.migratedAt
     const candidate =
       typeof updatedAt?.toDate === 'function' ? updatedAt.toDate().toISOString() : typeof updatedAt === 'string' ? updatedAt : ''
@@ -655,19 +664,19 @@ async function listMediaLibrary() {
 
   return {
     bucket,
-    entries: entrySnapshot.docs.map((document) => ({
+    entries: entryDocuments.map((document) => ({
       mediaId: document.id,
       ...document.data(),
     })),
-    folders: folderSnapshot.docs.map((document) => ({
+    folders: [...(scope === 'stjohnlinks' && !folderDocuments.some((document) => document.data().path === LINKS_MEDIA_ROOT) ? [{ id: createFolderDocumentId(LINKS_MEDIA_ROOT), path: LINKS_MEDIA_ROOT, name: 'St. John Links', parentPath: 'media', reserved: true }] : []), ...folderDocuments.map((document) => ({
       id: document.id,
       ...document.data(),
-    })),
+    }))],
     generatedAt,
   }
 }
 
-async function convertMediaAssetsToAvif(mediaIds, actor) {
+async function convertMediaAssetsToAvif(mediaIds, actor, scope = 'rentals') {
   if (isStagingRuntime()) {
     throw new HttpError(
       403,
@@ -695,6 +704,7 @@ async function convertMediaAssetsToAvif(mediaIds, actor) {
   }
 
   const converted = []
+  mediaDocuments.forEach((document) => assertMediaScope(document.data(), scope))
   const skipped = []
 
   for (const mediaDocument of mediaDocuments) {
@@ -786,7 +796,7 @@ function contentIncludesNeedle(record, needles) {
   return needles.some((needle) => needle && serialized.includes(needle))
 }
 
-async function findMediaUsage(mediaId) {
+async function findMediaUsage(mediaId, scope = 'rentals') {
   const normalizedMediaId = normalizeString(mediaId)
 
   if (!normalizedMediaId) {
@@ -800,6 +810,7 @@ async function findMediaUsage(mediaId) {
   }
 
   const mediaRecord = mediaDocument.data() ?? {}
+  assertMediaScope(mediaRecord, scope)
   const managedUrl = normalizeString(mediaRecord.managedUrl)
   const storagePath = normalizeString(mediaRecord.storagePath)
   const needles = [managedUrl, storagePath].filter(Boolean)

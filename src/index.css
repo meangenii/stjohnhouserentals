@@ -12835,8 +12835,20 @@ button.admin-auth-badge {
   max-height: calc(100vh - 2rem);
   padding: 1rem;
   border-radius: 1rem;
+  background: #ffffff;
   box-shadow: 0 28px 64px rgba(8, 22, 40, 0.28);
   overflow: auto;
+}
+
+.admin-media-manager-panel--modal .admin-media-manager-header {
+  position: sticky;
+  top: -1rem;
+  z-index: 10;
+  margin: -1rem -1rem 0.75rem;
+  padding: 0.85rem 1rem;
+  border-bottom: 1px solid #d7e0e9;
+  background: #ffffff;
+  box-shadow: 0 4px 12px rgba(15, 33, 55, 0.08);
 }
 
 .admin-media-manager-panel--modal .admin-media-explorer {
@@ -13122,7 +13134,19 @@ button.admin-auth-badge {
 }
 
 .admin-media-manager .admin-media-manager-close {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
   flex-shrink: 0;
+  color: var(--brand-navy);
+  border-color: #aebdca;
+  background: #ffffff;
+  font-weight: 700;
+}
+
+.admin-media-manager .admin-media-manager-close [aria-hidden='true'] {
+  font-size: 1.15rem;
+  line-height: 0.8;
 }
 
 .admin-media-manager .admin-media-picker-toggle--icon {

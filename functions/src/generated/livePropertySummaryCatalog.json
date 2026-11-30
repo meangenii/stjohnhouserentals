@@ -1,8 +1,8 @@
 {
-  "capturedAt": "2026-08-27T20:24:05.563Z",
-  "snapshotDate": "2026-08-27",
+  "capturedAt": "2026-11-30T17:16:42.947Z",
+  "snapshotDate": "2026-11-30",
   "source": "https://www.stjohnhouserentals.com/api/properties/catalog",
-  "propertyCount": 71,
+  "propertyCount": 70,
   "properties": [
     {
       "id": "alta-vista",
@@ -212,7 +212,7 @@
       ],
       "heroImage": {
         "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fbeyond-the-sea%2Fbeyond-the-sea-hero.avif?alt=media&token=1cfb3e62-3767-4e53-96fd-3600daab9534",
-        "alt": "",
+        "alt": "Panoramic Caribbean ocean view looking out over Great Cruz Bay from the multi-level deck of Beyond the Sea villa in Maria Bluff, St. John, USVI.",
         "title": "Beyond the Sea",
         "fileName": "",
         "width": null,
@@ -586,38 +586,6 @@
         "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Ffish-tales%2Ffish-tales-hero.jpg?alt=media&token=acbd980c-3482-47a7-b68f-a06159adbdd1",
         "alt": "Fish Tales private outdoor dipping pool and sun deck with lounge chairs overlooking lush green hillsides and Fish Bay.",
         "title": "Fish Tales",
-        "fileName": "",
-        "width": null,
-        "height": null,
-        "originalFileName": "",
-        "originalWidth": null,
-        "originalHeight": null,
-        "storagePath": ""
-      }
-    },
-    {
-      "id": "great-escape",
-      "slug": "great-escape",
-      "path": "/rental-properties/great-escape",
-      "name": "Great Escape",
-      "bedrooms": 4,
-      "bathrooms": 4.5,
-      "maxGuests": 6,
-      "facts": [
-        "Max 6 Guests",
-        "4 Bedrooms",
-        "4.5 Baths",
-        "Pool",
-        "Hot Tub",
-        "Internet",
-        "Backup Power",
-        "A/C (Bedrooms)",
-        "Location: Catherineberg"
-      ],
-      "heroImage": {
-        "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fgreat-escape%2Fgreat-escape-hero.avif?alt=media&token=88ea471f-570f-41a7-a584-e44a8624fd08",
-        "alt": "Great Escape panoramic high-elevation view of the infinity lap pool terrace framing scenic Caribbean ocean bays and tropical islands.",
-        "title": "Great Escape",
         "fileName": "",
         "width": null,
         "height": null,
@@ -1166,6 +1134,7 @@
         "Internet",
         "Backup Power",
         "A/C (Whole House)",
+        "Children 8 yrs and older",
         "Location: Chocolate Hole"
       ],
       "heroImage": {
@@ -1243,6 +1212,38 @@
       }
     },
     {
+      "id": "orchid-hill",
+      "slug": "orchid-hill",
+      "path": "/rental-properties/orchid-hill",
+      "name": "Orchid Hill",
+      "bedrooms": 2,
+      "bathrooms": 2,
+      "maxGuests": 4,
+      "facts": [
+        "Max 4 Guests",
+        "2 Bedrooms",
+        "2 Baths",
+        "Pool",
+        "Hot Tub",
+        "Internet",
+        "Backup Power",
+        "A/C (Whole House)",
+        "Location: Chocolate Hole"
+      ],
+      "heroImage": {
+        "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Forchid-hill%2Forchid-hill-1-hero.avif?alt=media&token=60d26949-a38c-4381-aa3c-917bd8bd8ef6",
+        "alt": "Orchid Hill covered outdoor living conversation area with an ocean view.",
+        "title": "Orchid Hill",
+        "fileName": "",
+        "width": null,
+        "height": null,
+        "originalFileName": "",
+        "originalWidth": null,
+        "originalHeight": null,
+        "storagePath": ""
+      }
+    },
+    {
       "id": "palladio%E2%80%99s-view",
       "slug": "palladio%E2%80%99s-view",
       "path": "/rental-properties/palladio%E2%80%99s-view",
@@ -1255,14 +1256,13 @@
         "3 Bedrooms",
         "2.5 Baths",
         "Pool",
-        "Hot Tub",
         "Internet",
         "Backup Power",
-        "A/C (Bedrooms)",
+        "A/C (Whole House)",
         "Location: Coral Bay"
       ],
       "heroImage": {
-        "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fpalladio-e2-80-99s-view%2Fpalladio-e2-80-99s-view-hero.png?alt=media&token=9d9d7d5c-be88-4e2b-936b-0ca48e585f83",
+        "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fpalladio-e2-80-99s-view%2Fpv2.avif?alt=media&token=b26239eb-d063-4384-afa4-f59b9b30e282",
         "alt": "Palladio’s View aerial view of a multi-level white villa with light blue roofs, featuring a curved swimming pool and a hot tub on a wooden sun deck, nestled into a lush green hillside.",
         "title": "Palladio’s View",
         "fileName": "",
@@ -1973,7 +1973,7 @@
       ],
       "heroImage": {
         "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-ixora%2Fvilla-ixora-hero.jpg?alt=media&token=96eec026-af37-4625-80d8-38f23af8520d",
-        "alt": "",
+        "alt": "Arial view of Villa Ixoria",
         "title": "Villa Ixora",
         "fileName": "",
         "width": null,
@@ -2006,40 +2006,8 @@
       ],
       "heroImage": {
         "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-kia-orana%2Fvilla-kia-orana-hero.jpg?alt=media&token=79100dea-23fe-4849-82c2-88b295c368ea",
-        "alt": "",
+        "alt": "Covered balcony and outdoor dining space overlooking lush hills and the ocean during sunset at Villa Kia Orana",
         "title": "Villa Kia Orana",
-        "fileName": "",
-        "width": null,
-        "height": null,
-        "originalFileName": "",
-        "originalWidth": null,
-        "originalHeight": null,
-        "storagePath": ""
-      }
-    },
-    {
-      "id": "villa-madeira",
-      "slug": "villa-madeira",
-      "path": "/rental-properties/villa-madeira",
-      "name": "Villa Madeira",
-      "bedrooms": 3,
-      "bathrooms": 3.5,
-      "maxGuests": 6,
-      "facts": [
-        "Max 6 Guests",
-        "3 Bedrooms",
-        "3.5 Baths",
-        "Pool",
-        "Hot Tub",
-        "Internet",
-        "Backup Power",
-        "A/C (Whole House)",
-        "Location: Chocolate Hole"
-      ],
-      "heroImage": {
-        "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-madeira%2Fvilla-madeira-hero.avif?alt=media&token=ee27ce00-1d7d-42e8-a4e5-4734493df89c",
-        "alt": "",
-        "title": "Villa Madeira",
         "fileName": "",
         "width": null,
         "height": null,
@@ -2069,7 +2037,7 @@
       ],
       "heroImage": {
         "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-madeline%2Fvilla-madeline-hero.png?alt=media&token=12c7d972-8ebc-4ee6-a984-9f51880ee50a",
-        "alt": "",
+        "alt": "Villa Madeline entrance sign surrounded by lush tropical landscaping and stone wall",
         "title": "Villa Madeline",
         "fileName": "",
         "width": null,

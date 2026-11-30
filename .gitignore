@@ -9,6 +9,7 @@ lerna-debug.log*
 
 node_modules
 dist
+dist-stjohnlinks
 dist-ssr
 test-results
 *.local
@@ -21,6 +22,7 @@ test-results
 functions/.env
 functions/.env.*
 !functions/.env.example
+!functions/.env.demo-genericcms-editor
 firebase-debug.log
 functions/node_modules
 functions/src/generated/siteContent.json

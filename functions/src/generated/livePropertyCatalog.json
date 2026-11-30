@@ -1,8 +1,8 @@
 {
-  "capturedAt": "2026-08-27T20:24:05.563Z",
-  "snapshotDate": "2026-08-27",
+  "capturedAt": "2026-11-30T17:16:42.947Z",
+  "snapshotDate": "2026-11-30",
   "source": "https://www.stjohnhouserentals.com/api/properties/catalog",
-  "propertyCount": 71,
+  "propertyCount": 70,
   "properties": [
     {
       "id": "alta-vista",
@@ -3159,7 +3159,7 @@
       "maxGuests": 6,
       "shortDescription": "Max 6 Guests\n3 Bedrooms\n3.5 Baths\nPool\nInternet\nBackup Power\nLocation: Maria Bluff",
       "location": "Maria Bluff",
-      "calendarUrl": "",
+      "calendarUrl": "https://www.vrbo.com/icalendar/14369bb45a2b424a9b3c06180928e2bb.ics?nonTentative&includeTentative=true",
       "hasStructuredDescriptionSections": true,
       "enabledDescriptionSections": [
         "ratesHtml",
@@ -3253,7 +3253,7 @@
       },
       "heroImage": {
         "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fbeyond-the-sea%2Fbeyond-the-sea-hero.avif?alt=media&token=1cfb3e62-3767-4e53-96fd-3600daab9534",
-        "alt": "",
+        "alt": "Panoramic Caribbean ocean view looking out over Great Cruz Bay from the multi-level deck of Beyond the Sea villa in Maria Bluff, St. John, USVI.",
         "title": "Beyond the Sea",
         "fileName": "",
         "width": null,
@@ -3673,9 +3673,11 @@
       "maxGuests": 8,
       "shortDescription": "Max 8 Guests\n4 Bedrooms\n4 Baths\nPool\nInternet\nBackup Power\nA/C (Bedrooms)\nLocation: Chocolate Hole",
       "location": "Chocolate Hole",
-      "calendarUrl": "",
+      "calendarUrl": "https://www.vrbo.com/icalendar/fef723d1b7d246618de7babe88dc740d.ics?nonTentative&includeTentative=true",
       "hasStructuredDescriptionSections": true,
-      "enabledDescriptionSections": [],
+      "enabledDescriptionSections": [
+        "policyHtml"
+      ],
       "descriptionHtml": "<p>Blue Agave Villa is located in upper Estate Chocolate Hole, overlooking 3 Bays east to west, Great Cruz Bay, Chocolate Hole Bay &amp; Hart/Rendezvous Bay.  Amazing open and covered deck area.  Situated about 2 miles from Cruz Bay, this two-level, 4 bedroom, 4 bath vacation home offers privacy and comfort.</p>\n<p>The upper level contains the primary bedroom, kitchen, living room, full bath and deck with pool.  The the lower level are the three bedrooms each with ensuite bath, which is accessed via an exterior travertine stairway and a common breezeway, and each bedroom has exterior door access to each room and laundry room.  The house is very comfortable and well equipped, and each bedroom is air-conditioned. To capture the island breezes, it is completely screened, and each room contains a ceiling fan.  The home also has a full-house automatic generator.</p>\n<p><strong>Blue Agave Weekly Rates</strong></p>\n<p><strong>Winter Season </strong></p>\n<p><strong>January 3 - April 30</strong></p>\n<p>(7-night minimum)</p>\n<p>1-4 Guests/1-2 Suites  $5263</p>\n<p>5-6 Guests/3 Suites  $5963</p>\n<p>7-8 Guests/4 Suites  $6663</p>\n<p><strong>Summer Season</strong></p>\n<p><strong>May 1 - December 18</strong></p>\n<p>(7-night minimum)</p>\n<p>1-4 Guests/1-2 Suites  $4450</p>\n<p>5-6 Guests/3 Suites  $5150</p>\n<p>7-8 Guests/4 Suites  $5850</p>\n<p><strong>No arrivals on July 4th or Thanksgiving Day</strong></p>\n<p><strong>Christmas/New Year's</strong></p>\n<p><strong>December 17 - &nbsp;January 2</strong></p>\n<p>(7-night minimum)</p>\n<p>1-8 Guests/4 Suites  $8450</p>\n<p><strong>No arrivals on Christmas Day or New Year's Day</strong></p>\n<p>+12.5% Hotel Tax</p>\n<p>+$70 Reservation Fee</p>\n<p>All rentals are Saturday to Saturday</p>\n<p><strong>Note: Until confirmed, rates are subject to change without notice.</strong></p>\n<p><strong>Booking Contact:</strong></p>\n<p>Jackie Harrison</p>\n<p><a href=\"mailto:jackie@vacationvistas.com?subject=Blue_Agave_SJL&amp;cc=stjohnlinks%40gmail.com\" target=\"_blank\" rel=\"noreferrer noopener\">jackie@vacationvistas.com</a> Email us with your desired schedule and number of people in your party&nbsp;or Call Us</p>\n<p><a href=\"tel:3407766462\" target=\"_blank\" rel=\"noreferrer noopener\">340-776-6462</a><strong>&nbsp;Office/Reservations</strong></p>\n<p><a href=\"tel:8883345222\" target=\"_blank\" rel=\"noreferrer noopener\">888-334-5222</a><strong>&nbsp;toll-free</strong></p>\n<p>Property may be shown to prospective buyers or renters with 24hrs notice.</p>\n<p><strong>Rental and Cancellation Policy</strong></p>\n<p>Rates are based on number of bedrooms used.</p>\n<p>50% deposit &amp; $70 Reservation Fee are required at the time of booking/balance due 60 days prior to arrival.</p>\n<p>Reservations within 60 days of arrival require 100% Booking &amp; Reservation Fee.</p>\n<p>Checks are preferred.</p>\n<p>5%&nbsp;Credit Card Transaction Fee.</p>\n<p>20% Cancellation Fee.</p>\n<p>No refunds, unless exact dates are re-rented.</p>\n<p>Trip Cancellation Insurance is highly recommended year-round.</p>",
       "ratesHtml": "",
       "ratesTableHtml": "",
@@ -8280,415 +8282,6 @@
       ]
     },
     {
-      "id": "great-escape",
-      "slug": "great-escape",
-      "path": "/rental-properties/great-escape",
-      "name": "Great Escape",
-      "active": true,
-      "templateVariant": "fully-sectioned",
-      "price": "",
-      "bedrooms": 4,
-      "rentFewerRooms": false,
-      "alternateBedroomCounts": [],
-      "bathrooms": 4.5,
-      "maxGuests": 6,
-      "shortDescription": "Max 6 Guests\n4 Bedrooms\n4.5 Baths\nPool\nHot Tub\nInternet\nBackup Power\nA/C (Bedrooms)\nLocation: Catherineberg",
-      "location": "Catherineberg",
-      "calendarUrl": "",
-      "hasStructuredDescriptionSections": true,
-      "enabledDescriptionSections": [],
-      "descriptionHtml": "<p>Great Escape is located a world away in Estate Catherineburg, nestled in the national park above Cinnamon Bay. This 4 Bed/4 Bath, luxury home offers an escape from reality, but boasts the technology and creature comforts you’d expect in a 5-star resort.<br /><br />Rich, contemporary Caribbean ambiance will draw you in from the moment you enter this house. Handcrafted mahogany furnishings accent this home, as stunning as it is livable. A media room is off of the main living area, for viewing the latest DVD’s or videos, or listening to your favorite island rhythms on the sound system. In addition, TVs are located in every bedroom and even the wet bar, so you never have to miss a favorite episode or major game while you are visiting paradise. The gourmet kitchen is truly a chef&#39;s delight, with state of the art appliances, custom mahogany cabinetry and sleek granite countertops.</p>\n<p><br />The pool deck offers entertainment of a different kind, with a 60′ x 12′ swimming pool pool for lounging or laps. The pool features a changing light display along with color water-spouts, a very unique feature. A large hot tub equipped with its own sound system and a large relaxing hammock. On either side of the pool are gazebos, each furnished with a table and four chairs for soaking up that incredible view!<br /><br />All of this, in a setting unmatched anywhere, with views to mesmerize from sunup to sundown. Enjoy all the creature comforts and the unforgettable sights and sound of the natural wonder which is St. John, here at Great Escape. This stunning property features 4 fully air-conditioned bedrooms, 2 kings and 2 queens, all designed to take advantage of the breathtaking vistas at every opportunity.</p>\n<p><strong>Great Escape Weekly Rates</strong></p>\n<p><strong>Winter</strong></p>\n<p><strong>January 4 - April 14</strong></p>\n<p>(7 night minimum)</p>\n<p>1-4 Guests/Main House  $10,000</p>\n<p>5-6 Guests/All Suites  $11,000</p>\n<p><strong>Summer</strong></p>\n<p><strong>April 15 - December 12</strong></p>\n<p>(7 night minimum)</p>\n<p>1-2 Guests/Main House  $7,000</p>\n<p>3-4 Guests/Main House  $7,500</p>\n<p>5-6 Guests/All Suites  $8,000</p>\n<p><strong>Holiday Rates</strong></p>\n<p>(7 night minimum)</p>\n<p><strong>Presidents&#39; Week </strong></p>\n<p><strong>February 15-22</strong></p>\n<p>1-6 Guests/All Suites  $12,000</p>\n<p><strong>Thanksgiving </strong></p>\n<p><strong>November 22-29</strong></p>\n<p>1-6 Guests/All Suites  $8,800</p>\n<p><strong>Winter Holiday</strong></p>\n<p><strong>December 13 - January 3</strong></p>\n<p>1-6 Guests/All Suites  $14,850</p>\n<p>New Years Week is not available</p>\n<p>Additional nights can be added on to the front of the Christmas week</p>\n<p>+12.5% Hotel Tax</p>\n<p>+4.5% Service Fee</p>\n<p>+$1000 Refundable Security Deposit</p>\n<p>Bookings are Saturday to Saturday</p>\n<p><strong>Note: Until confirmed, rates are subject to change without notice.</strong></p>\n<p><strong>Booking Contact:</strong></p>\n<p>Kathy McLaughlin</p>\n<p>Island Getaways Inc</p>\n<p>PO Box 1504</p>\n<p>St John, VI 00831</p>\n<p><a href=\"mailto:kathy@islandgetawaysinc.com?subject=Great_Escape_SJL&amp;cc=stjohnlinks%40gmail.com\" target=\"_blank\" rel=\"noreferrer\">kathy@islandgetawaysinc.com</a> Email for Availability and Holiday Rates</p>\n<p>or Call Us</p>\n<p><a href=\"tel:3406937676\" target=\"_blank\">340-693-</a>7676<strong> Office/Reservations</strong></p>\n<p><a href=\"tel:8886937676\" target=\"_blank\">888-693-</a>7676<strong> toll-free</strong></p>\n<p>340-693-8923<strong> Fax</strong></p>\n<p><strong>Rental and Cancellation Policy</strong></p>\n<p>Rates are based on double occupancy. Max occupancy 6 Guests.</p>\n<p>50% deposit is required at the time of booking/balance due 60 days prior to arrival.</p>\n<p>Reservations within 60 days of arrival require 100% Booking Fees paid.</p>\n<p>Children 8 and over are welcome.</p>\n<p>Check in 3:00pm - Check out 9:00am, if guests are arriving the day of your departure, and 10:00am, otherwise.</p>\n<p>This is a non-smoking villa, however, smoking is permitted outside in the exterior deck areas.</p>\n<p>Payments accepted: Check, Bank Wire, or PayPal. Please make checks payable to Island Getaways Escrow.</p>\n<p>Deposit by Check or Bank Wire, only.</p>\n<p>20% Cancellation Fee.</p>\n<p>No refunds, unless exact dates are re-rented.</p>\n<p>Trip Cancellation Insurance is highly recommended year-round.</p>\n<p>Great Escape can be booked 7-8 months in advance.</p>",
-      "ratesHtml": "",
-      "ratesTableHtml": "",
-      "bookingHtml": "",
-      "policyHtml": "",
-      "amenityGroups": [
-        {
-          "title": "Amenities",
-          "items": [
-            "4 bedrooms, 4 baths",
-            "2 King suites, 2 queen suites",
-            "Swimming Pool – 60′ X 12′ and 5′ deep",
-            "Hot Tub w/sound system",
-            "Split Air conditioned Bedrooms",
-            "Tv’s in all four bedrooms",
-            "Linens &amp; Bath Towels",
-            "Hair Dryers in each bathroom",
-            "Gourmet kitchen",
-            "2 Drip Coffee Makers",
-            "Coffee Grinder",
-            "Blender",
-            "Crock Pot",
-            "Waffle Iron",
-            "Washer and Dryer",
-            "Iron/Ironing board",
-            "Drying Rack",
-            "Wireless DSL",
-            "Binoculars",
-            "Telescope",
-            "Selection of books and board games",
-            "2 Safes for your valuables one on each level",
-            "Lower level kitchenette with bar set up, sink, coffee maker, blender, fridge, ice maker, tv, stereo system",
-            "Triple Water Filtration System",
-            "First Aid Kit",
-            "Beach chairs, beach towels, coolers and some snorkeling equipment",
-            "Welcome snack basket upon arrival",
-            "Great Escape Floor Plan PDF",
-            "Testimonials"
-          ]
-        }
-      ],
-      "amenitiesHtml": "<h4>Amenities</h4>\n<ul><li>4 bedrooms, 4 baths</li><li>2 King suites, 2 queen suites</li><li>Swimming Pool – 60′ X 12′ and 5′ deep</li><li>Hot Tub w/sound system</li><li>Split Air conditioned Bedrooms</li><li>Tv’s in all four bedrooms</li><li>Linens &amp; Bath Towels</li><li>Hair Dryers in each bathroom</li><li>Gourmet kitchen</li><li>2 Drip Coffee Makers</li><li>Coffee Grinder</li><li>Blender</li><li>Crock Pot</li><li>Waffle Iron</li><li>Washer and Dryer</li><li>Iron/Ironing board</li><li>Drying Rack</li><li>Wireless DSL</li><li>Binoculars</li><li>Telescope</li><li>Selection of books and board games</li><li>2 Safes for your valuables one on each level</li><li>Lower level kitchenette with bar set up, sink, coffee maker, blender, fridge, ice maker, tv, stereo system</li><li>Triple Water Filtration System</li><li>First Aid Kit</li><li>Beach chairs, beach towels, coolers and some snorkeling equipment</li><li>Welcome snack basket upon arrival</li><li>Great Escape Floor Plan PDF</li><li>Testimonials</li></ul>",
-      "reviewsHtml": "<h6>Guest review</h6>\n<p>We had the most wonderful time! The magnificent views will be ingrained in our memories as we return to snowy Boston! Thank you and Cheers!</p>\n<h6>Guest review</h6>\n<p>Thank you for a wonderful stay in your beautiful home. We have been coming to St. John for more than 25 years, and this is the 9th villa we have rented. It is comfortable, has a superb view and is well decorated. We love the gazebos, lights in the pool and the hot tub. We will return next year. Thanks for sharing this slice of God’s paradise.</p>",
-      "reviewEntries": [
-        {
-          "quote": "We had the most wonderful time! The magnificent views will be ingrained in our memories as we return to snowy Boston! Thank you and Cheers!",
-          "author": "Guest review"
-        },
-        {
-          "quote": "Thank you for a wonderful stay in your beautiful home. We have been coming to St. John for more than 25 years, and this is the 9th villa we have rented. It is comfortable, has a superb view and is well decorated. We love the gazebos, lights in the pool and the hot tub. We will return next year. Thanks for sharing this slice of God’s paradise.",
-          "author": "Guest review"
-        }
-      ],
-      "booking": {
-        "contactName": "",
-        "email": "kathy@islandgetawaysinc.com",
-        "phone": "3406937676",
-        "note": ""
-      },
-      "heroImage": {
-        "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fgreat-escape%2Fgreat-escape-hero.avif?alt=media&token=88ea471f-570f-41a7-a584-e44a8624fd08",
-        "alt": "Great Escape panoramic high-elevation view of the infinity lap pool terrace framing scenic Caribbean ocean bays and tropical islands.",
-        "title": "Great Escape",
-        "fileName": "",
-        "width": null,
-        "height": null,
-        "originalFileName": "",
-        "originalWidth": null,
-        "originalHeight": null,
-        "storagePath": ""
-      },
-      "gallery": [
-        {
-          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fgreat-escape%2Fgreat-escape-gallery-03.avif?alt=media&token=75a73c3d-5de7-419f-890c-125f026abd28",
-          "alt": "Long infinity lap pool and sun deck with lounge chairs overlooking panoramic turquoise ocean views at Great Escape.",
-          "title": "",
-          "fileName": "",
-          "width": null,
-          "height": null,
-          "originalFileName": "",
-          "originalWidth": null,
-          "originalHeight": null,
-          "storagePath": ""
-        },
-        {
-          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fgreat-escape%2Fgreat-escape-gallery-02.avif?alt=media&token=9ef85981-0de2-4641-84dc-d464fdfed094",
-          "alt": "Exterior view of Great Escape luxury villa nestled high on the lush green hillsides of Catherineberg.",
-          "title": "",
-          "fileName": "",
-          "width": null,
-          "height": null,
-          "originalFileName": "",
-          "originalWidth": null,
-          "originalHeight": null,
-          "storagePath": ""
-        },
-        {
-          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fgreat-escape%2Fgreat-escape-gallery-04.avif?alt=media&token=367ac9f1-62b3-4049-b733-f04b97c01972",
-          "alt": "Covered hillside gazebo dining pavilion framing scenic views of Cinnamon Bay and surrounding islands.",
-          "title": "",
-          "fileName": "",
-          "width": null,
-          "height": null,
-          "originalFileName": "",
-          "originalWidth": null,
-          "originalHeight": null,
-          "storagePath": ""
-        },
-        {
-          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fgreat-escape%2Fgreat-escape-gallery-05.avif?alt=media&token=7c555e1a-d4ba-4207-b4d0-1b84897cc220",
-          "alt": "Sunlit great room with high exposed beam ceilings, plush sofas, wicker armchair seating, and sweeping ocean views.",
-          "title": "",
-          "fileName": "",
-          "width": null,
-          "height": null,
-          "originalFileName": "",
-          "originalWidth": null,
-          "originalHeight": null,
-          "storagePath": ""
-        },
-        {
-          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fgreat-escape%2Fgreat-escape-gallery-06.avif?alt=media&token=b024c2a4-9601-4018-b2c2-19a461662068",
-          "alt": "Interior main living room area featuring comfortable seating, large ocean view windows, and tropical decor.",
-          "title": "",
-          "fileName": "",
-          "width": null,
-          "height": null,
-          "originalFileName": "",
-          "originalWidth": null,
-          "originalHeight": null,
-          "storagePath": ""
-        },
-        {
-          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fgreat-escape%2Fgreat-escape-gallery-07.avif?alt=media&token=8f3a7529-9e7b-4d2a-9235-fb803c57d865",
-          "alt": "Outdoor hot tub on elevated stone deck overlooking lush green hillsides and blue Caribbean waters.",
-          "title": "",
-          "fileName": "",
-          "width": null,
-          "height": null,
-          "originalFileName": "",
-          "originalWidth": null,
-          "originalHeight": null,
-          "storagePath": ""
-        },
-        {
-          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fgreat-escape%2Fgreat-escape-gallery-08.avif?alt=media&token=ab726bb5-92f6-4bfb-b31a-0394f96e8a42",
-          "alt": "Sunlit outdoor dining deck with wooden table and chairs framing expansive ocean vistas.",
-          "title": "",
-          "fileName": "",
-          "width": null,
-          "height": null,
-          "originalFileName": "",
-          "originalWidth": null,
-          "originalHeight": null,
-          "storagePath": ""
-        },
-        {
-          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fgreat-escape%2Fgreat-escape-gallery-09.avif?alt=media&token=96d44e53-81f3-4dcf-aa9e-dbb5e0849c2a",
-          "alt": "Gourmet kitchen area featuring a breakfast bar with wicker barstools, custom mahogany cabinetry, and warm recessed lighting.",
-          "title": "",
-          "fileName": "",
-          "width": null,
-          "height": null,
-          "originalFileName": "",
-          "originalWidth": null,
-          "originalHeight": null,
-          "storagePath": ""
-        },
-        {
-          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fgreat-escape%2Fgreat-escape-gallery-10.avif?alt=media&token=405a3da2-a5a3-43e5-85c6-205d70b9df58",
-          "alt": "Fully equipped gourmet kitchen featuring custom mahogany cabinetry, sleek granite countertops, and modern appliances.",
-          "title": "",
-          "fileName": "",
-          "width": null,
-          "height": null,
-          "originalFileName": "",
-          "originalWidth": null,
-          "originalHeight": null,
-          "storagePath": ""
-        },
-        {
-          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fgreat-escape%2Fgreat-escape-gallery-11.avif?alt=media&token=5c96af93-ab90-40e4-a666-06d4f50b25c4",
-          "alt": "Nighttime view of the illuminated swimming pool and deck terrace with ambient lighting surrounding the villa.",
-          "title": "",
-          "fileName": "",
-          "width": null,
-          "height": null,
-          "originalFileName": "",
-          "originalWidth": null,
-          "originalHeight": null,
-          "storagePath": ""
-        },
-        {
-          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fgreat-escape%2Fgreat-escape-gallery-12.avif?alt=media&token=e50b6fba-de9c-4d16-b386-7b64099de899",
-          "alt": "Sunlit primary bedroom suite with king bed, striped quilt, warm wood trim, and direct access to an oceanview balcony.",
-          "title": "",
-          "fileName": "",
-          "width": null,
-          "height": null,
-          "originalFileName": "",
-          "originalWidth": null,
-          "originalHeight": null,
-          "storagePath": ""
-        },
-        {
-          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fgreat-escape%2Fgreat-escape-gallery-13.avif?alt=media&token=1aa9782b-5003-42f4-80fa-22c396da2cb2",
-          "alt": "Ensuite bathroom featuring a walk-in glass block shower, wooden vanity, and tiled floors.",
-          "title": "",
-          "fileName": "",
-          "width": null,
-          "height": null,
-          "originalFileName": "",
-          "originalWidth": null,
-          "originalHeight": null,
-          "storagePath": ""
-        },
-        {
-          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fgreat-escape%2Fgreat-escape-gallery-14.avif?alt=media&token=f61f5a24-a001-43e7-829d-9486b8f2b73a",
-          "alt": "Bright bedroom suite featuring a four-poster king bed with patterned quilt, ceiling fan, and sliding doors to a private balcony.",
-          "title": "",
-          "fileName": "",
-          "width": null,
-          "height": null,
-          "originalFileName": "",
-          "originalWidth": null,
-          "originalHeight": null,
-          "storagePath": ""
-        },
-        {
-          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fgreat-escape%2Fgreat-escape-gallery-15.avif?alt=media&token=503889a2-b97d-4a77-a7ee-7342e271d8c2",
-          "alt": "Ensuite master bathroom with long wood vanity, double sinks, large mirror, and glass-enclosed shower.",
-          "title": "",
-          "fileName": "",
-          "width": null,
-          "height": null,
-          "originalFileName": "",
-          "originalWidth": null,
-          "originalHeight": null,
-          "storagePath": ""
-        },
-        {
-          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fgreat-escape%2Fgreat-escape-gallery-16.avif?alt=media&token=d4ff7604-c006-4acd-9016-7898d03c59cf",
-          "alt": "Sunlit bedroom suite featuring a four-poster king bed with patterned quilt, ceiling fan, and sliding glass doors opening to ocean view balcony.",
-          "title": "",
-          "fileName": "",
-          "width": null,
-          "height": null,
-          "originalFileName": "",
-          "originalWidth": null,
-          "originalHeight": null,
-          "storagePath": ""
-        },
-        {
-          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fgreat-escape%2Fgreat-escape-gallery-17.avif?alt=media&token=3d82c3ef-018d-4901-b804-edb1331c2e8a",
-          "alt": "Bright bedroom with four-poster bed, light blue quilt, ceiling fan, and sliding doors leading out to a scenic balcony terrace.",
-          "title": "",
-          "fileName": "",
-          "width": null,
-          "height": null,
-          "originalFileName": "",
-          "originalWidth": null,
-          "originalHeight": null,
-          "storagePath": ""
-        },
-        {
-          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fgreat-escape%2Fgreat-escape-gallery-18.avif?alt=media&token=d885ee4a-b867-4fe8-8ca2-6dda3b8bc0e5",
-          "alt": "High-elevation scenic view looking out over green island hillsides, coastal bays, and blue Caribbean waters.",
-          "title": "",
-          "fileName": "",
-          "width": null,
-          "height": null,
-          "originalFileName": "",
-          "originalWidth": null,
-          "originalHeight": null,
-          "storagePath": ""
-        },
-        {
-          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fgreat-escape%2Fgreat-escape-gallery-19.avif?alt=media&token=382add0d-037f-4ff6-bf3e-7f3b8a98aeb7",
-          "alt": "Evening view of the illuminated infinity lap pool and villa exterior lit against the twilight sky.",
-          "title": "",
-          "fileName": "",
-          "width": null,
-          "height": null,
-          "originalFileName": "",
-          "originalWidth": null,
-          "originalHeight": null,
-          "storagePath": ""
-        },
-        {
-          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fgreat-escape%2Fgreat-escape-gallery-20.avif?alt=media&token=44fe7d0b-9f5f-4fa2-9ec7-b7cb8972e0c8",
-          "alt": "High-angle aerial view of Great Escape villa, private pool deck, and gazebos nestled in lush hillside greenery.",
-          "title": "",
-          "fileName": "",
-          "width": null,
-          "height": null,
-          "originalFileName": "",
-          "originalWidth": null,
-          "originalHeight": null,
-          "storagePath": ""
-        },
-        {
-          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fgreat-escape%2Fgreat-escape-gallery-21.avif?alt=media&token=70ce28a2-6c58-4550-828d-6f4cff01c853",
-          "alt": "Aerial hillside view of Great Escape luxury villa, private swimming pool deck, and surrounding lush tropical landscape.",
-          "title": "",
-          "fileName": "",
-          "width": null,
-          "height": null,
-          "originalFileName": "",
-          "originalWidth": null,
-          "originalHeight": null,
-          "storagePath": ""
-        },
-        {
-          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fgreat-escape%2Fgreat-escape-gallery-22.avif?alt=media&token=fea96b7e-12af-401d-b22a-fd90c34fe118",
-          "alt": "Cozy living room area with patterned throw pillows, plush sofa seating, and warm wood accents.",
-          "title": "",
-          "fileName": "",
-          "width": null,
-          "height": null,
-          "originalFileName": "",
-          "originalWidth": null,
-          "originalHeight": null,
-          "storagePath": ""
-        },
-        {
-          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fgreat-escape%2Fgreat-escape-gallery-23.avif?alt=media&token=9e50ba54-10de-4644-aea7-a7972b28851f",
-          "alt": "Lower-level wet bar and kitchenette featuring custom wooden cabinetry, mini fridge, and glassware storage.",
-          "title": "",
-          "fileName": "",
-          "width": null,
-          "height": null,
-          "originalFileName": "",
-          "originalWidth": null,
-          "originalHeight": null,
-          "storagePath": ""
-        },
-        {
-          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fgreat-escape%2Fgreat-escape-gallery-24.avif?alt=media&token=f8d6e019-21e2-4f29-92d1-86c7578f98c7",
-          "alt": "High-angle aerial view of Great Escape villa, red roof tile architecture, and scenic coastal surrounding landscape.",
-          "title": "",
-          "fileName": "",
-          "width": null,
-          "height": null,
-          "originalFileName": "",
-          "originalWidth": null,
-          "originalHeight": null,
-          "storagePath": ""
-        },
-        {
-          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fgreat-escape%2Fgreat-escape-gallery-25.avif?alt=media&token=86ba3923-5fd9-4112-bf24-692fcff9c555",
-          "alt": "Private pool deck with poolside gazebo dining pavilion and panoramic Caribbean ocean views.",
-          "title": "",
-          "fileName": "",
-          "width": null,
-          "height": null,
-          "originalFileName": "",
-          "originalWidth": null,
-          "originalHeight": null,
-          "storagePath": ""
-        },
-        {
-          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fgreat-escape%2Fgreat-escape-hero.avif?alt=media&token=88ea471f-570f-41a7-a584-e44a8624fd08",
-          "alt": "Panoramic high-elevation view of the infinity lap pool terrace framing scenic Caribbean ocean bays and tropical islands.",
-          "title": "",
-          "fileName": "",
-          "width": null,
-          "height": null,
-          "originalFileName": "",
-          "originalWidth": null,
-          "originalHeight": null,
-          "storagePath": ""
-        }
-      ],
-      "externalLinks": [],
-      "pageTitle": "Great Escape | St. John Vacation Rental | St. John House Rentals",
-      "availableBedroomCounts": [
-        4
-      ],
-      "bedroomLabel": "4 Bedrooms",
-      "facts": [
-        "Max 6 Guests",
-        "4 Bedrooms",
-        "4.5 Baths",
-        "Pool",
-        "Hot Tub",
-        "Internet",
-        "Backup Power",
-        "A/C (Bedrooms)",
-        "Location: Catherineberg"
-      ]
-    },
-    {
       "id": "halcyon-days",
       "slug": "halcyon-days",
       "path": "/rental-properties/halcyon-days",
@@ -10366,7 +9959,7 @@
       "maxGuests": 6,
       "shortDescription": "Max 6 Guests\n3 Bedrooms\n3 Baths\nPool\nInternet\nA/C (Whole House)\nLocation: Great Cruz Bay",
       "location": "Great Cruz Bay",
-      "calendarUrl": "",
+      "calendarUrl": "https://www.vrbo.com/icalendar/d02e12c666954ea8bc9bc176bda56761.ics?nonTentative&includeTentative=true",
       "hasStructuredDescriptionSections": true,
       "enabledDescriptionSections": [
         "policyHtml",
@@ -13902,7 +13495,7 @@
       "maxGuests": 6,
       "shortDescription": "Max 6 Guests\n3 Bedrooms\n3 Baths\nPool\nHot Tub\nInternet\nBackup Power\nA/C (Bedrooms)\nLocation: Waterfront at Estate Fish Bay",
       "location": "Waterfront at Estate Fish Bay",
-      "calendarUrl": "",
+      "calendarUrl": "https://www.vrbo.com/icalendar/21b2e850fd3b4db09f32388eb55d1e55.ics?nonTentative&includeTentative=true",
       "hasStructuredDescriptionSections": true,
       "enabledDescriptionSections": [],
       "descriptionHtml": "<p>Awaken each morning to the sound of the surf, surrounded by colorful tropical foliage, and step outdoors into breathtaking Caribbean views. Welcome to Monarch Cottage, one of the most exclusive St. John USVI Luxury vacation rentals, with serene Fish Bay as your backyard. If you dream of an unforgettable island getaway where the highest level of comfort is juxtaposed against raw, natural beauty, this Private Romantic Villa on St. John is your dream destination come true.</p>\n<h4>A Slice of Caribbean Heaven</h4>\n<p>Monarch Cottage is a splendidly designed, modern West Indies–style retreat where luxury meets nature in perfect harmony. Set amidst the lush surroundings of St. John, USVI, this beautiful private home offers a setting so mesmerizing that the Caribbean Sea feels like your personal front yard. Whether one is indulging in quiet relaxation or thrilling island escapades, Monarch Cottage sets the tone for the ultimate getaway.</p>\n<h4>Perfect for couples, families, and luxe travelers.</h4>\n<p>Looking for a peaceful couples’ retreat? Monarch Cottage is a <strong>Private Romantic Villa on St. John</strong>, crafted to provide pure intimacy, privacy, and relaxation. From candlelit dinners on the terrace to sunrise coffee overlooking Fish Bay, love feels like part of the landscape here.</p>\n<p>Planning a family or friends’ vacation? The spacious living areas, premium furnishings, and open floor design make this cottage one of the finest <strong>Private Home Weekly Rental USVI</strong> options.</p>\n<h4>Panoramic Ocean Views and Island Exploration</h4>\n<p>Monarch Cottage offers what few rentals can: St. John Homes for rent with Beachfront View, where the turquoise Caribbean waters greet you each and every morning. Only minutes from Cruz Bay, guests can enjoy world-famous beaches, snorkeling, hiking trails, restaurants, and vibrant island culture. And when you return home, you’re welcomed by a serene waterfront haven far away from the crowds.</p>\n<h4>Why is Monarch Cottage St. John USVI different?</h4>\n<p>Modern West Indies–inspired architecture</p><p>Unobstructed ocean and Fish Bay views</p><p>Luxurious interiors with island-style comfort</p><p>Ideal for romantic getaways, honeymoons, and peaceful retreats</p><p>Close to Cruz Bay – ideal for activities, restaurants, and nightlife</p><p>Exclusive privacy combined with premium concierge-level amenities</p>\n<p>Monarch Cottage is the ultimate haven to rediscover your bond with nature, while offering a world-class luxury experience that you’ll never forget. It is the dream Caribbean escape for anyone desiring ultimate elegance, unparalleled privacy, and pure tropical bliss. For those looking for the very best of St. John USVI Luxury vacation rentals with unparalleled waterfront scenery, superior comfort, and unforgettable island surroundings, look no further than this cottage.</p>\n<p><strong>Monarch Cottage Weekly Rates</strong></p>\n<p><strong>Winter Season</strong><br><strong>January 3 -  April 30</strong><br>(7 night minimum)<br>1-6 Guests/3 Suites  $8,750 +12.5% Hotel Tax $1,093.75 = $9,843.75</p>\n\n\n\n<p><strong>Summer Season</strong><br><strong>May 1 - December 18</strong><br>(7 night minimum)<br>1-6 Guests/3 Suites   $7,700 +12.5% Hotel Tax $962.50 = $8,662.50<br><strong>No arrivals on July 4th or Thanksgiving Day</strong></p>\n\n\n\n\n<p><strong>Christmas/New Year's</strong><br><strong>December 19 - January 2</strong><br>(7 night minimum)<br>1-6 Guests/3 Suites   $9,500 +12.5% Hotel Tax $1,187.50 = $10,687.50<br><strong>No arrivals on Christmas Day or New Year's Day</strong></p>\n\n\n\n\n<p>+$70 Reservation Fee<br><strong>Note: Until confirmed, rates are subject to change without notice.</strong></p>\n\n<p><strong>Booking Contact:</strong><br>Jackie Harrison<br><a href=\"mailto:jackie@vacationvistas.com?subject=Monarch_Cottage_SJL&amp;cc=stjohnlinks%40gmail.com\" target=\"_blank\" rel=\"noreferrer noopener\">jackie@vacationvistas.com</a>&nbsp;Email us with your desired schedule and number of people in your party&nbsp;or Call Us<br><a href=\"tel:3407766462\" target=\"_blank\" rel=\"noreferrer noopener\">340-776-6462</a><strong>&nbsp;Office/Reservations</strong><br><a href=\"tel:8883345222\" target=\"_blank\" rel=\"noreferrer noopener\">888-334-5222</a><strong>&nbsp;toll-free</strong></p>\n\n\n\n\n<p>Property may be shown to prospective buyers or renters with 24hrs notice.</p><p><br></p>\n<p><strong>Rental and Cancellation Policy</strong><br>Rates are based on number of bedrooms used.<br>50% deposit &amp; $70 Reservation Fee are required at the time of booking/balance due 60 days prior to arrival.<br>Reservations within 60 days of arrival require 100% Booking &amp; Reservation Fee.<br>Checks are preferred.<br>Children 8 and over are welcome.<br>5%&nbsp;Credit Card Transaction Fee.<br>20% Cancellation Fee.<br>No refunds, unless exact dates are re-rented.<br>Trip Cancellation Insurance is highly recommended year-round.</p>",
@@ -14684,7 +14277,7 @@
       "maxGuests": 7,
       "shortDescription": "Max 7 Guests\n2 Bedrooms\n2 Baths\nPool\nHot Tub\nInternet\nBackup Power\nA/C (Bedrooms)\nLoft with extra beds - NO A/C\nLocation: Mamey Peak",
       "location": "Mamey Peak",
-      "calendarUrl": "",
+      "calendarUrl": "https://www.vrbo.com/icalendar/8ed4288274824db9be412d3a8dcb9793.ics?nonTentative&includeTentative=true",
       "hasStructuredDescriptionSections": true,
       "enabledDescriptionSections": [
         "bookingHtml",
@@ -14932,19 +14525,16 @@
       "templateVariant": "fully-sectioned",
       "price": "",
       "bedrooms": 6,
-      "rentFewerRooms": true,
-      "alternateBedroomCounts": [
-        4,
-        5
-      ],
+      "rentFewerRooms": false,
+      "alternateBedroomCounts": [],
       "bathrooms": 6.5,
       "maxGuests": 12,
-      "shortDescription": "Max 12 Guests\n6 Bedrooms\n6.5 Baths\nPool\nHot Tub\nInternet\nBackup Power\nA/C (Whole House)\nLocation: Chocolate Hole",
+      "shortDescription": "Max 12 Guests\n6 Bedrooms\n6.5 Baths\nPool\nHot Tub\nInternet\nBackup Power\nA/C (Whole House)\nChildren 8 yrs and older\nLocation: Chocolate Hole",
       "location": "Chocolate Hole",
-      "calendarUrl": "",
+      "calendarUrl": "https://www.vrbo.com/icalendar/ad160902d5b24186809755f256f7dbd3.ics?nonTentative&includeTentative=true",
       "hasStructuredDescriptionSections": true,
       "enabledDescriptionSections": [],
-      "descriptionHtml": "<p>Oceana Villa, located in Chocolate Hole, is a classic Caribbean style 6 Bedroom, 6 1/2 bath home featuring pool, split system A/C in every room, including the great room up and media room down.<br></p>\n<p>This easy access home has great views overlooking Great Cruz Bay.<a href=\"http://Bay.As\" target=\"_blank\" rel=\"noreferrer noopener\"> </a>Luxuriating in the infinity edge pool you'll enjoy seeing St. Thomas, framed by the outer cays on the horizon. Oceana’s pool is a healthy 10’ x 18’, with a maximum depth of 5 feet.<br><br>The great room has cable TV, DVD, and stereo. Sound feeds into the spa area, kitchen and decks off the great room and pool, each with individual volume controls.&nbsp;While Oceana is surrounded with all the Caribbean delights St. John has to offer, it was purposely designed as a villa to be stayed in. <br><br>The great room and kitchen are fully screened and has spilt A/C option, in case our normally generous trade winds are light, and will make for some truly memorable gatherings. With gourmet level appliances, meals can be prepared or catered to any level of sophistication. A four-stage filter provides crystal clear drinking water from every faucet.<br><br>With 6 air-conditioned bedrooms on two levels, Oceana accommodates nearly any size group. The villa is child-friendly and ideal for multiple generation families, with a handicap accessible bath. The upper level has three rooms with king beds, each with separate access. All bedrooms have ocean views.</p>\n<p><strong>Oceana Villa Weekly Rates</strong></p><p><strong>Winter/Spring</strong><br><strong>January 3 – April 30</strong><br>(7 night minimum)<br>1-8 Guests/1-4 Suites $11,648<br>9-10 Guests/5 Suites $13,699<br>11-12 Guests/6 Suites $14,700</p>\n<p><strong>Summer/Fall</strong><br>May 1 – December 18<br>(5 night minimum)<br>1-8 Guests/1-4 Suites  $9,716<br>9-10 Guests/5 Suites  $10,416<br>11-12 Guests/6 Suites  $12,705<br><strong>No arrivals on July 4th or Thanksgiving Day</strong></p>\n\n\n\n\n\n\n<p><strong>Christmas &amp; New Year’s</strong><br><strong>December 19 – January 2</strong><br>(7 night minimum)<br>1-12 Guests/1-6 Suites $16,000<br><strong>No arrivals on Christmas Day or New Year's Day</strong></p>\n\n\n\n\n<p>+12.5% Hotel Tax<br>$70 Reservation Fee Non-Refundable<br><strong>Note: Until confirmed, rates are subject to change without notice.</strong></p>\n\n\n<p><strong>Booking Contact:</strong><br>Jackie Harrison<br><a href=\"mailto:jackie@vacationvistas.com?subject=Oceana_SJL&amp;cc=stjohnlinks@gmail.com\" target=\"_blank\" rel=\"noreferrer noopener\">jackie@vacationvistas.com</a>&nbsp;Email us with your desired schedule and number of people in your party&nbsp;or Call Us<br><a href=\"tel:3407766462\" target=\"_blank\" rel=\"noreferrer noopener\">340-776-6462</a><strong>&nbsp;Office/Reservations</strong><br><a href=\"tel:8883345222\" target=\"_blank\" rel=\"noreferrer noopener\">888-334-5222</a><strong>&nbsp;toll-free</strong></p>\n\n\n\n\n<p>Property may be shown to prospective buyers or renters with 24hrs notice.</p>\n<p><strong>Rental and Cancellation Policy</strong><br>Rates are based on number of bedrooms used.<br>50% deposit &amp; $70 Reservation Fee are required at the time of booking/balance due 60 days prior to arrival.<br>Reservations within 60 days of arrival require 100% Booking &amp; Reservation Fee.<br>Checks are preferred.<br>Children are welcome.<br>5%&nbsp;Credit Card Transaction Fee.<br>20% Cancellation Fee.<br>No refunds, unless exact dates are re-rented.<br>Trip Cancellation Insurance is highly recommended year-round.</p>",
+      "descriptionHtml": "<p>Oceana Villa, located in Chocolate Hole, is a classic Caribbean style 6 Bedroom, 6 1/2 bath home featuring pool, split system A/C in every room, including the great room up and media room down.<br></p>\n<p>This easy access home has great views overlooking Great Cruz Bay. Luxuriating in the infinity edge pool you'll enjoy seeing St. Thomas, framed by the outer cays on the horizon. Oceana’s pool is a healthy 10’ x 18’, with a maximum depth of 5 feet.<br><br>The great room has cable TV, DVD, and stereo. Sound feeds into the spa area, kitchen and decks off the great room and pool, each with individual volume controls.&nbsp;While Oceana is surrounded with all the Caribbean delights St. John has to offer, it was purposely designed as a villa to be stayed in. <br><br>The great room and kitchen are fully screened and has spilt A/C option, in case our normally generous trade winds are light, and will make for some truly memorable gatherings. With gourmet level appliances, meals can be prepared or catered to any level of sophistication. A four-stage filter provides crystal clear drinking water from every faucet.<br><br>With 6 air-conditioned bedrooms on two levels, Oceana accommodates nearly any size group. The villa is child-friendly and ideal for multiple generation families, with a handicap accessible bath. The upper level has three rooms with king beds, each with separate access. All bedrooms have ocean views.</p>\n<p><strong>Oceana Villa Weekly Rates</strong></p><p><b>Weekly Summer/Fall Rates</b><br>May 1 - Dec 18</p><p>6 bedrooms - $14,609<br>Plus 12.5% hotel tax<br>5 night minimum<br>No arrivals on July 4th or Thanksgiving Day and 1 week minimum stay for July 4th or Thanksgiving weeks</p><p><b>Weekly Winter/Spring Rates</b><br>Jan 3 - April 30</p><p>6 bedrooms - $16,905<br>plus 12.5% hotel tax<br>7 night minimum</p><p><b>Christmas &amp; New Year's</b><br>Christmas week Dec 19 - Dec 26th<br>New Years week Dec 26 to Jan 2</p><p>\n\n\n\n\n</p><p>$24,500 per week<br>plus 12.5% hotel tax<br>7 night minimum<br></p>\n\n\n\n\n<p>+12.5% Hotel Tax<br>$70 Reservation Fee Non-Refundable</p><p><span style=\"color: #0b2b5f; font-size: 17px;\">Children 8 yrs and older</span></p><p><strong>Note: Until confirmed, rates are subject to change without notice.</strong></p>\n\n\n<p><strong>Booking Contact:</strong><br>Jackie Harrison<br><a href=\"mailto:jackie@vacationvistas.com?subject=Oceana_SJL&amp;cc=stjohnlinks@gmail.com\" target=\"_blank\" rel=\"noreferrer noopener\">jackie@vacationvistas.com</a>&nbsp;Email us with your desired schedule and number of people in your party&nbsp;or Call Us<br><a href=\"tel:3407766462\" target=\"_blank\" rel=\"noreferrer noopener\">340-776-6462</a><strong>&nbsp;Office/Reservations</strong><br><a href=\"tel:8883345222\" target=\"_blank\" rel=\"noreferrer noopener\">888-334-5222</a><strong>&nbsp;toll-free</strong></p>\n\n\n\n\n<p>Property may be shown to prospective buyers or renters with 24hrs notice.</p>\n<p><strong>Rental and Cancellation Policy</strong><br>Rates are based on number of bedrooms used.<br>50% deposit &amp; $70 Reservation Fee are required at the time of booking/balance due 60 days prior to arrival.<br>Reservations within 60 days of arrival require 100% Booking &amp; Reservation Fee.<br>Checks are preferred.<br><span style=\"color: #0b2b5f; font-size: 17px;\">Children 8 yrs and older</span>.<br>5%&nbsp;Credit Card Transaction Fee.<br>20% Cancellation Fee.<br>No refunds, unless exact dates are re-rented.<br>Trip Cancellation Insurance is highly recommended year-round.</p>",
       "ratesHtml": "",
       "ratesTableHtml": "",
       "bookingHtml": "",
@@ -15011,7 +14601,7 @@
         }
       ],
       "booking": {
-        "contactName": "",
+        "contactName": "Jackie Harrison",
         "email": "jackie@vacationvistas.com",
         "phone": "3407766462",
         "note": ""
@@ -15237,8 +14827,6 @@
       "externalLinks": [],
       "pageTitle": "Oceana Villa | St. John Vacation Rental | St. John House Rentals",
       "availableBedroomCounts": [
-        4,
-        5,
         6
       ],
       "bedroomLabel": "6 Bedrooms",
@@ -15251,6 +14839,7 @@
         "Internet",
         "Backup Power",
         "A/C (Whole House)",
+        "Children 8 yrs and older",
         "Location: Chocolate Hole"
       ]
     },
@@ -15272,7 +14861,7 @@
       "maxGuests": 8,
       "shortDescription": "Max 8 Guests\n4 Bedrooms\n4 Baths\nPool\nHot Tub\nInternet\nBackup Power\nA/C (Bedrooms)\nLocation: Hart Bay",
       "location": "Hart Bay",
-      "calendarUrl": "",
+      "calendarUrl": "https://www.vrbo.com/icalendar/2d8d2eec0686463684d3a13497e5abc0.ics?nonTentative&includeTentative=true",
       "hasStructuredDescriptionSections": true,
       "enabledDescriptionSections": [],
       "descriptionHtml": "<p>Oceanport is a secluded villa located just 5 minutes from Cruz Bay on St. John, U.S Virgin Islands, offering stunning 180 degree ocean views of Hart Bay and beyond. Guests enjoy uninterrupted vistas from every room and deck, with frequent sightings of marine life and breathtaking sunsets. Children over 8 years allowed.</p><p>Oceanport features a heated 25 ft x 15 ft pool with an integrated spa, positioned to receive sunlight all day (9am to 5pm), ideal for lounging and dining on the spacious coral stone patio. Outdoor dining accommodations for 8, a gas grill, and bar enhance al fresco living.</p><p>Guests can descend the 220 private stone steps to a quiet beach for snorkeling, swimming, sunbathing, beachcombing, or exploring the shore. This is a scenic trek along a rocky shoreline.</p><p><!--StartFragment--><!--EndFragment--></p><p>Our eco-conscious design includes solar power, rainwater collection, UV water purification (triple filtration), and native, low-water landscaping minimizing environmental impact while retaining comfort and beauty.<br><br><strong>We hope that you will enjoy Oceanport as much as we do. Here are the features that sets us apart:</strong><br>The villa entrance is at the upper level, accessed by a set of stairs down from the driveway.</p><p>Pool and integrated spa, with sun all day<br>Walk down to the ocean (many stairs)<br>180 Degree views<br>Cool breezes and A/C in all bedrooms<br>Deck off every bedroom<br>Welcome basket on arrival</p><p><strong>Property Weekly Rates</strong></p><p><b>Winter Rates</b><br>Jan 3 - April 30<br>1-4 Guests / 2 bedrooms&nbsp; $6,700&nbsp;<br>5-6 Guests / 3 bedrooms&nbsp; $7,400<br>7-8 Guests / 4 bedrooms&nbsp; $8,100<br><strong></strong></p><p><b><span>Summer Rates</span></b><span><br>May 1 - December 18<br>1-4 Guests / 2 bedrooms&nbsp; $5,502&nbsp;</span><br><span>5-6 Guests / 3 bedrooms&nbsp; $6202<br>7-8 Guests / 4 bedrooms&nbsp; $6,902&nbsp;</span><br></p><p><b><span>Christmas/New Year's</span></b><span><br>December 19-26 or December 26 - January 2<br>$11,900 per week&nbsp;</span><br>No arrivals on X-mas or New Year's Day</p><p>+12.5% Hotel Tax&nbsp;<br>+$70 Reservation Fee<br><strong>Note: Until confirmed, rates are subject to change without notice.</strong></p><p><strong>Booking Contact:</strong><br>Jackie Harrison<br><a href=\"mailto:jackie@vacationvistas.com?subject=Oceanport_SJL&amp;cc=stjohnlinks%40gmail.com\" target=\"_blank\" rel=\"noreferrer noopener\">jackie@vacationvistas.com</a>&nbsp;Email us with your desired schedule and number of people in your party or Call Us<br><a href=\"tel:3407766462\" target=\"_blank\" rel=\"noreferrer noopener\">340-776-6462</a><strong>&nbsp;Office/Reservations</strong><br><a href=\"tel:8883345222\" target=\"_blank\" rel=\"noreferrer noopener\">888-334-5222</a><strong>&nbsp;toll-free</strong><br></p><p>Property may be shown to prospective buyers or renters with 24hrs notice.</p><p><br><strong>Rental and Cancellation Policy</strong><br>50% deposit &amp; $70 Reservation Fee are required at the time of booking/balance due 60 days prior to arrival.<br>Reservations within 60 days of arrival require 100% Booking &amp; Reservation Fee.<br>Checks are preferred.<br>5%&nbsp;Credit Card Transaction Fee.<br>Children 8 and over are welcome.<br>20% Cancellation Fee.<br>No refunds, unless exact dates are re-rented.<br>Trip Cancellation Insurance is highly recommended year-round.</p><p><strong>Note: Until confirmed, rates are subject to change without notice.&nbsp;</strong>Oceanport is a secluded villa located just 5 minutes from Cruz Bay on St. John, U.S Virgin Islands, offering stunning 180 degree ocean views of Hart Bay and beyond. Guests enjoy uninterrupted vistas from every room and deck, with frequent sightings of marine life and breathtaking sunsets. Children over 8 years allowed.</p><!--StartFragment--><!--EndFragment-->\n<p>Oceanport features a heated 25 ft x 15 ft pool with an integrated spa, positioned to receive sunlight all day (9am to 5pm), ideal for lounging and dining on the spacious coral stone patio. Outdoor dining accommodations for 8, a gas grill, and bar enhance al fresco living.</p>\n<p>Guests can descend the 220 private stone steps to a quiet beach for snorkeling, swimming,  sunbathing, beachcombing, or exploring the shore. This is a scenic trek along a rocky shoreline.</p>\n<p>Our eco-conscious design includes solar power, rainwater collection, UV water purification (triple filtration), and native, low-water landscaping minimizing environmental impact while retaining comfort and beauty.<br></p>",
@@ -15952,6 +15541,368 @@
       ]
     },
     {
+      "id": "orchid-hill",
+      "slug": "orchid-hill",
+      "path": "/rental-properties/orchid-hill",
+      "name": "Orchid Hill",
+      "active": true,
+      "templateVariant": "fully-sectioned",
+      "price": "",
+      "bedrooms": 2,
+      "rentFewerRooms": true,
+      "alternateBedroomCounts": [
+        1
+      ],
+      "bathrooms": 2,
+      "maxGuests": 4,
+      "shortDescription": "Max 4 Guests\n2 Bedrooms\n2 Baths\nPool\nHot Tub\nInternet\nBackup Power\nA/C (Whole House)\nLocation: Chocolate Hole",
+      "location": "Chocolate Hole",
+      "calendarUrl": "",
+      "hasStructuredDescriptionSections": true,
+      "enabledDescriptionSections": [
+        "bookingHtml",
+        "policyHtml",
+        "ratesHtml"
+      ],
+      "descriptionHtml": "<p>Orchid Hill, Nestled on the hilltop of Maria Bluff, is a one-of-a-kind villa, designed &amp; built by renowned architect Glenn Speer, also known for creating Mongoose Junction in Cruz Bay. This beautifully updated 2-bedroom, 2-bath villa offers unmatched 270-degree views of Great Cruz Bay, Chocolate Hole, Hart Bay, Klein Bay, Fish Bay, and the vast westerly ocean, all from its sweeping lanai. With constant breezes, it provides cover with a vaulted ceiling and exposed beams. This breathtaking view will be your focal point as you enter the lanai at Orchid Hill.</p>\n<p>Island-style stonework in this villa gives an authentic feel. Upon entering the gate from the driveway, the sea air will draw you up the stairs to the spacious deck area, where you will find the newly added pool and spa area. The coral stone keeps the pool deck area cool, even in the hottest sun. The pool and spa face west for maximum sun exposure, where you find four comfortable chaise lounges for soaking up the sun or gazing up the stairs in the evening from the deck or the heated spa.</p>\n<p>The whimsical back garden walkway from the pool deck brings you to the courtyard and main entrance into the lanai. Enjoy hours of serene beauty gazing and incredible unobstructed views from the 2,000 square foot Lanai. This area provides two teak sofas, a large coffee table, and a hammock for curling up with a good book or just relaxing. A large outdoor table with comfortable seating for four is available for you to enjoy some or all of your meals. A gas grill is available just outside the lanai to prepare the chef’s choice or the fish you caught that day! An unlimited number of ways to relax and enjoy are at your disposal.</p>\n<p>Orchid Hill seamlessly blends authentic island stonework with luxurious Serena &amp; Lilly furnishings. The living room area offers a cushioned sofa, armchairs, a coffee table and arched picture windows that flood the space with natural light and stunning ocean views. The entertainment center which includes an LCD TV with streaming services, a Blue Tooth Speaker and several Caribbean books for enjoying cozy nights in.</p>\n<p>The kitchen is compact yet fully equipped with new stainless-steel appliances and bar seating for two. Whether preparing breakfast, a gourmet meal, or storing snacks for a day at the pool, it has everything you need. Prefer not to cook? You’re just a mile from Cruz Bay’s incredible restaurants and shops, or you can hire a private chef for an in-house experience.</p>\n<p>The Windward Suite, located inside the great house overlooking the Caribbean Sea, has vaulted ceilings, a stately four poster king bed with a Saatva Classic Mattress in Plush Soft as well as nightstands on either side, in refined neutral tones with matching bedside lamps. A powder blue dresser, and large closet, including a safe, are available for all your Caribbean attire. A comfy upholstered chair with small table, and a pair of leather stools are included in this spacious suite. The Caribbean stones walls, decorative beaded artwork and the upper-end complete the luxury feel. A/C and ceiling fan are included to keep you comfortable. The ensuite bath with shower, built in shelving, double towel bars, a beautiful carved wood mirror and all the essentials you will need.</p>\n<p>The Leeward Suite, Situated off the lanai for maximum privacy, this suite boasts panoramic views of Great Cruz Bay, and the south side of St. John. The vaulted ceiling shows off the spacious suite with a Serena &amp; Lily, Webster king-sized bed in crisp white, with a Saatva Classic Mattress in Plush Soft, a tall, wicker chest of drawers, matching wicker nightstands and lamps complete this retreat. A comfortable large, wicker chair in deep navy, with a small table and floor lamp, is located next to the large picture window. A glass topped wicker desk, lamp and chair for those who are not able to leave work behind. A/C and ceiling fan are available for your comfort. A large closet with built in shelving, a small refrigerator and safe are also included. The spacious ensuite bath has a shower, towel ladder and a large vanity with mirror. Double doors from the bath take you to a spacious outside shower with a decorative stone wall.</p>\n<p>Orchid hill is just three miles from some of the world’s most renowned beaches and the hiking trails of the Virgin Islands National Park. Whether you’re exploring St. John’s natural beauty or relaxing poolside with a good book. Orchid Hill offers an unforgettable escape, leaving guests with a discerning taste and memories that will last a lifetime.</p>\n<p>Miles to town: .5<br>165' above sea level<br><span>1127 sq. ft. enclosed living space</span><br><span>783 sq. ft. exterior decking</span></p><p>\n\n\n</p><p>Nearest beach: Honeymoon<br>Northshore beaches: 5 to 10 minute drive</p>",
+      "ratesHtml": "<p style=\"text-align: center;\"><b><span style=\"font-size: 15pt;\">Weekly Rates</span></b><br><b><span style=\"font-size: 13.5pt;\">Summer 2026</span><br>April 18 - December 14, 2026</b><br>1-2 Guests =$4,750 - Leeward Suite<br>3-4 Guests = $5,350 - Leeward &amp; Windward Suites</p>\n<p style=\"text-align: center;\"><b><span style=\"font-size: 13.5pt;\">Winter 2027</span><br>January 5 - April 16, 2027</b><br>1-4 Guests = $7,950 - Leeward &amp; Windward Suites<br>5-6 Guests = $8,950 - All Suites</p>\n<p style=\"text-align: center;\"><b><span style=\"font-size: 13.5pt;\">Summer 2027</span><br>April 17 - December 14, 2027</b><br>1-4 Guests =$5,950 - Leeward &amp; Windward Suites<br>3-4 Guests = $6,950 - All Suites</p><p style=\"text-align: center;\"><b>November 21 - 28, 2026</b><br>1 - 4 Guests = $5950 - Leeward &amp; Windward Suites</p><p style=\"text-align: center;\"><b><span style=\"font-size: 13.5pt;\">Holidays 2026/2027</span><br>December 15 - January 5, 2027</b><br>1 - 4 Guests = $8,500 - Leeward &amp; Windward Suites<br>5 - 6 Guests = $9,375 - All Suites</p><p style=\"text-align: center;\"><b>President's Week 2027<br>February 13 - 20, 2027</b><br>1 - 6 Guests = $8050 - Not available</p><p>Maximum occupancy 4 Adults &amp; 2 Children 12 years or younger<br>Accepts children of all ages<br>Each additional child is $300 pp/per week Summer and $400 pp/per week Winter &amp; Holidays<br>Rates are weekly for a 7 night stay, Minimum rental is one week<br>Weekly rates are based on double occupancy, un-rented bedrooms will remain locked &amp; unoccupied during your stay<br>Only St. John vehicle rentals are permitted<br>Our office is closed on Sunday, no arrivals or departures are permitted</p>",
+      "ratesTableHtml": "",
+      "bookingHtml": "<p><strong><strong><span style=\"font-size: 15pt;\">Contact Us</span></strong></strong></p>\n<p><strong><strong><strong>Island Getaways Inc</strong><br>PO Box 1504<br>St John, VI 00831</strong></strong><br></p><p><strong><strong>e: <a href=\"mailto:kathy@islandgetawaysinc.com\">kathy@islandgetawaysinc.com</a></strong></strong></p><p><strong><strong>Toll Free: <a href=\"tel:18886937676\">1-888-693-7676</a><br>Local: <a href=\"tel:3406937676\">340-693-7676</a><br>Fax: <a href=\"tel:3406938923\">340-693-8923</a><br></strong></strong></p>",
+      "policyHtml": "<p style=\"text-align: center;\"><span style=\"font-size: 15pt;\">Reservations / Payment Info</span></p><p><br>Weekly rates are based on a (7) seven night stay, double occupancy</p><p>Children of all ages are welcome. Children two years and younger are free</p><p>Check in time is 3:00pm - Check out time is 9:00 am if guests are arriving the day of your departure and 10:00am if otherwise.</p><p>This is a non smoking villa, however smoking is permitted outside</p><p>\n\n\n\n</p><p>Deposit Information: A deposit of 50% of the total rent is required to confirm your reservation. The balance is due 60 days prior to arrival. If you cancel for any reason, the deposit is refunded if the house is re-booked for your exact dates, less a 20% cancellation fees. Not included in the rental rates is a Virgin Islands Hotel Tax of 12.5%, a Service Fee of 4.5% and a $1,000 refundable security deposit. This villa accepts payment by check, bank wire or PayPal (+3.5%processing fees)</p>",
+      "amenityGroups": [
+        {
+          "title": "",
+          "items": [
+            "Windward Suite with King Bed, Ensuite Bath",
+            "Leeward Suite with King Bed, Ensuite Bath, &amp; Outdoor Shower",
+            "Kitchen with Stainless Steel Appliances: Refrigerator, Gas Stove, Oven, Dishwasher, Microwave, Coffee Maker, Blender",
+            "Drip Coffee Maker",
+            "Nespresso Coffee Machine",
+            "Coffee Grinder",
+            "Living &amp; Dining Area",
+            "Great Room with Split A/C unit",
+            "Leeward Suite with Split A/C unit",
+            "Windward Suite with Split A/C Unit",
+            "Hair Dryers in each bathroom",
+            "Linens &amp; Bath Towels",
+            "Iron/Ironing Board",
+            "Great Room contains a 50&quot; TV - Streaming",
+            "JBL Blue Tooth Speaker",
+            "Wireless DSL",
+            "20&#39;X 12&#39; Salt Pool 4-5 ft deep w/ Stairs",
+            "8&#39;X 6&#39; Heated Spa w/ Bench Seating",
+            "Hammock",
+            "Triple water filtration system",
+            "Washer &amp; Dryer",
+            "Binoculars",
+            "Safes in each Suite",
+            "First Aid Kit",
+            "Gas Barbecue Grill",
+            "Beach chairs, beach towels, &amp; coolers",
+            "Solar/Tesla Power Walls"
+          ]
+        }
+      ],
+      "amenitiesHtml": "<ul><li>Windward Suite with King Bed, Ensuite Bath</li><li>Leeward Suite with King Bed, Ensuite Bath, &amp; Outdoor Shower</li><li>Kitchen with Stainless Steel Appliances: Refrigerator, Gas Stove, Oven, Dishwasher, Microwave, Coffee Maker, Blender</li><li>Drip Coffee Maker</li><li>Nespresso Coffee Machine</li><li>Coffee Grinder</li><li>Living &amp; Dining Area</li><li>Great Room with Split A/C unit</li><li>Leeward Suite with Split A/C unit</li><li>Windward Suite with Split A/C Unit</li><li>Hair Dryers in each bathroom</li><li>Linens &amp; Bath Towels</li><li>Iron/Ironing Board</li><li>Great Room contains a 50&quot; TV - Streaming</li><li>JBL Blue Tooth Speaker</li><li>Wireless DSL</li><li>20&#39;X 12&#39; Salt Pool 4-5 ft deep w/ Stairs</li><li>8&#39;X 6&#39; Heated Spa w/ Bench Seating</li><li>Hammock</li><li>Triple water filtration system</li><li>Washer &amp; Dryer</li><li>Binoculars</li><li>Safes in each Suite</li><li>First Aid Kit</li><li>Gas Barbecue Grill</li><li>Beach chairs, beach towels, &amp; coolers</li><li>Solar/Tesla Power Walls</li></ul>",
+      "reviewsHtml": "<p>This place is an absolute DREAM! Every detail from the plush towels, well-stocked Kitchen, Serena + Lily decor… just magical! The beds are luxurious. All the lights and candles made it so special at night. Can’t imagine not sitting on the beautiful lanai every evening. We truly could not have found a better place. Close to town but just far enough.<br />Jennifer Finley and Ellison 4/18/25- 4/25/25</p>",
+      "reviewEntries": [
+        {
+          "quote": "This place is an absolute DREAM! Every detail from the plush towels, well-stocked Kitchen, Serena + Lily decor… just magical! The beds are luxurious. All the lights and candles made it so special at night. Can’t imagine not sitting on the beautiful lanai every evening. We truly could not have found a better place. Close to town but just far enough.<br />Jennifer Finley and Ellison 4/18/25- 4/25/25",
+          "author": ""
+        }
+      ],
+      "booking": {
+        "contactName": "Kathy McLaughlin",
+        "email": "kathy@islandgetawaysinc.com",
+        "phone": "888-693-7676",
+        "note": ""
+      },
+      "heroImage": {
+        "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Forchid-hill%2Forchid-hill-1-hero.avif?alt=media&token=60d26949-a38c-4381-aa3c-917bd8bd8ef6",
+        "alt": "Orchid Hill covered outdoor living conversation area with an ocean view.",
+        "title": "Orchid Hill",
+        "fileName": "",
+        "width": null,
+        "height": null,
+        "originalFileName": "",
+        "originalWidth": null,
+        "originalHeight": null,
+        "storagePath": ""
+      },
+      "gallery": [
+        {
+          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Forchid-hill%2Forchid-hill-1-hero.avif?alt=media&token=60d26949-a38c-4381-aa3c-917bd8bd8ef6",
+          "alt": "Orchid Hill covered outdoor living conversation area with an ocean view.",
+          "title": "",
+          "fileName": "orchid-hill-1-hero.avif",
+          "width": null,
+          "height": null,
+          "originalFileName": "orchid-hill-1-hero.png",
+          "originalWidth": null,
+          "originalHeight": null,
+          "storagePath": "media/properties/orchid-hill/orchid-hill-1-hero.avif"
+        },
+        {
+          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Forchid-hill%2Forchid-hill-3.avif?alt=media&token=ef5ef24a-88d0-4ab9-9f03-fd7ab511368b",
+          "alt": "Infinity pool and heated spa overlooking the ocean at sunset at Orchid Hill villa in Chocolate Hole, St. John.",
+          "title": "",
+          "fileName": "orchid-hill-3.avif",
+          "width": null,
+          "height": null,
+          "originalFileName": "orchid-hill-3.png",
+          "originalWidth": null,
+          "originalHeight": null,
+          "storagePath": "media/properties/orchid-hill/orchid-hill-3.avif"
+        },
+        {
+          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Forchid-hill%2Forchid-hill-4.avif?alt=media&token=3a06dac0-fab3-488f-8391-e46e1cf45e26",
+          "alt": "Coral stone pool deck and lounge chairs overlooking the Caribbean Sea at Orchid Hill.",
+          "title": "",
+          "fileName": "orchid-hill-4.avif",
+          "width": null,
+          "height": null,
+          "originalFileName": "orchid-hill-4.png",
+          "originalWidth": null,
+          "originalHeight": null,
+          "storagePath": "media/properties/orchid-hill/orchid-hill-4.avif"
+        },
+        {
+          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Forchid-hill%2Forchid-hill-5.avif?alt=media&token=4e78f4a9-21a6-4a80-888d-f987ebdbf061",
+          "alt": "Lounge chairs and vibrant bougainvillea framing the ocean view at Orchid Hill villa.",
+          "title": "",
+          "fileName": "orchid-hill-5.avif",
+          "width": null,
+          "height": null,
+          "originalFileName": "orchid-hill-5.png",
+          "originalWidth": null,
+          "originalHeight": null,
+          "storagePath": "media/properties/orchid-hill/orchid-hill-5.avif"
+        },
+        {
+          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Forchid-hill%2Forchid-hill-2.avif?alt=media&token=9f4268a9-2f50-4547-8bce-5efc4b96af6d",
+          "alt": "Authentic island stonework and arched wooden double doors at the entrance of Orchid Hill.",
+          "title": "",
+          "fileName": "orchid-hill-2.avif",
+          "width": null,
+          "height": null,
+          "originalFileName": "orchid-hill-2.png",
+          "originalWidth": null,
+          "originalHeight": null,
+          "storagePath": "media/properties/orchid-hill/orchid-hill-2.avif"
+        },
+        {
+          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Forchid-hill%2Forchid-hill-7.avif?alt=media&token=5bedf665-1c57-48da-8bd3-5b5526e47ee9",
+          "alt": "Living and dining area with Serena & Lily furnishings and ocean views at Orchid Hill.",
+          "title": "",
+          "fileName": "orchid-hill-7.avif",
+          "width": null,
+          "height": null,
+          "originalFileName": "orchid-hill-7.png",
+          "originalWidth": null,
+          "originalHeight": null,
+          "storagePath": "media/properties/orchid-hill/orchid-hill-7.avif"
+        },
+        {
+          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Forchid-hill%2Forchid-hill-8.avif?alt=media&token=81905f4b-a96d-4e36-bfd5-b2101f1fcc0c",
+          "alt": "Glass top desk with beautiful floral details.",
+          "title": "",
+          "fileName": "orchid-hill-8.avif",
+          "width": null,
+          "height": null,
+          "originalFileName": "orchid-hill-8.png",
+          "originalWidth": null,
+          "originalHeight": null,
+          "storagePath": "media/properties/orchid-hill/orchid-hill-8.avif"
+        },
+        {
+          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Forchid-hill%2Forchid-hill-10.avif?alt=media&token=461921e4-b008-4bd6-b5c4-7710723276fd",
+          "alt": "Living area with comfy couch.",
+          "title": "",
+          "fileName": "orchid-hill-10.avif",
+          "width": null,
+          "height": null,
+          "originalFileName": "orchid-hill-10.png",
+          "originalWidth": null,
+          "originalHeight": null,
+          "storagePath": "media/properties/orchid-hill/orchid-hill-10.avif"
+        },
+        {
+          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Forchid-hill%2Forchid-hill-9.avif?alt=media&token=b6c1b6b0-3baa-48ae-9401-cf7fe64cc711",
+          "alt": "Orchid hill flag over a shelf of pink flowers and a basket",
+          "title": "",
+          "fileName": "orchid-hill-9.avif",
+          "width": null,
+          "height": null,
+          "originalFileName": "orchid-hill-9.png",
+          "originalWidth": null,
+          "originalHeight": null,
+          "storagePath": "media/properties/orchid-hill/orchid-hill-9.avif"
+        },
+        {
+          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Forchid-hill%2Forchid-hill-17.avif?alt=media&token=5bde3374-f75b-40f3-a8fb-e2b4eda0458f",
+          "alt": "Compact kitchen with stainless steel appliances and bar seating at Orchid Hill villa.",
+          "title": "",
+          "fileName": "orchid-hill-17.avif",
+          "width": null,
+          "height": null,
+          "originalFileName": "orchid-hill-17.png",
+          "originalWidth": null,
+          "originalHeight": null,
+          "storagePath": "media/properties/orchid-hill/orchid-hill-17.avif"
+        },
+        {
+          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Forchid-hill%2Forchid-hill-18.avif?alt=media&token=280a8efb-6243-40cb-801f-0b3e07fccd8e",
+          "alt": "Fully equipped kitchen featuring new stainless-steel appliances and island stonework details at Orchid Hill.",
+          "title": "",
+          "fileName": "orchid-hill-18.avif",
+          "width": null,
+          "height": null,
+          "originalFileName": "orchid-hill-18.png",
+          "originalWidth": null,
+          "originalHeight": null,
+          "storagePath": "media/properties/orchid-hill/orchid-hill-18.avif"
+        },
+        {
+          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Forchid-hill%2Forchid-hill-12.avif?alt=media&token=7719e633-3654-4680-8311-22d150f28b5d",
+          "alt": "Bright bedroom vanity mirror, fresh flowers, and coastal decor elements at Orchid Hill.",
+          "title": "",
+          "fileName": "orchid-hill-12.avif",
+          "width": null,
+          "height": null,
+          "originalFileName": "orchid-hill-12.png",
+          "originalWidth": null,
+          "originalHeight": null,
+          "storagePath": "media/properties/orchid-hill/orchid-hill-12.avif"
+        },
+        {
+          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Forchid-hill%2Forchid-hill-11.avif?alt=media&token=8e91aa0d-67c5-4084-bcb8-0c1d91452262",
+          "alt": "Windward Suite four-poster king bed with luxury linens and vaulted ceiling at Orchid Hill.",
+          "title": "",
+          "fileName": "orchid-hill-11.avif",
+          "width": null,
+          "height": null,
+          "originalFileName": "orchid-hill-11.png",
+          "originalWidth": null,
+          "originalHeight": null,
+          "storagePath": "media/properties/orchid-hill/orchid-hill-11.avif"
+        },
+        {
+          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Forchid-hill%2Forchid-hill-13.avif?alt=media&token=2a9fa3d2-ec34-47ba-b21d-6c0e66dd53cb",
+          "alt": "Close-up of the Windward Suite king bed coastal decor at Orchid Hill.",
+          "title": "",
+          "fileName": "orchid-hill-13.avif",
+          "width": null,
+          "height": null,
+          "originalFileName": "orchid-hill-13.png",
+          "originalWidth": null,
+          "originalHeight": null,
+          "storagePath": "media/properties/orchid-hill/orchid-hill-13.avif"
+        },
+        {
+          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Forchid-hill%2Forchid-hill-14.avif?alt=media&token=94a37de2-8ac1-4522-b8d8-716d2405686c",
+          "alt": "Windward Suite bedroom view featuring the king bed and entrance to the ensuite bathroom at Orchid Hill.",
+          "title": "",
+          "fileName": "orchid-hill-14.avif",
+          "width": null,
+          "height": null,
+          "originalFileName": "orchid-hill-14.png",
+          "originalWidth": null,
+          "originalHeight": null,
+          "storagePath": "media/properties/orchid-hill/orchid-hill-14.avif"
+        },
+        {
+          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Forchid-hill%2Forchid-hill-15.avif?alt=media&token=b67c8259-49e1-4aec-9fde-5835f33bc3f2",
+          "alt": "Interior view of the Windward Suite showing the bedroom space, natural light, and sliding doors leading to the outdoor area at Orchid Hill.",
+          "title": "",
+          "fileName": "orchid-hill-15.avif",
+          "width": null,
+          "height": null,
+          "originalFileName": "orchid-hill-15.png",
+          "originalWidth": null,
+          "originalHeight": null,
+          "storagePath": "media/properties/orchid-hill/orchid-hill-15.avif"
+        },
+        {
+          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Forchid-hill%2Forchid-hill-16.avif?alt=media&token=0fea24e4-c083-44d2-8eb1-6b0839ab3969",
+          "alt": "Windward Suite ensuite bathroom vanity mirror, elegant sink, and built-in shelving at Orchid Hill.",
+          "title": "",
+          "fileName": "orchid-hill-16.avif",
+          "width": null,
+          "height": null,
+          "originalFileName": "orchid-hill-16.png",
+          "originalWidth": null,
+          "originalHeight": null,
+          "storagePath": "media/properties/orchid-hill/orchid-hill-16.avif"
+        },
+        {
+          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Forchid-hill%2Forchid-hill-19.avif?alt=media&token=47994a18-274e-40e8-a1b0-31f50e6b4d87",
+          "alt": "Covered outdoor living area with plush seating and sweeping ocean views at Orchid Hill villa.",
+          "title": "",
+          "fileName": "orchid-hill-19.avif",
+          "width": null,
+          "height": null,
+          "originalFileName": "orchid-hill-19.png",
+          "originalWidth": null,
+          "originalHeight": null,
+          "storagePath": "media/properties/orchid-hill/orchid-hill-19.avif"
+        },
+        {
+          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Forchid-hill%2Forchid-hill-20.avif?alt=media&token=ce2d8cb4-5b49-4072-ac3a-d250387b4eaa",
+          "alt": "Architectural property site layout and floor plan of Orchid Hill villa in St. John.",
+          "title": "",
+          "fileName": "orchid-hill-20.avif",
+          "width": null,
+          "height": null,
+          "originalFileName": "orchid-hill-20.png",
+          "originalWidth": null,
+          "originalHeight": null,
+          "storagePath": "media/properties/orchid-hill/orchid-hill-20.avif"
+        },
+        {
+          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Forchid-hill%2Forchid-hill-21.avif?alt=media&token=61af561a-9881-44d6-aee2-03b75ec8b9f5",
+          "alt": "Detailed architectural floor plan showing the interior and exterior layout of Orchid Hill.",
+          "title": "",
+          "fileName": "orchid-hill-21.avif",
+          "width": null,
+          "height": null,
+          "originalFileName": "orchid-hill-21.png",
+          "originalWidth": null,
+          "originalHeight": null,
+          "storagePath": "media/properties/orchid-hill/orchid-hill-21.avif"
+        },
+        {
+          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Forchid-hill%2Forchid-hill-6.avif?alt=media&token=80bb3116-666e-4d5c-9d5c-455375e41796",
+          "alt": "Close-up of vibrant white orchids blooming in the tropical garden at Orchid Hill.",
+          "title": "",
+          "fileName": "orchid-hill-6.avif",
+          "width": null,
+          "height": null,
+          "originalFileName": "orchid-hill-6.png",
+          "originalWidth": null,
+          "originalHeight": null,
+          "storagePath": "media/properties/orchid-hill/orchid-hill-6.avif"
+        }
+      ],
+      "externalLinks": [],
+      "pageTitle": "Orchid Hill | St. John Vacation Rental | St. John House Rentals",
+      "availableBedroomCounts": [
+        1,
+        2
+      ],
+      "bedroomLabel": "2 Bedrooms",
+      "facts": [
+        "Max 4 Guests",
+        "2 Bedrooms",
+        "2 Baths",
+        "Pool",
+        "Hot Tub",
+        "Internet",
+        "Backup Power",
+        "A/C (Whole House)",
+        "Location: Chocolate Hole"
+      ]
+    },
+    {
       "id": "palladio%E2%80%99s-view",
       "slug": "palladio%E2%80%99s-view",
       "path": "/rental-properties/palladio%E2%80%99s-view",
@@ -15964,18 +15915,18 @@
       "alternateBedroomCounts": [],
       "bathrooms": 2.5,
       "maxGuests": 6,
-      "shortDescription": "Max 6 Guests\n3 Bedrooms\n2.5 Baths\nPool\nHot Tub\nInternet\nBackup Power\nA/C (Bedrooms)\nLocation: Coral Bay",
+      "shortDescription": "Max 6 Guests\n3 Bedrooms\n2.5 Baths\nPool\nInternet\nBackup Power\nA/C (Whole House)\nLocation: Coral Bay",
       "location": "Coral Bay",
       "calendarUrl": "https://web.streamlinevrs.com/933283.ics",
       "hasStructuredDescriptionSections": true,
       "enabledDescriptionSections": [
-        "ratesTableHtml",
         "bookingHtml",
-        "policyHtml"
+        "policyHtml",
+        "ratesTableHtml"
       ],
-      "descriptionHtml": "<p>Escape to a tropical oasis at Palladio’s View, a stunning villa perched on the East End of St. John. Overlooking Coral Bay, this enchanting 3-bedroom, 2.5-bath retreat is the ultimate getaway, offering three luxurious king-sized beds, a private hot tub, and a sparkling pool.</p>\n<p>With breathtaking views of the turquoise waters below, every corner of this home invites you to unwind and embrace paradise. This home is also equipped with an HVAC system, which adds an extra bit of comfort in this tropic environment! Guest’s will enjoy A/C in each bedroom, as well as the living area and kitchen.</p>\n<p>It’s very common for the island to have power outages! Palladio’s View is equipped with backup Tesla Powerwall battery storage and solar panels to maintain all systems (except hot tub and A/C) while the local power grid is down.</p><p>Step into the spacious living area, where comfort and style meet. Plush seating and thoughtfully selected decor create an inviting atmosphere, while walls of windows bathe the room in natural light and offer uninterrupted views of Coral Bay and the British Virgin Islands.</p>\n<p>This open, airy space seamlessly flows into the fully equipped kitchen, designed to make island living a breeze. The kitchen boasts full-sized appliances, including a refrigerator, gas stove, oven, microwave, and ample cabinet and counter space—perfect for preparing everything from casual snacks to gourmet meals. A dishwasher, coffee maker, and toaster are also provided for your convenience.<br><br>Just off the kitchen is a cozy dining area with seating for four, but we highly encourage you to dine al fresco on the expansive deck, where the tropical breezes and stunning scenery will elevate every meal.</p>\n<p>Outside, the villa is an entertainer’s dream. The multi-level deck is designed for ultimate outdoor enjoyment, with various seating areas, including plush sofas, love seats, and dining tables. Relax in the sun loungers, take a dip in the pool, or indulge in a peaceful soak in the hot tub—this is your private paradise, where every moment is an opportunity to relax and recharge.</p>\n<p>Pack light! We provide our guests with bath towels, washcloths, toiletries, bedding, and everything you will need to enjoy your stay. Guests will also have access to a smart TV, where they can sign into their own streaming services to enjoy (just be sure to sign out after your departure!). High-speed WiFi is also available for our guests.</p>\n<p>The first king suite is a sanctuary of relaxation, with private access to the deck and a wealth of natural light streaming in through expansive windows. A dresser and closet provide ample storage space for your belongings, ensuring you feel right at home. The en-suite bathroom is a true highlight, featuring elegant stone countertops, plenty of storage, and a shower like no other—partially open to the outdoors, offering a unique and refreshing experience in nature’s embrace. A/C is included in this room!</p>\n<p>The second bedroom also features a king-sized bed and is located on the other side of the house from the first bedroom. From this room, you’ll wake up to sweeping views of the Virgin Islands’ lush landscape and crystal-clear waters. The en-suite bathroom mirrors the other, with a stone vanity, chic sink, and a partially outdoor shower that brings the beauty of nature indoors. A wardrobe provides additional storage, ensuring you have everything you need for your stay. Guests' will have cold A/C in this room as well.</p>\n<p>Upstairs, the second bedroom is a loft-style retreat, also with a king-sized bed and plenty of space for storage in the closet and wardrobe. A half bath is located in the loft, and guests will have access to A/C in this space as well.</p>\n<p>At Palladio’s View, every detail is crafted for your comfort, offering the perfect balance of luxury and tranquility. We can’t wait for you to experience this tropical haven in the heart of the Virgin Islands. Palladio’s View is only 20 minutes away from some world famous beaches, including Trunk Bay, Maho Bay, and Cinnamon Bay. These are some must-see destinations during your stay with us!</p>",
+      "descriptionHtml": "<p>Escape to a tropical oasis at Palladio’s View, a stunning villa perched on the East End of St. John. Overlooking Coral Bay, this enchanting 3-bedroom, 2.5-bath retreat is the ultimate getaway, offering three luxurious king-sized beds, and a sparkling pool.</p>\n<p>With breathtaking views of the turquoise waters below, every corner of this home invites you to unwind and embrace paradise. This home is also equipped with an HVAC system, which adds an extra bit of comfort in this tropic environment! Guest’s will enjoy A/C in each bedroom, as well as the living area and kitchen.</p>\n<p>It’s very common for the island to have power outages! Palladio’s View is equipped with backup Tesla Powerwall battery storage and solar panels to maintain all systems (except A/C) while the local power grid is down.</p><p>Step into the spacious living area, where comfort and style meet. Plush seating and thoughtfully selected decor create an inviting atmosphere, while walls of windows bathe the room in natural light and offer uninterrupted views of Coral Bay and the British Virgin Islands.</p>\n<p>This open, airy space seamlessly flows into the fully equipped kitchen, designed to make island living a breeze. The kitchen boasts full-sized appliances, including a refrigerator, gas stove, oven, microwave, and ample cabinet and counter space—perfect for preparing everything from casual snacks to gourmet meals. A dishwasher, coffee maker, and toaster are also provided for your convenience.<br><br>Just off the kitchen is a cozy dining area with seating for four, but we highly encourage you to dine al fresco on the expansive deck, where the tropical breezes and stunning scenery will elevate every meal.</p>\n<p>Outside, the villa is an entertainer’s dream. The multi-level deck is designed for ultimate outdoor enjoyment, with various seating areas, including plush sofas, love seats, and dining tables. Relax in the sun loungers, take a dip in the pool—this is your private paradise, where every moment is an opportunity to relax and recharge.</p>\n<p>Pack light! We provide our guests with bath towels, washcloths, toiletries, bedding, and everything you will need to enjoy your stay. Guests will also have access to a smart TV, where they can sign into their own streaming services to enjoy (just be sure to sign out after your departure!). High-speed WiFi is also available for our guests.</p>\n<p>The first king suite is a sanctuary of relaxation, with private access to the deck and a wealth of natural light streaming in through expansive windows. A dresser and closet provide ample storage space for your belongings, ensuring you feel right at home. The en-suite bathroom is a true highlight, featuring elegant stone countertops, plenty of storage, and a shower like no other—partially open to the outdoors, offering a unique and refreshing experience in nature’s embrace. A/C is included in this room!</p>\n<p>The second bedroom also features a king-sized bed and is located on the other side of the house from the first bedroom. From this room, you’ll wake up to sweeping views of the Virgin Islands’ lush landscape and crystal-clear waters. The en-suite bathroom mirrors the other, with a stone vanity, chic sink, and a partially outdoor shower that brings the beauty of nature indoors. A wardrobe provides additional storage, ensuring you have everything you need for your stay. Guests' will have cold A/C in this room as well.</p>\n<p>Upstairs, the second bedroom is a loft-style retreat, also with a king-sized bed and plenty of space for storage in the closet and wardrobe. A half bath is located in the loft, and guests will have access to A/C in this space as well.</p>\n<p>At Palladio’s View, every detail is crafted for your comfort, offering the perfect balance of luxury and tranquility. We can’t wait for you to experience this tropical haven in the heart of the Virgin Islands. Palladio’s View is only 20 minutes away from some world famous beaches, including Trunk Bay, Maho Bay, and Cinnamon Bay. These are some must-see destinations during your stay with us!</p>",
       "ratesHtml": "",
-      "ratesTableHtml": "<strong>Palladio’s View Daily Rates</strong>\n<table class=\"property-rates-table\"><caption>2026</caption><thead><tr><th>Starting</th><th>Ending</th><th>Daily Rate</th></tr></thead><tbody><tr><td>6/11</td><td>8/9</td><td>$578</td></tr><tr><td>8/10</td><td>8/31</td><td>$605</td></tr><tr><td>9/1</td><td>10/31</td><td>$495</td></tr><tr><td>11/1</td><td>11/20</td><td>$798</td></tr><tr><td>11/21</td><td>11/28</td><td>$850</td></tr><tr><td>11/20</td><td>11/30</td><td>$935</td></tr></tbody></table>\n<table class=\"property-rates-table\"><caption>2027</caption><thead><tr><th>Starting</th><th>Ending</th><th>Daily Rate</th></tr></thead><tbody><tr><td>1/1</td><td>2/26</td><td>$870</td></tr><tr><td>2/27</td><td>3/13</td><td>$906</td></tr><tr><td>3/14</td><td>3/27</td><td>$725</td></tr><tr><td>3/28</td><td>8/31</td><td>$550</td></tr><tr><td>9/1</td><td>10/31</td><td>$450</td></tr><tr><td>11/1</td><td>11/24</td><td>$725</td></tr><tr><td>11/25</td><td>11/30</td><td>$850</td></tr><tr><td>12/1</td><td>12/20</td><td>$725</td></tr><tr><td>12/21</td><td>12/31</td><td>$850</td></tr></tbody></table>\n<p>+12.5% Hotel Tax</p><strong>Note: Until confirmed, rates are subject to change without notice.</strong>",
+      "ratesTableHtml": "<strong>Palladio’s View Daily Rates</strong>\n<table class=\"property-rates-table\"><caption>2027</caption><thead><tr><th>Starting</th><th>Ending</th><th>Daily Rate</th></tr></thead><tbody><tr><td>1/1</td><td>2/26</td><td>$870</td></tr><tr><td>2/27</td><td>3/13</td><td>$906</td></tr><tr><td>3/14</td><td>3/27</td><td>$725</td></tr><tr><td>3/28</td><td>8/31</td><td>$550</td></tr><tr><td>9/1</td><td>10/31</td><td>$450</td></tr><tr><td>11/1</td><td>11/24</td><td>$725</td></tr><tr><td>11/25</td><td>11/30</td><td>$850</td></tr><tr><td>12/1</td><td>12/20</td><td>$725</td></tr><tr><td>12/21</td><td>12/31</td><td>$850</td></tr></tbody></table>\n<p>+12.5% Hotel Tax</p><strong>Note: Until confirmed, rates are subject to change without notice.</strong>",
       "bookingHtml": "<p>Ashley &amp; Isaac Larrowe<br><a href=\"mailto:info@palladiosview.com\">info@palladiosview.com</a> Email us with your desired schedule and number of people in your party or Call Us<br><a href=\"tel:8439992837\">843-999-2837</a></p>",
       "policyHtml": "<p>Please note that guests must be 21 years of age or older to book this property!&nbsp;</p><p>Minimum Age Requirement</p><p>No Smoking</p><p>\nNo refund for power loss.<br>Trip Cancellation Insurance is highly recommended year-round.</p>",
       "amenityGroups": [
@@ -16018,7 +15969,6 @@
             "Balcony",
             "Patio",
             "Outdoor Furniture",
-            "Hot Tub / Spa",
             "Outdoor Shower",
             "Private Unheated Pool",
             "Property Features",
@@ -16027,7 +15977,7 @@
           ]
         }
       ],
-      "amenitiesHtml": "<h4>Apartment Features</h4>\n<ul><li>AC (Air-Conditioning)</li><li>High Speed WiFi Internet</li><li>Fully Furnished</li><li>Washer &amp; Dryer</li><li>Iron/Ironing Board</li><li>Smart TV</li><li>Fully Equipped Kitchen</li><li>Starter Items</li><li>Microwave</li><li>Oven / Range</li><li>Blender</li><li>Coffee Maker</li><li>Refrigerator</li><li>Housewares</li></ul>\n<h4>Local Activities</h4>\n<ul><li>Boating</li><li>Fishing</li><li>Hiking</li><li>Hiking Trails</li><li>Horseback Riding</li><li>Mountain Biking</li><li>Shopping</li><li>Walking Trails</li><li>Beach</li></ul>\n<h4>Outdoor Features</h4>\n<ul><li>Balcony</li><li>Patio</li><li>Outdoor Furniture</li><li>Hot Tub / Spa</li><li>Outdoor Shower</li><li>Private Unheated Pool</li><li>Property Features</li><li>Fenced Pool</li><li>Parking</li></ul>",
+      "amenitiesHtml": "<h4>Apartment Features</h4>\n<ul><li>AC (Air-Conditioning)</li><li>High Speed WiFi Internet</li><li>Fully Furnished</li><li>Washer &amp; Dryer</li><li>Iron/Ironing Board</li><li>Smart TV</li><li>Fully Equipped Kitchen</li><li>Starter Items</li><li>Microwave</li><li>Oven / Range</li><li>Blender</li><li>Coffee Maker</li><li>Refrigerator</li><li>Housewares</li></ul>\n<h4>Local Activities</h4>\n<ul><li>Boating</li><li>Fishing</li><li>Hiking</li><li>Hiking Trails</li><li>Horseback Riding</li><li>Mountain Biking</li><li>Shopping</li><li>Walking Trails</li><li>Beach</li></ul>\n<h4>Outdoor Features</h4>\n<ul><li>Balcony</li><li>Patio</li><li>Outdoor Furniture</li><li>Outdoor Shower</li><li>Private Unheated Pool</li><li>Property Features</li><li>Fenced Pool</li><li>Parking</li></ul>",
       "reviewsHtml": "<h6>Christoph</h6>\n<p>Five Stars - Very Cool!</p>\n<h6>T &amp; G</h6>\n<p>My wife and I, along with another couple stayed there 2 years ago and will be there again in August. Beautiful place with 2 equal bedrooms. The view from the expansive deck is breathtaking. We love the place.</p>",
       "reviewEntries": [
         {
@@ -16046,7 +15996,7 @@
         "note": ""
       },
       "heroImage": {
-        "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fpalladio-e2-80-99s-view%2Fpalladio-e2-80-99s-view-hero.png?alt=media&token=9d9d7d5c-be88-4e2b-936b-0ca48e585f83",
+        "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fpalladio-e2-80-99s-view%2Fpv2.avif?alt=media&token=b26239eb-d063-4384-afa4-f59b9b30e282",
         "alt": "Palladio’s View aerial view of a multi-level white villa with light blue roofs, featuring a curved swimming pool and a hot tub on a wooden sun deck, nestled into a lush green hillside.",
         "title": "Palladio’s View",
         "fileName": "",
@@ -16059,6 +16009,18 @@
       },
       "gallery": [
         {
+          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fpalladio-e2-80-99s-view%2Fpv1.avif?alt=media&token=b2614799-15f3-404a-aab9-7a5a1f301d2e",
+          "alt": "",
+          "title": "",
+          "fileName": "pv1.avif",
+          "width": null,
+          "height": null,
+          "originalFileName": "pv1.jpg",
+          "originalWidth": null,
+          "originalHeight": null,
+          "storagePath": "media/properties/palladio-e2-80-99s-view/pv1.avif"
+        },
+        {
           "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fpalladio-e2-80-99s-view%2Fpalladio-e2-80-99s-view-gallery-01.png?alt=media&token=1bc62e4a-ad74-4224-a3b8-06f8d4dcb89c",
           "alt": "Aerial view of a white villa with light blue roofs nestled on a lush green hillside overlooking the ocean.",
           "title": "",
@@ -16069,6 +16031,18 @@
           "originalWidth": null,
           "originalHeight": null,
           "storagePath": ""
+        },
+        {
+          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fpalladio-e2-80-99s-view%2Fpv2.avif?alt=media&token=b26239eb-d063-4384-afa4-f59b9b30e282",
+          "alt": "",
+          "title": "",
+          "fileName": "pv2.avif",
+          "width": null,
+          "height": null,
+          "originalFileName": "pv2.jpg",
+          "originalWidth": null,
+          "originalHeight": null,
+          "storagePath": "media/properties/palladio-e2-80-99s-view/pv2.avif"
         },
         {
           "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fpalladio-e2-80-99s-view%2Fpalladio-e2-80-99s-view-gallery-02.png?alt=media&token=97caf1af-50ff-4a44-81d4-1168f57c69a3",
@@ -16299,18 +16273,6 @@
           "storagePath": ""
         },
         {
-          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fpalladio-e2-80-99s-view%2Fpalladio-e2-80-99s-view-gallery-21.png?alt=media&token=7f7b4c4d-2b35-4c67-81de-5020ff50182a",
-          "alt": "A bubbling outdoor hot tub overlooking a stunning view of the blue ocean and distant islands.",
-          "title": "",
-          "fileName": "",
-          "width": null,
-          "height": null,
-          "originalFileName": "",
-          "originalWidth": null,
-          "originalHeight": null,
-          "storagePath": ""
-        },
-        {
           "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fpalladio-e2-80-99s-view%2Fpalladio-e2-80-99s-view-gallery-22.png?alt=media&token=da799f5a-ce45-4704-8ba7-21385c97500b",
           "alt": "A curved swimming pool on a wooden deck next to a multi-level white villa, surrounded by lounge chairs and lush hills.",
           "title": "",
@@ -16359,16 +16321,28 @@
           "storagePath": ""
         },
         {
-          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fpalladio-e2-80-99s-view%2Fpalladio-e2-80-99s-view-gallery-26.png?alt=media&token=f6a92377-39da-4ffd-a4c5-ecf1383d4217",
-          "alt": "Aerial view of a white multi-level villa featuring a curved swimming pool, wooden deck, and hot tub nestled among lush green tropical trees.",
+          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fpalladio-e2-80-99s-view%2Fpv6.avif?alt=media&token=ec9c62d0-a4c6-460b-afda-9b3e236e6eb0",
+          "alt": "",
           "title": "",
-          "fileName": "",
+          "fileName": "pv6.avif",
           "width": null,
           "height": null,
-          "originalFileName": "",
+          "originalFileName": "pv6.jpg",
           "originalWidth": null,
           "originalHeight": null,
-          "storagePath": ""
+          "storagePath": "media/properties/palladio-e2-80-99s-view/pv6.avif"
+        },
+        {
+          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fpalladio-e2-80-99s-view%2Fpv5.avif?alt=media&token=bc7a27f1-e4f8-4f8f-bfcd-f523fc772b02",
+          "alt": "",
+          "title": "",
+          "fileName": "pv5.avif",
+          "width": null,
+          "height": null,
+          "originalFileName": "pv5.jpg",
+          "originalWidth": null,
+          "originalHeight": null,
+          "storagePath": "media/properties/palladio-e2-80-99s-view/pv5.avif"
         },
         {
           "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fpalladio-e2-80-99s-view%2Fpalladio-e2-80-99s-view-gallery-27.png?alt=media&token=bf70cdaf-ed30-461d-83a8-e2c3e36700dd",
@@ -16381,6 +16355,18 @@
           "originalWidth": null,
           "originalHeight": null,
           "storagePath": ""
+        },
+        {
+          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fpalladio-e2-80-99s-view%2Fpv4.avif?alt=media&token=4218e466-542e-448a-96f9-d62ca7e22acf",
+          "alt": "",
+          "title": "",
+          "fileName": "pv4.avif",
+          "width": null,
+          "height": null,
+          "originalFileName": "pv4.jpg",
+          "originalWidth": null,
+          "originalHeight": null,
+          "storagePath": "media/properties/palladio-e2-80-99s-view/pv4.avif"
         },
         {
           "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fpalladio-e2-80-99s-view%2Fpalladio-e2-80-99s-view-gallery-28.png?alt=media&token=182f1328-5aa4-4d2d-af19-c33f2a347228",
@@ -16479,32 +16465,8 @@
           "storagePath": ""
         },
         {
-          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fpalladio-e2-80-99s-view%2Fpalladio-e2-80-99s-view-gallery-36.png?alt=media&token=e4e87f8a-625a-4cbd-83a7-139c4a62cb35",
-          "alt": "An outdoor wooden deck featuring a bubbling hot tub and a curved swimming pool overlooking a scenic bay.",
-          "title": "",
-          "fileName": "",
-          "width": null,
-          "height": null,
-          "originalFileName": "",
-          "originalWidth": null,
-          "originalHeight": null,
-          "storagePath": ""
-        },
-        {
           "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fpalladio-e2-80-99s-view%2Fpalladio-e2-80-99s-view-gallery-37.png?alt=media&token=8586d9bb-cabf-4548-8903-71364185c27b",
           "alt": "A breathtaking panoramic view of a vibrant blue bay surrounded by lush green hills and distant islands.",
-          "title": "",
-          "fileName": "",
-          "width": null,
-          "height": null,
-          "originalFileName": "",
-          "originalWidth": null,
-          "originalHeight": null,
-          "storagePath": ""
-        },
-        {
-          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fpalladio-e2-80-99s-view%2Fpalladio-e2-80-99s-view-gallery-38.png?alt=media&token=0d50eb62-2ee4-4fa3-b9e6-31fefb8884b7",
-          "alt": "Aerial view of a multi-level white villa with light blue roofs built into a lush green hillside overlooking the ocean.",
           "title": "",
           "fileName": "",
           "width": null,
@@ -16623,16 +16585,16 @@
           "storagePath": ""
         },
         {
-          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fpalladio-e2-80-99s-view%2Fpalladio-e2-80-99s-view-gallery-48.png?alt=media&token=a2bc8717-d218-4f72-b4e6-c8a7fe8996a9",
-          "alt": "An aerial, top-down view of a multi-level villa with light blue roofs, featuring a swimming pool and wooden sun deck, surrounded by lush green trees and a paved driveway.",
+          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fpalladio-e2-80-99s-view%2Fpv3.avif?alt=media&token=fb6d19ed-9bba-4074-9ff2-bce25b166d95",
+          "alt": "",
           "title": "",
-          "fileName": "",
+          "fileName": "pv3.avif",
           "width": null,
           "height": null,
-          "originalFileName": "",
+          "originalFileName": "pv3.jpg",
           "originalWidth": null,
           "originalHeight": null,
-          "storagePath": ""
+          "storagePath": "media/properties/palladio-e2-80-99s-view/pv3.avif"
         }
       ],
       "externalLinks": [],
@@ -16646,10 +16608,9 @@
         "3 Bedrooms",
         "2.5 Baths",
         "Pool",
-        "Hot Tub",
         "Internet",
         "Backup Power",
-        "A/C (Bedrooms)",
+        "A/C (Whole House)",
         "Location: Coral Bay"
       ]
     },
@@ -21224,8 +21185,10 @@
       "location": "Peter Bay",
       "calendarUrl": "https://stjohn-villarentals.com/calendar/seacove-villa-peter-bay-st-john.ics",
       "hasStructuredDescriptionSections": true,
-      "enabledDescriptionSections": [],
-      "descriptionHtml": "<p>Overlooking sublime views of Peter Bay and beyond, Villa Seacove is set within lush landscaping replete with bananas, lime, papayas, citrus, coconut palms, and a soothing garden waterfall. A grand courtyard entrance welcomes you and hints at the magnificence within.</p>\n<p>The main villa is an architectural masterpiece of polished coral stone floors, carved coral pillars, and dramatic archways set against an artistic counterpoint of native blue bit stone walls inlaid with seashells from around the world.</p>\n<p>On the main level, the spacious great room’s high ceilings, custom hand-carved cypress furniture, and sectional sofas share space with dining areas and a wonderful gourmet kitchen outfitted with stainless-steel appliances including 2 refrigerators with icemakers, a gas cooktop, double ovens and a generous collection of tableware. French doors open out to additional outdoor dining and Seacove’s upper sun terrace which overlooks views of Peter Bay, the green National Park lands, the British Virgin Islands, and enchanting blue ocean views.</p>\n<p>Adjoining the great room is the air-conditioned media room/library furnished with down-filled sofas and featuring beautifully handcrafted woodwork, a large-screen HD Satellite TV, music, movies, books, and a wet bar.</p>\n<p>The air-conditioned king primary suite adjoins, with French doors that open to the upper sun deck. And a separate office with an internet-ready Laptop computer and a fax/copier/printer. A fabulous his-and-hers bathroom/dressing room completes this lavish suite.</p>\n<p>Interior stairs lead to Seacove’s lower level and to its second living area equipped with a large-screen HDTV with satellite, a BluRay DVD system, iPod dock, wet bar, and mini-fridge; this area opens directly out to a covered terrace bordered by the heated pool, whimsically inlaid with tile turtles.</p>\n<p>The second and third air-conditioned bedrooms, 1-king &amp; 1-queen, and baths are situated on opposite sides of the pool terrace. Across the courtyard is the two-story Gatehouse, each level offering an air-conditioned queen bedroom/bath suite (the lower suite has a complete small kitchen, and the upper suite two scenic balconies). All bedrooms are air-conditioned and fully screened.<br /><br /><strong>Villa Seacove Rates</strong></p>\n<p><strong>High Season</strong></p>\n<p><strong>January 3 - Apr 10</strong></p>\n<p>(7 night minimum)</p>\n<p>3 bedrooms – $3,485/night or $24,395/week</p>\n<p>5 bedrooms – $3,807/night or $26,649/week</p>\n<p><strong>Low Season</strong></p>\n<p><strong>April 11 - December 18</strong></p>\n<p>(5 night minimum)</p>\n<p>3 bedrooms – $2,396/night or $16,772/week</p>\n<p>5 bedrooms – $2,745/night or $19,215/week</p>\n<p><strong>Holidays</strong></p>\n<p>(10 night minimum)</p>\n<p><strong>December 19 - Jan 03</strong></p>\n<p>Entire villa for – $5,431/night or $54,310/week</p>\n<p>+12.5% USVI Hotel Tax Plus</p>\n<p>+$1,000 Security Deposit</p>\n<p><strong>Note: Until confirmed, rates are subject to change without notice.</strong></p>\n<p><strong>Booking Contact:</strong></p>\n<p>MaryAnn Giovanna</p>\n<p><a href=\"mailto:savvy.maryann@gmail.com?subect=SeaCove_Villa_SJL\" target=\"_blank\" rel=\"noreferrer\">savvy.maryann@gmail.com</a> Email us with your desired schedule and number of people in your party</p>\n<p>or Call Us</p>\n<p><a href=\"tel:3405149870\" target=\"_blank\">340-514-9870</a><strong> Office/Reservations</strong></p>\n<p><strong>Rental and Cancellation Policy</strong></p>\n<p>Rates are based on number of bedrooms used.</p>\n<p>Additional sleeping for 2 children under 15 on the queen sleeper sofa in lower Gatehouse BR. Please inquire for additional fees.</p>\n<p>No smoking inside.</p>\n<p>Trip Cancellation Insurance is highly recommended year-round.</p>",
+      "enabledDescriptionSections": [
+        "ratesHtml"
+      ],
+      "descriptionHtml": "<p>Overlooking sublime views of Peter Bay and beyond,&nbsp;Villa&nbsp;Seacove is set within lush landscaping replete with bananas, lime, papayas, citrus, coconut palms, and a soothing garden waterfall. A grand courtyard entrance welcomes you and hints at the magnificence within.</p>\n<p>The main villa is an architectural masterpiece of polished coral stone floors, carved coral pillars, and dramatic archways set against an artistic counterpoint of native blue bit stone walls inlaid with seashells from around the world.</p>\n<p>On the main level, the spacious great room’s high ceilings, custom hand-carved cypress furniture, and sectional sofas share space with dining areas and a wonderful gourmet kitchen outfitted with stainless-steel appliances including 2 refrigerators with icemakers, a gas cooktop, double ovens and a generous collection of tableware. French doors open out to additional outdoor dining and Seacove’s upper sun terrace which overlooks views of Peter Bay, the green National Park lands, the British Virgin Islands, and enchanting blue ocean views.</p>\n<p>Adjoining the great room is the air-conditioned media room/library furnished with down-filled sofas and featuring beautifully handcrafted woodwork, a large-screen HD Satellite TV, music, movies, books, and a wet bar.</p>\n<p>The air-conditioned king primary suite adjoins, with French doors that open to the upper sun deck. And a separate office with an internet-ready Laptop computer and a fax/copier/printer. A fabulous his-and-hers bathroom/dressing room completes this lavish suite.</p>\n<p>Interior stairs lead to Seacove’s lower level and to its second living area equipped with a large-screen HDTV with satellite, a BluRay DVD system, iPod dock, wet bar, and mini-fridge; this area opens directly out to a covered terrace bordered by the heated pool, whimsically inlaid with tile turtles.</p>\n<p>The second and third air-conditioned bedrooms, 1-king &amp; 1-queen, and baths are situated on opposite sides of the pool terrace. Across the courtyard is the two-story Gatehouse, each level offering an air-conditioned queen bedroom/bath suite (the lower suite has a complete small kitchen, and the upper suite two scenic balconies). All bedrooms are air-conditioned and fully screened.<br><br><strong>Villa Seacove 2026 Rates</strong></p>\n<p><strong>Low Season</strong></p>\n<p><strong>April 11 - December 18</strong></p>\n<p>(5 night minimum)</p>\n<p>3 bedrooms – $2,396/night or $16,772/week</p>\n<p>5 bedrooms – $2,745/night or $19,215/week</p>\n<p><strong>Holidays</strong></p>\n<p>(10 night minimum)</p>\n<p><strong>December 19 - Jan 03</strong></p>\n<p>Entire villa for – $5,431/night or $54,310/week</p>\n<p>+12.5% USVI Hotel Tax Plus</p>\n<p>+$1,000 Security Deposit</p>\n<p><strong>Note: Until confirmed, rates are subject to change without notice.</strong></p><p><b>VILLA SEACOVE 2027 RATES</b></p><p><b>High Season<br>Jan 02 to Apr 10, 2027</b><br>7-night minimum</p><p>3 bedrooms - $3,834.00/night - $26,838.00/week<br>5 bedrooms - $4,188.00/night - $29,316.00/week</p><p><b>Low Season<br>Apr 10 to Dec 18, 2027</b><br>7-night minimum</p><p>3 bedrooms - $2,636.00/night - $18,452.00/week<br>5 bedrooms - $3,020.00/night - $21,140.00/week</p><p><b>Holidays<br>Dec 19, 2027 to Jan 02, 2028</b></p><p>Entire Villa for - $5,974.00/night - $41,818.00/week</p><p>Villa Seacove sleeps 10 adults</p><p>2 king bedrooms, 3 queen bedrooms<br>Additional fees not included in rates.</p><p>\n\n\n\n\n\n\n\n\n</p><p>12.5% USVI Hotel Tax plus<br>$750.00 Cleaning Fee<br>$1,500.00 Security Deposit</p>\n<p><strong>Booking Contact:</strong></p>\n<p>MaryAnn Giovanna</p>\n<p><a href=\"mailto:savvy.maryann@gmail.com?subect=SeaCove_Villa_SJL\" target=\"_blank\" rel=\"noreferrer noopener\">savvy.maryann@gmail.com</a> Email us with your desired schedule and number of people in your party</p>\n<p>or Call Us</p>\n<p><a href=\"tel:3405149870\" target=\"_blank\" rel=\"noreferrer noopener\">340-514-9870</a><strong>&nbsp;Office/Reservations</strong></p>\n<p><strong>Rental and Cancellation Policy</strong></p>\n<p>Rates are based on number of bedrooms used.</p>\n<p>Additional sleeping for 2 children under 15 on the queen sleeper sofa in lower Gatehouse BR. Please inquire for additional fees.</p>\n<p>No smoking inside.</p>\n<p>Trip Cancellation Insurance is highly recommended year-round.</p>",
       "ratesHtml": "",
       "ratesTableHtml": "",
       "bookingHtml": "",
@@ -24375,7 +24338,7 @@
         }
       ],
       "booking": {
-        "contactName": "",
+        "contactName": "Christopher Eggert and Gwen Arcadia",
         "email": "thelittleeasystj@gmail.com",
         "phone": "6102131540",
         "note": ""
@@ -24808,7 +24771,7 @@
       "maxGuests": 6,
       "shortDescription": "Max 6 Guests\n3 Bedrooms\n3.5 Baths\nPool\nInternet\nBackup Power\nA/C (Bedrooms)\nLocation: Great Cruz Bay",
       "location": "Great Cruz Bay",
-      "calendarUrl": "",
+      "calendarUrl": "https://www.vrbo.com/icalendar/4558ecc5c8be4fc3a5f0ef365b89f508.ics?nonTentative&includeTentative=true",
       "hasStructuredDescriptionSections": true,
       "enabledDescriptionSections": [
         "ratesHtml",
@@ -25614,7 +25577,7 @@
       "templateVariant": "fully-sectioned",
       "price": "$599.00/Night",
       "bedrooms": 5,
-      "rentFewerRooms": false,
+      "rentFewerRooms": true,
       "alternateBedroomCounts": [],
       "bathrooms": 4,
       "maxGuests": 10,
@@ -25623,7 +25586,7 @@
       "calendarUrl": "",
       "hasStructuredDescriptionSections": true,
       "enabledDescriptionSections": [],
-      "descriptionHtml": "<p>As you leave the powder white sands and calm turquoise waters of Maho Bay, you travel a national park mountain road bordered by towering palm trees and other lush vegetation. At 1000 feet you ascend a steep private drive and behold a gorgeous Caribbean villa opening to spectacular views; you have arrived at Ixora. Ixora is the former home of the late Stephen Ambrose bestselling author and historian. The HBO series Band of Brothers was based on his book. Your sense of awe will be further enhanced as you step inside Ixora and survey this very beautiful and private, 5 bedroom, 4 bath, luxury home. Ixora consists of 3 traditionally styled buildings connected by decks, tiled walkways, and a garden patio. A 60-foot pool, surrounded by a 75 foot deck, a dining gazebo, abundant deck furniture, and stunning views provide a delightful daytime playground. At night the low voltage site lights, the breathtaking view, tranquil privacy, and the fabled Caribbean moonlight all combine to produce an irresistibly romantic, peaceful, and relaxing evening setting.</p>\n<p>Base nightly rates vary and additional per person per night charges and other fees may apply.</p>\n<p>To view more information, photos and reviews please visit VRBO at:</p>\n<p><a href=\"https://www.vrbo.com/1078168?dateless=true\" target=\"_blank\" rel=\"noreferrer\">Villa Ixora Sleeps 2-10 people 5 brms. (vrbo.com)</a></p>\n<p>To book direct, please contact James M. Miller Property Management at:</p>\n<p><a href=\"mailto:miller.marc17@yahoo.com?subject=Villa_Ixora_SJL\" target=\"_blank\" rel=\"noreferrer\">miller.marc17@yahoo.com</a></p>",
+      "descriptionHtml": "<p>As you leave the powder white sands and calm turquoise waters of Maho Bay, you travel a national park mountain road bordered by towering palm trees and other lush vegetation. At 1000 feet you ascend a steep private drive and behold a gorgeous Caribbean villa opening to spectacular views; you have arrived at Ixora. Ixora is the former home of the late Stephen Ambrose bestselling author and historian. The HBO series Band of Brothers was based on his book. Your sense of awe will be further enhanced as you step inside Ixora and survey this very beautiful and private, 5 bedroom, 4 bath, luxury home. Ixora consists of 3 traditionally styled buildings connected by decks, tiled walkways, and a garden patio. A 60-foot pool, surrounded by a 75 foot deck, a dining gazebo, abundant deck furniture, and stunning views provide a delightful daytime playground. At night the low voltage site lights, the breathtaking view, tranquil privacy, and the fabled Caribbean moonlight all combine to produce an irresistibly romantic, peaceful, and relaxing evening setting.</p>\n<p>Base nightly rates vary and additional per person per night charges and other fees may apply.</p>\n<p>To view more information, photos and reviews please visit VRBO at:</p>\n<p><a href=\"https://www.vrbo.com/1078168?dateless=true\" target=\"_blank\" rel=\"noreferrer noopener\">Villa Ixora Sleeps 2-10 people 5 brms. (vrbo.com)</a></p>\n<p>To book direct, please contact James M. Miller Property Management at:</p>\n<p><a href=\"mailto:miller.marc17@yahoo.com?subject=Villa_Ixora_SJL\" target=\"_blank\" rel=\"noreferrer noopener\">miller.marc17@yahoo.com</a></p>",
       "ratesHtml": "",
       "ratesTableHtml": "",
       "bookingHtml": "",
@@ -25795,7 +25758,7 @@
       },
       "heroImage": {
         "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-ixora%2Fvilla-ixora-hero.jpg?alt=media&token=96eec026-af37-4625-80d8-38f23af8520d",
-        "alt": "",
+        "alt": "Arial view of Villa Ixoria",
         "title": "Villa Ixora",
         "fileName": "",
         "width": null,
@@ -25808,7 +25771,7 @@
       "gallery": [
         {
           "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-ixora%2Fvilla-ixora-gallery-01.avif?alt=media&token=7d1a44bf-96fb-4ad9-b48f-ca588f3460fb",
-          "alt": "",
+          "alt": "Sunrise views from the villa",
           "title": "",
           "fileName": "",
           "width": null,
@@ -25820,7 +25783,7 @@
         },
         {
           "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-ixora%2Fvilla-ixora-gallery-02.avif?alt=media&token=b1d0ef5b-c748-415f-bdab-94f1ef483232",
-          "alt": "",
+          "alt": "Pool deck at sunrise",
           "title": "",
           "fileName": "",
           "width": null,
@@ -25832,7 +25795,7 @@
         },
         {
           "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-ixora%2Fvilla-ixora-gallery-03.avif?alt=media&token=22c5ee5d-5105-44d0-8067-095e31a94488",
-          "alt": "",
+          "alt": "Tropical views with palm trees",
           "title": "",
           "fileName": "",
           "width": null,
@@ -25844,7 +25807,7 @@
         },
         {
           "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-ixora%2Fvilla-ixora-gallery-04.avif?alt=media&token=46cf137a-dbee-4cf8-8d34-140434eed80b",
-          "alt": "",
+          "alt": "Lush hillside and ocean view from Ajax Peak",
           "title": "",
           "fileName": "",
           "width": null,
@@ -25856,7 +25819,7 @@
         },
         {
           "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-ixora%2Fvilla-ixora-gallery-05.avif?alt=media&token=53dfccb2-1f3b-4d99-9569-81979064ecfe",
-          "alt": "",
+          "alt": "Luxury swimming pool and sun deck",
           "title": "",
           "fileName": "",
           "width": null,
@@ -25868,7 +25831,7 @@
         },
         {
           "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-ixora%2Fvilla-ixora-gallery-06.avif?alt=media&token=4a5df2e3-214c-497b-b8d7-d314ed9127bc",
-          "alt": "",
+          "alt": "Poolside lounge chairs with ocean and mountain views",
           "title": "",
           "fileName": "",
           "width": null,
@@ -25880,7 +25843,7 @@
         },
         {
           "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-ixora%2Fvilla-ixora-gallery-07.avif?alt=media&token=45674660-cc11-4fc8-ab76-ea8f37aec79e",
-          "alt": "",
+          "alt": "Spacious gourmet kitchen with wooden island and bar seating",
           "title": "",
           "fileName": "",
           "width": null,
@@ -25892,7 +25855,7 @@
         },
         {
           "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-ixora%2Fvilla-ixora-gallery-08.avif?alt=media&token=d5d1114c-d8db-4fc2-8ebc-1fed8cb3084e",
-          "alt": "",
+          "alt": "Comfortable living area with tropical decor and open-air views",
           "title": "",
           "fileName": "",
           "width": null,
@@ -25904,7 +25867,7 @@
         },
         {
           "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-ixora%2Fvilla-ixora-gallery-09.avif?alt=media&token=37034866-dc96-4d52-b6b0-f4bde0dd945c",
-          "alt": "",
+          "alt": "Interior dining and lounging space overlooking the outdoor deck",
           "title": "",
           "fileName": "",
           "width": null,
@@ -25916,7 +25879,7 @@
         },
         {
           "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-ixora%2Fvilla-ixora-gallery-10.avif?alt=media&token=22c9c664-24c3-4515-a66a-dbce72a78f26",
-          "alt": "",
+          "alt": "Bright tropical bedroom suite with vaulted wooden ceiling and custom woodwork",
           "title": "",
           "fileName": "",
           "width": null,
@@ -25928,7 +25891,7 @@
         },
         {
           "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-ixora%2Fvilla-ixora-gallery-11.avif?alt=media&token=7667743c-42f4-43e1-9e60-631f30de33e7",
-          "alt": "",
+          "alt": "En suite bathroom with dual granite vanity and open shower",
           "title": "",
           "fileName": "",
           "width": null,
@@ -25940,7 +25903,7 @@
         },
         {
           "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-ixora%2Fvilla-ixora-gallery-12.avif?alt=media&token=55df5ba6-a8e9-41ab-b7f6-c6b7aaf02f13",
-          "alt": "",
+          "alt": "Charming bedroom with tropical bedspread and scenic window views",
           "title": "",
           "fileName": "",
           "width": null,
@@ -25952,7 +25915,7 @@
         },
         {
           "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-ixora%2Fvilla-ixora-gallery-13.avif?alt=media&token=20f1d7f3-18a6-46b3-920c-cee861f1bde9",
-          "alt": "",
+          "alt": "Private bathroom with vanity and tiled walk-in shower",
           "title": "",
           "fileName": "",
           "width": null,
@@ -25964,7 +25927,7 @@
         },
         {
           "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-ixora%2Fvilla-ixora-gallery-14.avif?alt=media&token=19cd855b-ee4a-43ff-9d5f-d30ea397a62f",
-          "alt": "",
+          "alt": "Airy guest bedroom with tropical decor and lush foliage views",
           "title": "",
           "fileName": "",
           "width": null,
@@ -25976,7 +25939,7 @@
         },
         {
           "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-ixora%2Fvilla-ixora-gallery-15.avif?alt=media&token=fd9b4bc1-f992-44b5-86c0-85594a126dc6",
-          "alt": "",
+          "alt": "Well-appointed bathroom vanity with natural stone finishes",
           "title": "",
           "fileName": "",
           "width": null,
@@ -25988,7 +25951,7 @@
         },
         {
           "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-ixora%2Fvilla-ixora-gallery-16.avif?alt=media&token=9024156f-7170-4ba6-917b-087866227355",
-          "alt": "",
+          "alt": "Cozy bedroom with tropical floral bedding and natural light",
           "title": "",
           "fileName": "",
           "width": null,
@@ -26000,7 +25963,7 @@
         },
         {
           "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-ixora%2Fvilla-ixora-gallery-17.avif?alt=media&token=73189469-ae76-4552-9f52-5b598468e8e3",
-          "alt": "",
+          "alt": "Charming bedroom suite with large windows and lush outdoor views",
           "title": "",
           "fileName": "",
           "width": null,
@@ -26012,7 +25975,7 @@
         },
         {
           "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-ixora%2Fvilla-ixora-gallery-18.avif?alt=media&token=384567d2-7408-42a7-9dad-ac4846fb61e3",
-          "alt": "",
+          "alt": "Outdoor patio dining table surrounded by tropical greenery",
           "title": "",
           "fileName": "",
           "width": null,
@@ -26024,7 +25987,7 @@
         },
         {
           "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-ixora%2Fvilla-ixora-gallery-19.avif?alt=media&token=0b0ca70b-f4dd-4cd8-9706-262859597ab2",
-          "alt": "",
+          "alt": "Private poolside deck overlooking the lush Caribbean landscape",
           "title": "",
           "fileName": "",
           "width": null,
@@ -26036,7 +25999,7 @@
         },
         {
           "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-ixora%2Fvilla-ixora-gallery-20.avif?alt=media&token=bc84d9fd-c9a9-4cb8-8285-e3a5ed2b1aff",
-          "alt": "",
+          "alt": "Relaxing lounge chairs by the tropical villa pool",
           "title": "",
           "fileName": "",
           "width": null,
@@ -26048,7 +26011,7 @@
         },
         {
           "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-ixora%2Fvilla-ixora-gallery-21.avif?alt=media&token=a1130812-f75c-4d67-b323-0976548d8b3a",
-          "alt": "",
+          "alt": "Stunning pool and ocean view from the terrace",
           "title": "",
           "fileName": "",
           "width": null,
@@ -26060,7 +26023,7 @@
         },
         {
           "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-ixora%2Fvilla-ixora-gallery-22.avif?alt=media&token=2ab74b14-8225-46d4-843d-f492a4abc19f",
-          "alt": "",
+          "alt": "Illuminated pool deck and outdoor lighting at dusk",
           "title": "",
           "fileName": "",
           "width": null,
@@ -26072,7 +26035,7 @@
         },
         {
           "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-ixora%2Fvilla-ixora-gallery-23.avif?alt=media&token=f95defee-6369-4b92-9a0b-be9aebe912ab",
-          "alt": "",
+          "alt": "Illuminated pool deck and outdoor lighting at dusk",
           "title": "",
           "fileName": "",
           "width": null,
@@ -26084,7 +26047,7 @@
         },
         {
           "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-ixora%2Fvilla-ixora-gallery-24.avif?alt=media&token=72fc532a-c124-471d-94be-35b696c1fd0c",
-          "alt": "",
+          "alt": "Aerial view of Villa Ixora showing its pavilions and pool nestled in lush foliage",
           "title": "",
           "fileName": "",
           "width": null,
@@ -26238,7 +26201,7 @@
       },
       "heroImage": {
         "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-kia-orana%2Fvilla-kia-orana-hero.jpg?alt=media&token=79100dea-23fe-4849-82c2-88b295c368ea",
-        "alt": "",
+        "alt": "Covered balcony and outdoor dining space overlooking lush hills and the ocean during sunset at Villa Kia Orana",
         "title": "Villa Kia Orana",
         "fileName": "",
         "width": null,
@@ -26251,8 +26214,8 @@
       "gallery": [
         {
           "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-kia-orana%2Fvilla-kia-orana-gallery-01.jpg?alt=media&token=e8930258-ceb9-497e-aa73-d1772d12c49b",
-          "alt": "4d8ebc43-d1f1-4db7-826f-d846e5245e36.jpg",
-          "title": "4d8ebc43-d1f1-4db7-826f-d846e5245e36.jpg",
+          "alt": "Scenic view of a swimming pool and outdoor lounge area overlooking the ocean at sunset",
+          "title": "",
           "fileName": "",
           "width": null,
           "height": null,
@@ -26263,8 +26226,8 @@
         },
         {
           "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-kia-orana%2Fvilla-kia-orana-hero.jpg?alt=media&token=79100dea-23fe-4849-82c2-88b295c368ea",
-          "alt": "ed2ad916-3997-454c-8e04-dbeddefbf677.jpg",
-          "title": "ed2ad916-3997-454c-8e04-dbeddefbf677.jpg",
+          "alt": "Covered balcony and outdoor dining space overlooking lush hills and the ocean during sunset",
+          "title": "",
           "fileName": "",
           "width": null,
           "height": null,
@@ -26275,8 +26238,8 @@
         },
         {
           "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-kia-orana%2Fvilla-kia-orana-gallery-03.jpg?alt=media&token=f2d39d3f-058d-4bba-9813-161de6d99c97",
-          "alt": "ff30da1a-ea12-49ae-9d9e-b6f36459fe85.jpg",
-          "title": "ff30da1a-ea12-49ae-9d9e-b6f36459fe85.jpg",
+          "alt": "High-angle view of the pool deck and villa architecture surrounded by lush green hillside",
+          "title": "",
           "fileName": "",
           "width": null,
           "height": null,
@@ -26287,8 +26250,8 @@
         },
         {
           "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-kia-orana%2Fvilla-kia-orana-gallery-04.jpg?alt=media&token=4ca971e9-4b83-4434-b711-2f4df5c490c9",
-          "alt": "03cf6b98-6060-4f6f-97b3-a5ae8c69d407.jpg",
-          "title": "03cf6b98-6060-4f6f-97b3-a5ae8c69d407.jpg",
+          "alt": "Covered wooden veranda furnished with comfortable seating and ocean views",
+          "title": "",
           "fileName": "",
           "width": null,
           "height": null,
@@ -26299,8 +26262,8 @@
         },
         {
           "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-kia-orana%2Fvilla-kia-orana-gallery-05.jpg?alt=media&token=f5f643c9-dea8-4a63-a175-9342e5e08b0e",
-          "alt": "c6d654ed-ccd0-46dd-a4bb-6fc4795921ec.jpg",
-          "title": "c6d654ed-ccd0-46dd-a4bb-6fc4795921ec.jpg",
+          "alt": "Spacious outdoor seating area on the covered patio overlooking the tropical hillside and sea",
+          "title": "",
           "fileName": "",
           "width": null,
           "height": null,
@@ -26311,8 +26274,8 @@
         },
         {
           "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-kia-orana%2Fvilla-kia-orana-gallery-06.webp?alt=media&token=65a184f2-d758-46b4-938a-a3421185265a",
-          "alt": "Outdoor Kitchen.webp",
-          "title": "Outdoor Kitchen.webp",
+          "alt": "Professional outdoor kitchen equipped with stainless steel appliances and counter seating",
+          "title": "",
           "fileName": "",
           "width": null,
           "height": null,
@@ -26323,8 +26286,8 @@
         },
         {
           "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-kia-orana%2Fvilla-kia-orana-gallery-07.jpg?alt=media&token=8c1780a9-313d-4171-801b-412618b2369f",
-          "alt": "c513e309-bc5e-4e2c-8111-3ab31a1cca5c.jpg",
-          "title": "c513e309-bc5e-4e2c-8111-3ab31a1cca5c.jpg",
+          "alt": "Covered outdoor patio with dining table and chairs overlooking the lush hillside",
+          "title": "",
           "fileName": "",
           "width": null,
           "height": null,
@@ -26335,8 +26298,8 @@
         },
         {
           "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-kia-orana%2Fvilla-kia-orana-gallery-08.webp?alt=media&token=599a4dcd-6518-4d10-9dcb-4d946a918c03",
-          "alt": "Indoor Outdoor Greatroom.webp",
-          "title": "Indoor Outdoor Greatroom.webp",
+          "alt": "Bright open-plan living room with comfortable seating, wooden beam ceilings, and large sliding glass doors",
+          "title": "",
           "fileName": "",
           "width": null,
           "height": null,
@@ -26347,8 +26310,8 @@
         },
         {
           "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-kia-orana%2Fvilla-kia-orana-gallery-09.webp?alt=media&token=7077cd50-ae76-45d0-be38-95fae6382286",
-          "alt": "kitchen with ocean view.webp",
-          "title": "kitchen with ocean view.webp",
+          "alt": "Spacious kitchen area featuring a large center island and modern appliances under a vaulted wooden ceiling",
+          "title": "",
           "fileName": "",
           "width": null,
           "height": null,
@@ -26359,8 +26322,8 @@
         },
         {
           "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-kia-orana%2Fvilla-kia-orana-gallery-10.jpg?alt=media&token=9e0987c8-0c44-4239-a081-7c9c38ab5eac",
-          "alt": "38ddc6db-c691-44fb-9df5-38b57479ee7e.jpg",
-          "title": "38ddc6db-c691-44fb-9df5-38b57479ee7e.jpg",
+          "alt": "Fully equipped kitchen with wooden cabinetry, large island, and modern stainless steel appliances",
+          "title": "",
           "fileName": "",
           "width": null,
           "height": null,
@@ -26371,8 +26334,8 @@
         },
         {
           "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-kia-orana%2Fvilla-kia-orana-gallery-11.jpg?alt=media&token=490abd07-ef1b-46ee-9da6-4c8cd5430702",
-          "alt": "e006aed1-0d84-457c-8137-d88633e968d8.jpg",
-          "title": "e006aed1-0d84-457c-8137-d88633e968d8.jpg",
+          "alt": "Kitchen island with modern pendant lighting and bar seating overlooking the open-plan interior",
+          "title": "",
           "fileName": "",
           "width": null,
           "height": null,
@@ -26383,8 +26346,8 @@
         },
         {
           "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-kia-orana%2Fvilla-kia-orana-gallery-12.jpg?alt=media&token=988494b9-bb5e-430e-b0ae-54cd6aecd2f3",
-          "alt": "b3ce70df-6157-4aef-bca5-3a1951823627.jpg",
-          "title": "b3ce70df-6157-4aef-bca5-3a1951823627.jpg",
+          "alt": "Gourmet kitchen featuring high-end appliances, wooden ceiling beams, and warm interior lighting",
+          "title": "",
           "fileName": "",
           "width": null,
           "height": null,
@@ -26395,8 +26358,8 @@
         },
         {
           "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-kia-orana%2Fvilla-kia-orana-gallery-13.webp?alt=media&token=2a9f3a49-ab65-4e3a-a484-16d8e616a003",
-          "alt": "Bedroom #3 sea view.webp",
-          "title": "Bedroom #3 sea view.webp",
+          "alt": "Cozy bedroom with white bedding, wooden vaulted ceiling, and sliding glass doors opening to natural light",
+          "title": "",
           "fileName": "",
           "width": null,
           "height": null,
@@ -26407,8 +26370,8 @@
         },
         {
           "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-kia-orana%2Fvilla-kia-orana-gallery-14.jpg?alt=media&token=f3641b55-7739-4cdb-9415-7fb75cfec880",
-          "alt": "cfd34f8b-9bc6-4c59-99a1-75d929745ed7.jpg",
-          "title": "cfd34f8b-9bc6-4c59-99a1-75d929745ed7.jpg",
+          "alt": "Modern en-suite bathroom featuring a tiled vanity mirror, double sinks, and glass shower enclosure",
+          "title": "",
           "fileName": "",
           "width": null,
           "height": null,
@@ -26419,8 +26382,8 @@
         },
         {
           "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-kia-orana%2Fvilla-kia-orana-gallery-15.jpg?alt=media&token=5847e1bf-0964-483b-b79e-b1f1e88db816",
-          "alt": "ee6b8e2b-64f7-44d9-a82b-78b656057b33.jpg",
-          "title": "ee6b8e2b-64f7-44d9-a82b-78b656057b33.jpg",
+          "alt": "En-suite bathroom vanity with wooden cabinetry, illuminated mirror, and contemporary fixtures",
+          "title": "",
           "fileName": "",
           "width": null,
           "height": null,
@@ -26431,8 +26394,8 @@
         },
         {
           "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-kia-orana%2Fvilla-kia-orana-gallery-16.jpg?alt=media&token=3e208c37-b14c-40df-92d4-7412c6f1beed",
-          "alt": "adddf0f6-7b37-43d8-96c7-9eaee5e05ebb.jpg",
-          "title": "adddf0f6-7b37-43d8-96c7-9eaee5e05ebb.jpg",
+          "alt": "Bedroom interior showing a comfortable bed, window with natural light, and dresser with television",
+          "title": "",
           "fileName": "",
           "width": null,
           "height": null,
@@ -26443,8 +26406,8 @@
         },
         {
           "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-kia-orana%2Fvilla-kia-orana-gallery-17.webp?alt=media&token=3e4c8af1-5f78-4a22-847c-ea39ad4e963f",
-          "alt": "Bathroom 5.webp",
-          "title": "Bathroom 5.webp",
+          "alt": "Luxury bathroom featuring a freestanding stone bathtub and large window with tropical views",
+          "title": "",
           "fileName": "",
           "width": null,
           "height": null,
@@ -26455,8 +26418,8 @@
         },
         {
           "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-kia-orana%2Fvilla-kia-orana-gallery-18.webp?alt=media&token=e8cf758c-f959-4532-a8bf-7fbef2fdb27d",
-          "alt": "Gameroom pool table.webp",
-          "title": "Gameroom pool table.webp",
+          "alt": "Game room featuring a pool table and stylish tropical wallpaper",
+          "title": "",
           "fileName": "",
           "width": null,
           "height": null,
@@ -26467,8 +26430,8 @@
         },
         {
           "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-kia-orana%2Fvilla-kia-orana-gallery-19.webp?alt=media&token=13b34669-8a5e-4dab-92ee-054d9bdb93be",
-          "alt": "Pool table to pool deck.webp",
-          "title": "Pool table to pool deck.webp",
+          "alt": "Game room corner featuring a billiard table and entertainment area with stylish decor",
+          "title": "",
           "fileName": "",
           "width": null,
           "height": null,
@@ -26479,8 +26442,8 @@
         },
         {
           "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-kia-orana%2Fvilla-kia-orana-gallery-21.jpg?alt=media&token=cedce6df-fd33-4e6b-8601-5010e3e98d71",
-          "alt": "3d906848-0fb3-4484-80e0-e698aa737eea.jpg",
-          "title": "3d906848-0fb3-4484-80e0-e698aa737eea.jpg",
+          "alt": "Outdoor stone pathway surrounded by lush tropical landscaping and pathway lighting",
+          "title": "",
           "fileName": "",
           "width": null,
           "height": null,
@@ -26491,8 +26454,8 @@
         },
         {
           "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-kia-orana%2Fvilla-kia-orana-gallery-22.jpg?alt=media&token=bb2a1235-9897-466b-a221-3eafd3919373",
-          "alt": "33362ae6-815b-41e6-9a62-35aca08861fd.jpg",
-          "title": "33362ae6-815b-41e6-9a62-35aca08861fd.jpg",
+          "alt": "Scenic stone walkway illuminated at night amidst lush tropical plants and foliage",
+          "title": "",
           "fileName": "",
           "width": null,
           "height": null,
@@ -26503,8 +26466,8 @@
         },
         {
           "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-kia-orana%2Fvilla-kia-orana-gallery-23.jpg?alt=media&token=4b4ab214-426d-415a-8ded-1d85b8d23b86",
-          "alt": "de74111f-46f9-4e74-bbda-ca2362256a6b.jpg",
-          "title": "de74111f-46f9-4e74-bbda-ca2362256a6b.jpg",
+          "alt": "Outdoor stone patio illuminated at night with warm lighting and lush tropical surroundings",
+          "title": "",
           "fileName": "",
           "width": null,
           "height": null,
@@ -26515,8 +26478,8 @@
         },
         {
           "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-kia-orana%2Fvilla-kia-orana-gallery-24.jpg?alt=media&token=cdea45e0-0507-4bc0-89dc-4adaa452be60",
-          "alt": "20660eda-1b96-48bb-8086-5b7161dcd3d9.jpg",
-          "title": "20660eda-1b96-48bb-8086-5b7161dcd3d9.jpg",
+          "alt": "Scenic view of crystal-clear turquoise ocean water meeting a bright white sandy beach",
+          "title": "",
           "fileName": "",
           "width": null,
           "height": null,
@@ -26543,432 +26506,6 @@
         "Game room with A/C",
         "Outdoor kitchen",
         "Location: Cruz Bay"
-      ]
-    },
-    {
-      "id": "villa-madeira",
-      "slug": "villa-madeira",
-      "path": "/rental-properties/villa-madeira",
-      "name": "Villa Madeira",
-      "active": true,
-      "templateVariant": "fully-sectioned",
-      "price": "",
-      "bedrooms": 3,
-      "rentFewerRooms": false,
-      "alternateBedroomCounts": [],
-      "bathrooms": 3.5,
-      "maxGuests": 6,
-      "shortDescription": "Max 6 Guests\n3 Bedrooms\n3.5 Baths\nPool\nHot Tub\nInternet\nBackup Power\nA/C (Whole House)\nLocation: Chocolate Hole",
-      "location": "Chocolate Hole",
-      "calendarUrl": "",
-      "hasStructuredDescriptionSections": true,
-      "enabledDescriptionSections": [
-        "policyHtml",
-        "bookingHtml",
-        "ratesHtml"
-      ],
-      "descriptionHtml": "<p>Villa Madeira sits on 3/4 of an acre above sea level and is very conveniently located less than a ten minutes to Cruz Bay. Expansive ocean views of the south, west and to the north. Overlooking Hart Bay, Chocolate Hole, Great Cruz Bay and Cruz Bay as well as views of St. Thomas and our fabulous sunsets.</p>\n<p><br>Each of the three bedroom suites offer covered patios and capture the expansive water views of St. Thomas and the West Shore of St. John. The two story pods connected by breezeways surround the terracotta tiled patio that offers a swimming pool, four-person hot tub, wet bar and gas grill. The kitchen, great room, dining room and half bath are tiled throughout and offer both indoor and outdoor dining options. The gourmet kitchen includes cherry cabinets, granite countertops and stainless steel appliances.<br></p>",
-      "ratesHtml": "<p>Villa Madeira Weekly Rates</p>\n<p>Winter<br>January 3 - April 17<br>(7 night minimum)<br>1-4 Guests/2 Suites $6,475<br>5-6 Guests/3 Suites $7,175</p>\n\n\n\n\n<p>Summer<br>April 18 - December 11<br>(7 night minimum)<br>1-2 Guests/1 Suite $4,500<br>3-4 Guests/2 Suites $4,900<br>5-6 Guests/3 Suites $5,400</p>\n\n\n\n\n\n<p>Holiday Rates<br>(7 night minimum)<br>Thanksgiving<br>November 22-29<br>1 - 6 Guests/3 Suites $5,400<br>Winter Holiday<br>December 13 - January 2<br>1 - 6 Guests/3 Suites $9,450<br>Presidents' Week<br>February 14-21<br>1-6 Guests/3 Suites $7,850<br>+12.5% USVI Hotel Tax<br>+4.5% Service Fee<br>+$1000 Refundable Security Deposit</p>\n\n\n\n\n\n\n\n\n\n\n\n\n\n<p>Bookings are Saturday to Saturday</p>\n<p>Note: Until confirmed, rates are subject to change without notice.</p>",
-      "ratesTableHtml": "",
-      "bookingHtml": "<p>Booking Contact:<br>Kathy McLaughlin<br>Island Getaways Inc<br>PO Box 1504<br>St John, VI 00831<br><a href=\"mailto:kathy@islandgetawaysinc.com\">kathy@islandgetawaysinc.com</a> Email us for Availability and Holiday Rates<br>or Call Us<br><a href=\"tel:3406937676\">340-693-</a>7676 Office/Reservations<br><a href=\"tel:8886937676\">888-693-</a>7676 toll-free<br><a href=\"tel:3406938923\">340-693-8923</a> Fax</p>",
-      "policyHtml": "<p>Rental and Cancellation Policy</p>\n<p>Rates are based on double occupancy, un-rented bedrooms will remain locked &amp; unoccupied during your stay.</p>\n<p>Children are welcome.</p>\n<p>Check in 3:00pm - Check out 9:00am, if guests are arriving the day of your departure, and 10:00am, otherwise.</p>\n<p>50% deposit is required at the time of booking/balance due 60 days prior to arrival.</p>\n<p>Reservations within 60 days of arrival require 100% Booking Fees paid.</p>\n<p>Payments accepted: Check or Bank Wire.</p>\n<p>20% Cancellation Fee.</p>\n<p>No refunds, unless exact dates are re-rented.</p>\n<p>Trip Cancellation Insurance is highly recommended year-round.</p>",
-      "amenityGroups": [
-        {
-          "title": "Amenities",
-          "items": [
-            "Gourmet Kitchen",
-            "Triple Filtration Water System",
-            "Formal Dining and Living Room areas",
-            "Three Primary Suites all with Queen Beds",
-            "Three and one half baths",
-            "Great Room with Air Conditioning, Three Suites with Air Conditioning",
-            "Blackbeard Suite includes flat screen tv w/ Expanded Digital Cable &amp; DVD player",
-            "Anne Bonny Suite includes flat screen tv w/ Expanded Digital Cable &amp; DVD player",
-            "Calico Jack Suite includes flat screen tv w/ Expanded Digital Cable &amp; DVD player",
-            "Great Room includes Sony 32″ LCD TV with Expanded Digital Cable, DVD Players",
-            "Surround Digital Theatre System with Surround Sound including 5 disc CD and Tape Players",
-            "Wireless DSL",
-            "I Pod Docking Station Access",
-            "Selection of Books &amp; DVD’s",
-            "Linens &amp; Bath Towels",
-            "Iron/Ironing board",
-            "Hair dryers in each bathroom",
-            "Swimming Pool w/ stairs &amp; bench seating 18′ X 12′ – depth 3-5 ft",
-            "Sundance Deluxe four person Jacuzzi",
-            "Washer &amp; Dryer",
-            "Weber Gas Barbecue Grill",
-            "Beach Chairs, Towels, Coolers &amp; Bag",
-            "Binoculars",
-            "Telescope",
-            "Safes in all bedrooms for your valuables",
-            "40kw automatic generator",
-            "Welcome snack basket upon arrival"
-          ]
-        }
-      ],
-      "amenitiesHtml": "<h4>Amenities</h4>\n<ul><li>Gourmet Kitchen</li><li>Triple Filtration Water System</li><li>Formal Dining and Living Room areas</li><li>Three Primary Suites all with Queen Beds</li><li>Three and one half baths</li><li>Great Room with Air Conditioning, Three Suites with Air Conditioning</li><li>Blackbeard Suite includes flat screen tv w/ Expanded Digital Cable &amp; DVD player</li><li>Anne Bonny Suite includes flat screen tv w/ Expanded Digital Cable &amp; DVD player</li><li>Calico Jack Suite includes flat screen tv w/ Expanded Digital Cable &amp; DVD player</li><li>Great Room includes Sony 32″ LCD TV with Expanded Digital Cable, DVD Players</li><li>Surround Digital Theatre System with Surround Sound including 5 disc CD and Tape Players</li><li>Wireless DSL</li><li>I Pod Docking Station Access</li><li>Selection of Books &amp; DVD’s</li><li>Linens &amp; Bath Towels</li><li>Iron/Ironing board</li><li>Hair dryers in each bathroom</li><li>Swimming Pool w/ stairs &amp; bench seating 18′ X 12′ – depth 3-5 ft</li><li>Sundance Deluxe four person Jacuzzi</li><li>Washer &amp; Dryer</li><li>Weber Gas Barbecue Grill</li><li>Beach Chairs, Towels, Coolers &amp; Bag</li><li>Binoculars</li><li>Telescope</li><li>Safes in all bedrooms for your valuables</li><li>40kw automatic generator</li><li>Welcome snack basket upon arrival</li></ul>",
-      "reviewsHtml": "",
-      "reviewEntries": [],
-      "booking": {
-        "contactName": "",
-        "email": "kathy@islandgetawaysinc.com",
-        "phone": "3406937676",
-        "note": ""
-      },
-      "heroImage": {
-        "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-madeira%2Fvilla-madeira-hero.avif?alt=media&token=ee27ce00-1d7d-42e8-a4e5-4734493df89c",
-        "alt": "",
-        "title": "Villa Madeira",
-        "fileName": "",
-        "width": null,
-        "height": null,
-        "originalFileName": "",
-        "originalWidth": null,
-        "originalHeight": null,
-        "storagePath": ""
-      },
-      "gallery": [
-        {
-          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-madeira%2Fvilla-madeira-gallery-01.avif?alt=media&token=fbb54864-1d63-4fdd-a906-f219ae3860d3",
-          "alt": "",
-          "title": "",
-          "fileName": "",
-          "width": null,
-          "height": null,
-          "originalFileName": "",
-          "originalWidth": null,
-          "originalHeight": null,
-          "storagePath": ""
-        },
-        {
-          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-madeira%2Fvilla-madeira-gallery-02.avif?alt=media&token=a8d16820-6f45-4b17-bfbf-0e45e9521c81",
-          "alt": "",
-          "title": "",
-          "fileName": "",
-          "width": null,
-          "height": null,
-          "originalFileName": "",
-          "originalWidth": null,
-          "originalHeight": null,
-          "storagePath": ""
-        },
-        {
-          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-madeira%2Fvilla-madeira-gallery-03.avif?alt=media&token=a45f9bdb-2b01-43a4-8d8c-0b6b7e774371",
-          "alt": "",
-          "title": "",
-          "fileName": "",
-          "width": null,
-          "height": null,
-          "originalFileName": "",
-          "originalWidth": null,
-          "originalHeight": null,
-          "storagePath": ""
-        },
-        {
-          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-madeira%2Fvilla-madeira-gallery-04.avif?alt=media&token=e773fd6a-231a-4481-b60e-7745a1dd728d",
-          "alt": "",
-          "title": "",
-          "fileName": "",
-          "width": null,
-          "height": null,
-          "originalFileName": "",
-          "originalWidth": null,
-          "originalHeight": null,
-          "storagePath": ""
-        },
-        {
-          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-madeira%2Fvilla-madeira-gallery-05.avif?alt=media&token=47ba3968-f8b5-42ec-b14f-bc3bc031e5a8",
-          "alt": "",
-          "title": "",
-          "fileName": "",
-          "width": null,
-          "height": null,
-          "originalFileName": "",
-          "originalWidth": null,
-          "originalHeight": null,
-          "storagePath": ""
-        },
-        {
-          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-madeira%2Fvilla-madeira-gallery-06.avif?alt=media&token=54c84900-9a23-451a-84e0-43027c1dcb22",
-          "alt": "",
-          "title": "",
-          "fileName": "",
-          "width": null,
-          "height": null,
-          "originalFileName": "",
-          "originalWidth": null,
-          "originalHeight": null,
-          "storagePath": ""
-        },
-        {
-          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-madeira%2Fvilla-madeira-gallery-07.avif?alt=media&token=b23ece53-21c6-46fa-8801-9f1a8229dae8",
-          "alt": "",
-          "title": "",
-          "fileName": "",
-          "width": null,
-          "height": null,
-          "originalFileName": "",
-          "originalWidth": null,
-          "originalHeight": null,
-          "storagePath": ""
-        },
-        {
-          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-madeira%2Fvilla-madeira-gallery-08.avif?alt=media&token=cbcdefbc-5d5f-4945-8f9e-6b3f76bef231",
-          "alt": "",
-          "title": "",
-          "fileName": "",
-          "width": null,
-          "height": null,
-          "originalFileName": "",
-          "originalWidth": null,
-          "originalHeight": null,
-          "storagePath": ""
-        },
-        {
-          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-madeira%2Fvilla-madeira-gallery-09.avif?alt=media&token=925e40c8-ed5c-4e1e-a08c-19eca5e72664",
-          "alt": "",
-          "title": "",
-          "fileName": "",
-          "width": null,
-          "height": null,
-          "originalFileName": "",
-          "originalWidth": null,
-          "originalHeight": null,
-          "storagePath": ""
-        },
-        {
-          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-madeira%2Fvilla-madeira-gallery-10.avif?alt=media&token=8cd93983-3a86-4f55-b1e2-259439477c40",
-          "alt": "",
-          "title": "",
-          "fileName": "",
-          "width": null,
-          "height": null,
-          "originalFileName": "",
-          "originalWidth": null,
-          "originalHeight": null,
-          "storagePath": ""
-        },
-        {
-          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-madeira%2Fvilla-madeira-gallery-11.avif?alt=media&token=89a72558-8edf-4a9d-8470-6fa1812bf75d",
-          "alt": "",
-          "title": "",
-          "fileName": "",
-          "width": null,
-          "height": null,
-          "originalFileName": "",
-          "originalWidth": null,
-          "originalHeight": null,
-          "storagePath": ""
-        },
-        {
-          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-madeira%2Fvilla-madeira-gallery-12.avif?alt=media&token=8f91af8d-20bc-4631-9e4c-4e032ffe0b13",
-          "alt": "",
-          "title": "",
-          "fileName": "",
-          "width": null,
-          "height": null,
-          "originalFileName": "",
-          "originalWidth": null,
-          "originalHeight": null,
-          "storagePath": ""
-        },
-        {
-          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-madeira%2Fvilla-madeira-hero.avif?alt=media&token=ee27ce00-1d7d-42e8-a4e5-4734493df89c",
-          "alt": "",
-          "title": "",
-          "fileName": "",
-          "width": null,
-          "height": null,
-          "originalFileName": "",
-          "originalWidth": null,
-          "originalHeight": null,
-          "storagePath": ""
-        },
-        {
-          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-madeira%2Fvilla-madeira-gallery-14.avif?alt=media&token=a2665719-5398-4c57-a272-bc7948444798",
-          "alt": "",
-          "title": "",
-          "fileName": "",
-          "width": null,
-          "height": null,
-          "originalFileName": "",
-          "originalWidth": null,
-          "originalHeight": null,
-          "storagePath": ""
-        },
-        {
-          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-madeira%2Fvilla-madeira-gallery-15.avif?alt=media&token=4b2b4aea-270b-407e-b29b-3c9583b697ee",
-          "alt": "",
-          "title": "",
-          "fileName": "",
-          "width": null,
-          "height": null,
-          "originalFileName": "",
-          "originalWidth": null,
-          "originalHeight": null,
-          "storagePath": ""
-        },
-        {
-          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-madeira%2Fvilla-madeira-gallery-16.avif?alt=media&token=a49b6192-ad08-4535-bd46-7741d29a70d5",
-          "alt": "",
-          "title": "",
-          "fileName": "",
-          "width": null,
-          "height": null,
-          "originalFileName": "",
-          "originalWidth": null,
-          "originalHeight": null,
-          "storagePath": ""
-        },
-        {
-          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-madeira%2Fvilla-madeira-gallery-17.avif?alt=media&token=d75a3f42-8bad-49df-995d-1a75c1d631ca",
-          "alt": "",
-          "title": "",
-          "fileName": "",
-          "width": null,
-          "height": null,
-          "originalFileName": "",
-          "originalWidth": null,
-          "originalHeight": null,
-          "storagePath": ""
-        },
-        {
-          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-madeira%2Fvilla-madeira-gallery-18.avif?alt=media&token=6380cfaf-e9e0-43bc-9550-060923a84edb",
-          "alt": "",
-          "title": "",
-          "fileName": "",
-          "width": null,
-          "height": null,
-          "originalFileName": "",
-          "originalWidth": null,
-          "originalHeight": null,
-          "storagePath": ""
-        },
-        {
-          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-madeira%2Fvilla-madeira-gallery-19.avif?alt=media&token=a83ef991-4e05-47a0-b4ed-615649295e32",
-          "alt": "",
-          "title": "",
-          "fileName": "",
-          "width": null,
-          "height": null,
-          "originalFileName": "",
-          "originalWidth": null,
-          "originalHeight": null,
-          "storagePath": ""
-        },
-        {
-          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-madeira%2Fvilla-madeira-gallery-20.avif?alt=media&token=60fca479-ce79-4490-a9b1-60344424b30c",
-          "alt": "",
-          "title": "",
-          "fileName": "",
-          "width": null,
-          "height": null,
-          "originalFileName": "",
-          "originalWidth": null,
-          "originalHeight": null,
-          "storagePath": ""
-        },
-        {
-          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-madeira%2Fvilla-madeira-gallery-21.avif?alt=media&token=4c5fd15c-ff09-42e1-9ce4-5611216db135",
-          "alt": "",
-          "title": "",
-          "fileName": "",
-          "width": null,
-          "height": null,
-          "originalFileName": "",
-          "originalWidth": null,
-          "originalHeight": null,
-          "storagePath": ""
-        },
-        {
-          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-madeira%2Fvilla-madeira-gallery-22.avif?alt=media&token=a838c384-cbf8-4678-9f96-5babfe0141fb",
-          "alt": "",
-          "title": "",
-          "fileName": "",
-          "width": null,
-          "height": null,
-          "originalFileName": "",
-          "originalWidth": null,
-          "originalHeight": null,
-          "storagePath": ""
-        },
-        {
-          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-madeira%2Fvilla-madeira-gallery-23.avif?alt=media&token=b50403e1-a672-4f9f-a83f-278b60eb2695",
-          "alt": "",
-          "title": "",
-          "fileName": "",
-          "width": null,
-          "height": null,
-          "originalFileName": "",
-          "originalWidth": null,
-          "originalHeight": null,
-          "storagePath": ""
-        },
-        {
-          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-madeira%2Fvilla-madeira-gallery-24.avif?alt=media&token=818a680d-0739-4a7f-b8d5-637d594cc973",
-          "alt": "",
-          "title": "",
-          "fileName": "",
-          "width": null,
-          "height": null,
-          "originalFileName": "",
-          "originalWidth": null,
-          "originalHeight": null,
-          "storagePath": ""
-        },
-        {
-          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-madeira%2Fvilla-madeira-gallery-25.avif?alt=media&token=dec0a31e-9201-45fb-88ca-b4fdd040d65d",
-          "alt": "",
-          "title": "",
-          "fileName": "",
-          "width": null,
-          "height": null,
-          "originalFileName": "",
-          "originalWidth": null,
-          "originalHeight": null,
-          "storagePath": ""
-        },
-        {
-          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-madeira%2Fvilla-madeira-gallery-26.avif?alt=media&token=0be16bc8-4a40-4cbb-bc19-79c73ec1e719",
-          "alt": "",
-          "title": "",
-          "fileName": "",
-          "width": null,
-          "height": null,
-          "originalFileName": "",
-          "originalWidth": null,
-          "originalHeight": null,
-          "storagePath": ""
-        },
-        {
-          "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-madeira%2Fvilla-madeira-gallery-27.avif?alt=media&token=e8590c43-cf92-4195-b0ef-3477a9e5b161",
-          "alt": "",
-          "title": "",
-          "fileName": "",
-          "width": null,
-          "height": null,
-          "originalFileName": "",
-          "originalWidth": null,
-          "originalHeight": null,
-          "storagePath": ""
-        }
-      ],
-      "externalLinks": [],
-      "pageTitle": "Villa Madeira | St. John Vacation Rental | St. John House Rentals",
-      "availableBedroomCounts": [
-        3
-      ],
-      "bedroomLabel": "3 Bedrooms",
-      "facts": [
-        "Max 6 Guests",
-        "3 Bedrooms",
-        "3.5 Baths",
-        "Pool",
-        "Hot Tub",
-        "Internet",
-        "Backup Power",
-        "A/C (Whole House)",
-        "Location: Chocolate Hole"
       ]
     },
     {
@@ -27034,7 +26571,7 @@
       },
       "heroImage": {
         "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-madeline%2Fvilla-madeline-hero.png?alt=media&token=12c7d972-8ebc-4ee6-a984-9f51880ee50a",
-        "alt": "",
+        "alt": "Villa Madeline entrance sign surrounded by lush tropical landscaping and stone wall",
         "title": "Villa Madeline",
         "fileName": "",
         "width": null,
@@ -27047,7 +26584,7 @@
       "gallery": [
         {
           "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-madeline%2Fvilla-madeline-gallery-01.png?alt=media&token=92386398-e95a-4401-955a-1a19c4d69360",
-          "alt": "",
+          "alt": "Villa Madeline entrance sign surrounded by lush tropical landscaping and stone wall",
           "title": "",
           "fileName": "",
           "width": null,
@@ -27059,7 +26596,7 @@
         },
         {
           "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-madeline%2Fvilla-madeline-gallery-02.png?alt=media&token=7501208f-858f-43d4-abf4-e9986ecfbd68",
-          "alt": "",
+          "alt": "Exterior view of Villa Madeline showcasing stone architecture, red tile roof, and blue sky",
           "title": "",
           "fileName": "",
           "width": null,
@@ -27071,7 +26608,7 @@
         },
         {
           "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-madeline%2Fvilla-madeline-gallery-03.png?alt=media&token=73c3bde9-3ea5-4d70-81c0-d6b974eb832c",
-          "alt": "",
+          "alt": "Living area with comfortable seating, wooden beam ceilings, and large sliding glass doors",
           "title": "",
           "fileName": "",
           "width": null,
@@ -27083,7 +26620,7 @@
         },
         {
           "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-madeline%2Fvilla-madeline-gallery-04.png?alt=media&token=cbc28be8-2702-4bad-ab0e-4f55f32d8757",
-          "alt": "",
+          "alt": "Balcony view overlooking lush green hills and the blue waters of Coral Bay",
           "title": "",
           "fileName": "",
           "width": null,
@@ -27095,7 +26632,7 @@
         },
         {
           "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-madeline%2Fvilla-madeline-gallery-05.png?alt=media&token=aa77256e-cdb6-401d-87df-90dbdd126f49",
-          "alt": "",
+          "alt": "Open-plan living room and kitchen area with wooden vaulted ceiling and warm lighting",
           "title": "",
           "fileName": "",
           "width": null,
@@ -27107,7 +26644,7 @@
         },
         {
           "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-madeline%2Fvilla-madeline-gallery-06.png?alt=media&token=0ccac9c6-bcc7-47af-a1a5-89c03765fb0a",
-          "alt": "",
+          "alt": "Living room entertainment center with shelving and television next to dining table",
           "title": "",
           "fileName": "",
           "width": null,
@@ -27119,7 +26656,7 @@
         },
         {
           "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-madeline%2Fvilla-madeline-gallery-07.png?alt=media&token=5de7607c-946a-439f-9578-236f473ada73",
-          "alt": "",
+          "alt": "Fully equipped kitchen with wooden cabinetry, granite countertops, and breakfast bar seating",
           "title": "",
           "fileName": "",
           "width": null,
@@ -27131,7 +26668,7 @@
         },
         {
           "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-madeline%2Fvilla-madeline-gallery-08.png?alt=media&token=64766e7e-5e5b-4ddf-9ee9-f5a1bdd20a0c",
-          "alt": "",
+          "alt": "Outdoor shower with stone wall accented with glass block windows and lush tropical foliage",
           "title": "",
           "fileName": "",
           "width": null,
@@ -27143,7 +26680,7 @@
         },
         {
           "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-madeline%2Fvilla-madeline-gallery-09.png?alt=media&token=3572ebfb-eac3-4630-8a1e-1e2070fad2c8",
-          "alt": "",
+          "alt": "Covered wooden balcony and pergola overlooking scenic hills and blue ocean water",
           "title": "",
           "fileName": "",
           "width": null,
@@ -27155,7 +26692,7 @@
         },
         {
           "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-madeline%2Fvilla-madeline-gallery-10.png?alt=media&token=5121d9e3-be44-4e3b-9fcc-a0da21a09b7b",
-          "alt": "",
+          "alt": "Sunny wooden pool deck with lounge chairs, blue lounge cushions, and outdoor seating area",
           "title": "",
           "fileName": "",
           "width": null,
@@ -27167,7 +26704,7 @@
         },
         {
           "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-madeline%2Fvilla-madeline-gallery-11.png?alt=media&token=20e11a9b-208a-4b93-a473-823f5047ef46",
-          "alt": "",
+          "alt": "Outdoor patio and lounge furniture on the pool deck shaded by a white sail canopy",
           "title": "",
           "fileName": "",
           "width": null,
@@ -27179,7 +26716,7 @@
         },
         {
           "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-madeline%2Fvilla-madeline-gallery-12.png?alt=media&token=bc0f7a6c-4087-412d-89ac-963cc24e9c42",
-          "alt": "",
+          "alt": "Poolside seating area with comfortable outdoor sofa set and lounge chairs under a shade sail",
           "title": "",
           "fileName": "",
           "width": null,
@@ -27191,7 +26728,7 @@
         },
         {
           "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-madeline%2Fvilla-madeline-gallery-13.png?alt=media&token=815d0f59-7ecd-4e9e-be4b-370ad2c34373",
-          "alt": "",
+          "alt": "Cozy bedroom with white bedding, decorative teal pillows, and wooden headboard",
           "title": "",
           "fileName": "",
           "width": null,
@@ -27203,7 +26740,7 @@
         },
         {
           "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-madeline%2Fvilla-madeline-gallery-14.png?alt=media&token=b3db6e27-24ee-422d-b3d2-bd71a26d0ccc",
-          "alt": "",
+          "alt": "Bedroom interior featuring wooden walls, window with natural light, and comfortable bed",
           "title": "",
           "fileName": "",
           "width": null,
@@ -27215,7 +26752,7 @@
         },
         {
           "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-madeline%2Fvilla-madeline-gallery-15.png?alt=media&token=a9a11566-7f39-420f-b8e4-754557a7a404",
-          "alt": "",
+          "alt": "En-suite bathroom with glass block shower enclosure and tiled vanity mirror",
           "title": "",
           "fileName": "",
           "width": null,
@@ -27227,7 +26764,7 @@
         },
         {
           "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-madeline%2Fvilla-madeline-gallery-16.png?alt=media&token=2dd0924c-6b0b-4049-b4ca-26f9d139bdd9",
-          "alt": "",
+          "alt": "Bright bedroom featuring white bedding and sheer curtains on the window with natural daylight",
           "title": "",
           "fileName": "",
           "width": null,
@@ -27239,7 +26776,7 @@
         },
         {
           "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-madeline%2Fvilla-madeline-gallery-17.png?alt=media&token=305a8846-687a-4aad-a2b0-f59993b84d95",
-          "alt": "",
+          "alt": "Bedroom with traditional wooden four-poster bed and window view of lush greenery",
           "title": "",
           "fileName": "",
           "width": null,
@@ -27251,7 +26788,7 @@
         },
         {
           "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-madeline%2Fvilla-madeline-gallery-18.png?alt=media&token=e611d370-fbc2-4515-a858-95dcc11600da",
-          "alt": "",
+          "alt": "Spacious bedroom featuring a wooden four-poster bed with blue bedding and adjacent wooden wardrobe",
           "title": "",
           "fileName": "",
           "width": null,
@@ -27263,7 +26800,7 @@
         },
         {
           "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fvilla-madeline%2Fvilla-madeline-gallery-19.png?alt=media&token=5ab7f51d-d3a6-42c1-8b56-9c06799af5eb",
-          "alt": "",
+          "alt": "Bedroom corner showing a window with natural light and a wooden wardrobe next to the bed",
           "title": "",
           "fileName": "",
           "width": null,
@@ -28680,8 +28217,8 @@
         },
         {
           "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fproperties%2Fwindwardside-main-house%2Fwindwardside-main-house-gallery-03.png?alt=media&token=247d73c6-8713-4ced-8048-d10ea6da01e0",
-          "alt": "",
-          "title": "Exterior view of Windwardside Main House in Coral Bay, St. John USVI, showcasing traditional West Indian architecture with a red corrugated metal roof, white stucco walls, and a green lattice porch surrounded by lush tropical gardens.",
+          "alt": "Exterior view of Windwardside Main House in Coral Bay, St. John USVI, showcasing traditional West Indian architecture with a red corrugated metal roof, white stucco walls, and a green lattice porch surrounded by lush tropical gardens.",
+          "title": "",
           "fileName": "",
           "width": null,
           "height": null,

@@ -67,9 +67,18 @@ function humanizeFolderSegment(segment) {
     .replace(/\b\w/g, (character) => character.toUpperCase())
 }
 
+// Keep the general picker isolated even when using a bundled fallback manifest.
+function isLinksOnlyMedia(record) {
+  return ['storagePath', 'folderPath', 'managedUrl', 'path'].some((key) => {
+    let value = String(record?.[key] || '')
+    for (let i = 0; i < 4; i++) { const next = decodeValue(value); if (next === value) break; value = next }
+    return /(?:^|\/)media\/stjohnlinks(?:\/|$|[?#])/i.test(value.replace(/\\/g, '/'))
+  })
+}
+
 function buildMediaLibrary(rawEntries = [], rawFolders = [], { bucket = '', generatedAt = '' } = {}) {
   const entries = rawEntries
-    .filter((entry) => entry?.managedUrl)
+    .filter((entry) => entry?.managedUrl && !isLinksOnlyMedia(entry))
     .map((entry) => {
       const fileName = decodeValue(entry.fileName)
       const ownerKey = decodeValue(entry.ownerKey)
@@ -122,7 +131,7 @@ function buildMediaLibrary(rawEntries = [], rawFolders = [], { bucket = '', gene
     })
   const folderMap = new Map()
   const manualFolderMap = new Map(
-    rawFolders
+    rawFolders.filter((folder) => !isLinksOnlyMedia(folder))
       .map((folder) => {
         const folderPath = String(folder?.path ?? '').trim()
 

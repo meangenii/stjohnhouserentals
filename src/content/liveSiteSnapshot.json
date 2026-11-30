@@ -1,11 +1,11 @@
 {
-  "capturedAt": "2026-08-27T20:24:37.249Z",
-  "snapshotDate": "2026-08-27",
+  "capturedAt": "2026-11-30T17:17:06.600Z",
+  "snapshotDate": "2026-11-30",
   "source": "https://www.stjohnhouserentals.com",
   "routeInventory": {
     "staticRouteCount": 19,
-    "rentalPropertyCount": 71,
-    "charterRouteCount": 5,
+    "rentalPropertyCount": 70,
+    "charterRouteCount": 6,
     "staticPaths": [
       "/",
       "/about-us",
@@ -47,7 +47,6 @@
       "/rental-properties/drake%E2%80%99s-view",
       "/rental-properties/east-end-seascape",
       "/rental-properties/fish-tales",
-      "/rental-properties/great-escape",
       "/rental-properties/halcyon-days",
       "/rental-properties/harbor-lights",
       "/rental-properties/hart-bay-beach-house",
@@ -68,6 +67,7 @@
       "/rental-properties/oceana",
       "/rental-properties/oceanport-villa",
       "/rental-properties/orchid-garden",
+      "/rental-properties/orchid-hill",
       "/rental-properties/palladio%E2%80%99s-view",
       "/rental-properties/palm-ridge",
       "/rental-properties/paradise-carest",
@@ -93,7 +93,6 @@
       "/rental-properties/villa-de-paz",
       "/rental-properties/villa-ixora",
       "/rental-properties/villa-kia-orana",
-      "/rental-properties/villa-madeira",
       "/rental-properties/villa-madeline",
       "/rental-properties/villa-south-palm",
       "/rental-properties/waterklip",
@@ -104,6 +103,7 @@
       "/charter-boat-rentals/boat-bvi",
       "/charter-boat-rentals/flyaway-charters-vi",
       "/charter-boat-rentals/island-roots",
+      "/charter-boat-rentals/mandolin",
       "/charter-boat-rentals/private-luxury-power-catamaran-adventures",
       "/charter-boat-rentals/tacoboatstjohn"
     ],
@@ -388,44 +388,14 @@
       "imageGallery": [],
       "charterListings": [
         {
-          "name": "Boat BVI | St. John Charter Boat | St. John House Rentals",
-          "summary": "The British Virgin Islands has always been and continues to be recognized as a world leader of great places to go sailing. Since it became a major charter sailing destination in the early 70s, you'd think that other cool...",
-          "path": "/charter-boat-rentals/boat-bvi",
-          "href": "https://www.stjohnhouserentals.com/charter-boat-rentals/boat-bvi",
+          "name": "Mandolin | St. John Charter Boat | St. John House Rentals",
+          "summary": "Mandolin a private 36-foot ketch sailing out of Coral Bay, St. John, offering customized half-day, full-day, and sunset charters for up to 6 guests, plus transport to Lime Out VI.",
+          "path": "/charter-boat-rentals/mandolin",
+          "href": "https://www.stjohnhouserentals.com/charter-boat-rentals/mandolin",
           "image": {
-            "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fcharters%2Fboat-bvi%2Fboat-bvi-hero.jpg?alt=media&token=6a80d58a-c965-4776-ab84-41b53a53969a",
-            "alt": "",
-            "title": "Boat BVI.jpg",
-            "width": null,
-            "height": null,
-            "originalWidth": null,
-            "originalHeight": null
-          }
-        },
-        {
-          "name": "FlyAway Charters VI | St. John Charter Boat | St. John House Rentals",
-          "summary": "Every charter at FlyAway Charters is private and customized. We pride ourselves on providing a unique experience bolstered by our extensive local knowledge to provide the perfect experience for you.",
-          "path": "/charter-boat-rentals/flyaway-charters-vi",
-          "href": "https://www.stjohnhouserentals.com/charter-boat-rentals/flyaway-charters-vi",
-          "image": {
-            "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fcharters%2Fflyaway-charters-vi%2Fflyaway-charters-vi-hero.jpg?alt=media&token=69af6352-a492-4ff5-ab58-6496b167735e",
-            "alt": "",
-            "title": "FlyAway Charters VI.jpg",
-            "width": null,
-            "height": null,
-            "originalWidth": null,
-            "originalHeight": null
-          }
-        },
-        {
-          "name": "Island Roots | St. John Charter Boat | St. John House Rentals",
-          "summary": "Let us know of any questions or requests. We are always happy to learn how we can make it your best day on the water.",
-          "path": "/charter-boat-rentals/island-roots",
-          "href": "https://www.stjohnhouserentals.com/charter-boat-rentals/island-roots",
-          "image": {
-            "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fcharters%2Fisland-roots%2Fisland-roots-hero.jpg?alt=media&token=0c59ddb8-1773-41a9-959a-edef9e84dbf5",
-            "alt": "",
-            "title": "Island Roots.jpg",
+            "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fcharters%2Fmandolin%2Fmandolin-a-classic-36ft-ketch-02.avif?alt=media&token=625c9237-dcbf-49db-805e-722be0fa2696",
+            "alt": "Mandolin, a classic 36-foot ketch sailboat captained by USCG Captain Robert Silverman",
+            "title": "Mandolin",
             "width": null,
             "height": null,
             "originalWidth": null,
@@ -434,13 +404,13 @@
         },
         {
           "name": "Salty Viking | St. John Charter Boat | St. John House Rentals",
-          "summary": "Discover the US & British Virgin Islands on Salty Viking- Premier choice for luxury boat charters",
+          "summary": "Discover the US & British Virgin Islands on Salty Viking- Premier choice for luxury boat charters.",
           "path": "/charter-boat-rentals/private-luxury-power-catamaran-adventures",
           "href": "https://www.stjohnhouserentals.com/charter-boat-rentals/private-luxury-power-catamaran-adventures",
           "image": {
             "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fcharters%2Fprivate-luxury-power-catamaran-adventures%2Fprivate-luxury-power-catamaran-adventures-hero.webp?alt=media&token=d269d142-0cac-4ea4-9ae0-1f2166fa10db",
             "alt": "",
-            "title": "rs=w_1280,h_800.webp",
+            "title": "Salty Viking",
             "width": null,
             "height": null,
             "originalWidth": null,
@@ -449,13 +419,58 @@
         },
         {
           "name": "Tacoboatstjohn | St. John Charter Boat | St. John House Rentals",
-          "summary": "If you book the 11:00 time slot, please plan to arrive at 10:15 so chances are better for a spot. Please note that the Lime Out does not accept reservations. Refer to their website before you head out.",
+          "summary": "Daily shuttle to Lime Out.\n\nEnjoy a few hours going out to the famous floating taco bar in Coral Bay.",
           "path": "/charter-boat-rentals/tacoboatstjohn",
           "href": "https://www.stjohnhouserentals.com/charter-boat-rentals/tacoboatstjohn",
           "image": {
             "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fcharters%2Ftacoboatstjohn%2Ftacoboatstjohn-hero.png?alt=media&token=efa28005-8a75-48fd-857a-ef875523ae92",
+            "alt": "Daily shuttle to the Taco Boat in Coral Bay St John",
+            "title": "Tacoboatstjohn",
+            "width": null,
+            "height": null,
+            "originalWidth": null,
+            "originalHeight": null
+          }
+        },
+        {
+          "name": "FlyAway Charters VI | St. John Charter Boat | St. John House Rentals",
+          "summary": "Every charter at FlyAway Charters is private and customized.",
+          "path": "/charter-boat-rentals/flyaway-charters-vi",
+          "href": "https://www.stjohnhouserentals.com/charter-boat-rentals/flyaway-charters-vi",
+          "image": {
+            "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fcharters%2Fflyaway-charters-vi%2Fflyaway-charters-vi-hero.jpg?alt=media&token=69af6352-a492-4ff5-ab58-6496b167735e",
             "alt": "",
-            "title": "Captain-Johnny-Cakes.png",
+            "title": "FlyAway Charters VI",
+            "width": null,
+            "height": null,
+            "originalWidth": null,
+            "originalHeight": null
+          }
+        },
+        {
+          "name": "Island Roots | St. John Charter Boat | St. John House Rentals",
+          "summary": "Island Roots Charters utilize a fleet of Power Catamarans ranging from 20’ to 33’. All our boats operate out of St. John, USVI.",
+          "path": "/charter-boat-rentals/island-roots",
+          "href": "https://www.stjohnhouserentals.com/charter-boat-rentals/island-roots",
+          "image": {
+            "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fcharters%2Fisland-roots%2Fisland-roots-hero.jpg?alt=media&token=0c59ddb8-1773-41a9-959a-edef9e84dbf5",
+            "alt": "",
+            "title": "Island Roots",
+            "width": null,
+            "height": null,
+            "originalWidth": null,
+            "originalHeight": null
+          }
+        },
+        {
+          "name": "Boat BVI | St. John Charter Boat | St. John House Rentals",
+          "summary": "The British Virgin Islands has always been and continues to be recognized as a world leader of great places to go sailing.",
+          "path": "/charter-boat-rentals/boat-bvi",
+          "href": "https://www.stjohnhouserentals.com/charter-boat-rentals/boat-bvi",
+          "image": {
+            "url": "https://firebasestorage.googleapis.com/v0/b/st-john-house-rentals.firebasestorage.app/o/media%2Fcharters%2Fboat-bvi%2Fboat-bvi-hero.jpg?alt=media&token=6a80d58a-c965-4776-ab84-41b53a53969a",
+            "alt": "",
+            "title": "Boat BVI",
             "width": null,
             "height": null,
             "originalWidth": null,

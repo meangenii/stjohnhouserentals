@@ -1,0 +1,1455 @@
+{
+  "scrapedAt": "2026-11-30T16:55:18.518Z",
+  "sourceOrigin": "https://stjohnlinks.com",
+  "sharedCount": 167,
+  "candidateCount": 128,
+  "duplicateCount": 56,
+  "addedCount": 72,
+  "publishedCount": 65,
+  "draftCount": 7,
+  "categories": {
+    "weddings": [
+      {
+        "title": "Blue Glass Photography",
+        "published": true
+      },
+      {
+        "title": "Toes in the Sand",
+        "published": false
+      },
+      {
+        "title": "Crown Images",
+        "published": true
+      },
+      {
+        "title": "Florist for St. John Weddings",
+        "published": false
+      },
+      {
+        "title": "The Island Hook Bracelet",
+        "published": true
+      },
+      {
+        "title": "Rich Greengold Music",
+        "published": false
+      },
+      {
+        "title": "Chateau Margot",
+        "published": true
+      },
+      {
+        "title": "Villa South Palm",
+        "published": true
+      },
+      {
+        "title": "Seagrape Estate",
+        "published": true
+      },
+      {
+        "title": "Paradise Massage",
+        "published": true
+      },
+      {
+        "title": "Mah • Tai • Yum",
+        "published": true
+      },
+      {
+        "title": "Passion Fruit Chefs",
+        "published": true
+      },
+      {
+        "title": "Queen of Tarts",
+        "published": false
+      }
+    ],
+    "scuba-diving": [
+      {
+        "title": "Low Key Watersports",
+        "published": true
+      },
+      {
+        "title": "Patagon Dive Centre",
+        "published": true
+      },
+      {
+        "title": "Cruz Bay Watersports",
+        "published": true
+      }
+    ],
+    "information": [
+      {
+        "title": "REAL ID — U.S. Department of Homeland Security",
+        "published": true
+      },
+      {
+        "title": "Passport and travel information",
+        "published": true
+      },
+      {
+        "title": "Nazareth Evangelical Lutheran Church",
+        "published": true
+      },
+      {
+        "title": "Jehovah’s Witness",
+        "published": true
+      },
+      {
+        "title": "Bahai’s National Spiritual Assembly",
+        "published": true
+      },
+      {
+        "title": "Bethany Moravian Church",
+        "published": true
+      },
+      {
+        "title": "Christian Science Society of St. John",
+        "published": true
+      },
+      {
+        "title": "Cruz Bay Baptist Church",
+        "published": true
+      },
+      {
+        "title": "Cruz Bay Seventh Day Adventist",
+        "published": true
+      },
+      {
+        "title": "Emmaus Moravian Church, Coral Bay",
+        "published": true
+      },
+      {
+        "title": "Our Lady of Mount Carmel Catholic Mission",
+        "published": true
+      },
+      {
+        "title": "St. John Missionary Baptist Church",
+        "published": true
+      },
+      {
+        "title": "St. Ursula’s Anglican Church",
+        "published": true
+      },
+      {
+        "title": "Unitarian Universalist Fellowship",
+        "published": true
+      },
+      {
+        "title": "United Methodist Church",
+        "published": true
+      },
+      {
+        "title": "Merchants Commercial Bank",
+        "published": true
+      },
+      {
+        "title": "Connections St John",
+        "published": true
+      },
+      {
+        "title": "St. John Business Center",
+        "published": true
+      },
+      {
+        "title": "First Bank",
+        "published": true
+      },
+      {
+        "title": "Alcoholics Anonymous",
+        "published": true
+      },
+      {
+        "title": "Clinic",
+        "published": true
+      },
+      {
+        "title": "Emergency",
+        "published": true
+      },
+      {
+        "title": "Correct Time",
+        "published": true
+      },
+      {
+        "title": "Directory Assistance",
+        "published": true
+      },
+      {
+        "title": "National Park Service",
+        "published": true
+      },
+      {
+        "title": "VI Dept. Tourism's Visitors Bureau",
+        "published": true
+      },
+      {
+        "title": "Tourist Info. St. John",
+        "published": true
+      },
+      {
+        "title": "Dial-A-Ride",
+        "published": true
+      },
+      {
+        "title": "Medical Emergency",
+        "published": true
+      },
+      {
+        "title": "Cruz Bay Family Practice",
+        "published": true
+      },
+      {
+        "title": "Morris F. DeCastro Clinic",
+        "published": true
+      },
+      {
+        "title": "Myrah Keating Smith Community Health Center",
+        "published": true
+      },
+      {
+        "title": "Hospital, St. Thomas",
+        "published": true
+      },
+      {
+        "title": "Chelsea Drugstore",
+        "published": true
+      },
+      {
+        "title": "U.S. Immigration and Naturalization Service",
+        "published": true
+      },
+      {
+        "title": "US Post Office",
+        "published": true
+      }
+    ],
+    "charter-boats": [
+      {
+        "title": "Charter in the BVI with boatbvi.com",
+        "published": true
+      }
+    ],
+    "dining-st-john": [
+      {
+        "title": "420 to Center",
+        "published": true
+      },
+      {
+        "title": "Bikinis on the Beach",
+        "published": false
+      },
+      {
+        "title": "Colombo’s Smoothies",
+        "published": true
+      },
+      {
+        "title": "Drink St. John",
+        "published": true
+      },
+      {
+        "title": "Gecko Gazebo",
+        "published": false
+      },
+      {
+        "title": "Hercules Pate Delight",
+        "published": true
+      },
+      {
+        "title": "Hillside Terrace",
+        "published": true
+      },
+      {
+        "title": "Joe’s Rum Hut",
+        "published": false
+      },
+      {
+        "title": "Margarita Phil’s",
+        "published": true
+      },
+      {
+        "title": "Pizza Pi",
+        "published": true
+      },
+      {
+        "title": "St. John Provisions",
+        "published": true
+      },
+      {
+        "title": "Papaya Café",
+        "published": true
+      },
+      {
+        "title": "Pizzabar in Paradise",
+        "published": true
+      },
+      {
+        "title": "Sharkys by the Water",
+        "published": true
+      },
+      {
+        "title": "Ride to Lime Out Taco Boat",
+        "published": true
+      }
+    ],
+    "car-rentals": [
+      {
+        "title": "Budget Car Rental",
+        "published": true
+      },
+      {
+        "title": "Dependable Car Rental",
+        "published": true
+      }
+    ],
+    "ferry-and-barges": [
+      {
+        "title": "VI Now — Car Ferry Information",
+        "published": true
+      },
+      {
+        "title": "Global Marine's Tug Life",
+        "published": true
+      }
+    ]
+  },
+  "sources": [
+    {
+      "url": "https://stjohnlinks.com/weddings/",
+      "category": "weddings",
+      "candidates": 13
+    },
+    {
+      "url": "https://stjohnlinks.com/scuba-diving/",
+      "category": "scuba-diving",
+      "candidates": 3
+    },
+    {
+      "url": "https://stjohnlinks.com/information/",
+      "category": "information",
+      "candidates": 36
+    },
+    {
+      "url": "https://stjohnlinks.com/charter-boats/",
+      "category": "charter-boats",
+      "candidates": 3
+    },
+    {
+      "url": "https://stjohnlinks.com/dining-st-john/",
+      "category": "dining-st-john",
+      "candidates": 57
+    },
+    {
+      "url": "https://stjohnlinks.com/car-rentals/",
+      "category": "car-rentals",
+      "candidates": 14
+    },
+    {
+      "url": "https://stjohnlinks.com/ferry-and-barges/",
+      "category": "ferry-and-barges",
+      "candidates": 2
+    }
+  ],
+  "duplicates": [
+    {
+      "title": "Ride to Lime Out Taco Boat",
+      "category": "charter-boats",
+      "reason": "Already represented by shared content",
+      "sourceUrl": "https://stjohnlinks.com/charter-boats/"
+    },
+    {
+      "title": "Island Roots Charters",
+      "category": "charter-boats",
+      "reason": "Already represented by shared content",
+      "sourceUrl": "https://stjohnlinks.com/charter-boats/"
+    },
+    {
+      "title": "Banana Deck",
+      "category": "dining-st-john",
+      "reason": "Already represented by shared content",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/"
+    },
+    {
+      "title": "Beach Bar",
+      "category": "dining-st-john",
+      "reason": "Already represented by shared content",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/"
+    },
+    {
+      "title": "Cap’s Place",
+      "category": "dining-st-john",
+      "reason": "Already represented by shared content",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/"
+    },
+    {
+      "title": "Café Roma",
+      "category": "dining-st-john",
+      "reason": "Already represented by shared content",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/"
+    },
+    {
+      "title": "Cool Desires Ice Cream",
+      "category": "dining-st-john",
+      "reason": "Already represented by shared content",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/"
+    },
+    {
+      "title": "Cruz Bay Landing",
+      "category": "dining-st-john",
+      "reason": "Already represented by shared content",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/"
+    },
+    {
+      "title": "Dave & Jerry’s Island Steakhouse",
+      "category": "dining-st-john",
+      "reason": "Already represented by shared content",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/"
+    },
+    {
+      "title": "Extra Virgin Bistro",
+      "category": "dining-st-john",
+      "reason": "Already represented by shared content",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/"
+    },
+    {
+      "title": "Greengo’s Caribbean Cantina",
+      "category": "dining-st-john",
+      "reason": "Already represented by shared content",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/"
+    },
+    {
+      "title": "Gwen’s",
+      "category": "dining-st-john",
+      "reason": "Already represented by shared content",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/"
+    },
+    {
+      "title": "High Tide",
+      "category": "dining-st-john",
+      "reason": "Already represented by shared content",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/"
+    },
+    {
+      "title": "Irie Pops",
+      "category": "dining-st-john",
+      "reason": "Already represented by shared content",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/"
+    },
+    {
+      "title": "La Tapa",
+      "category": "dining-st-john",
+      "reason": "Already represented by shared content",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/"
+    },
+    {
+      "title": "Lime Inn",
+      "category": "dining-st-john",
+      "reason": "Already represented by shared content",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/"
+    },
+    {
+      "title": "Little Olive",
+      "category": "dining-st-john",
+      "reason": "Already represented by shared content",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/"
+    },
+    {
+      "title": "Long Board",
+      "category": "dining-st-john",
+      "reason": "Already represented by shared content",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/"
+    },
+    {
+      "title": "Morgan’s Mango",
+      "category": "dining-st-john",
+      "reason": "Already represented by shared content",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/"
+    },
+    {
+      "title": "Nella’s Lounge",
+      "category": "dining-st-john",
+      "reason": "Already represented by shared content",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/"
+    },
+    {
+      "title": "North Shore Deli",
+      "category": "dining-st-john",
+      "reason": "Already represented by shared content",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/"
+    },
+    {
+      "title": "Ocean 362",
+      "category": "dining-st-john",
+      "reason": "Already represented by shared content",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/"
+    },
+    {
+      "title": "P and P’s By The Sea",
+      "category": "dining-st-john",
+      "reason": "Already represented by shared content",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/"
+    },
+    {
+      "title": "The Windmill Bar",
+      "category": "dining-st-john",
+      "reason": "Already represented by shared content",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/"
+    },
+    {
+      "title": "Ronnie’s Pizza",
+      "category": "dining-st-john",
+      "reason": "Already represented by shared content",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/"
+    },
+    {
+      "title": "Shambles Bar and Grill",
+      "category": "dining-st-john",
+      "reason": "Already represented by shared content",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/"
+    },
+    {
+      "title": "Sam & Jack’s Deli",
+      "category": "dining-st-john",
+      "reason": "Already represented by shared content",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/"
+    },
+    {
+      "title": "Shaibu’s Gourmet Grab & Go",
+      "category": "dining-st-john",
+      "reason": "Already represented by shared content",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/"
+    },
+    {
+      "title": "St. John Scoops",
+      "category": "dining-st-john",
+      "reason": "Already represented by shared content",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/"
+    },
+    {
+      "title": "Sun Dog Café",
+      "category": "dining-st-john",
+      "reason": "Already represented by shared content",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/"
+    },
+    {
+      "title": "The Tap & Still",
+      "category": "dining-st-john",
+      "reason": "Already represented by shared content",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/"
+    },
+    {
+      "title": "Tap Room",
+      "category": "dining-st-john",
+      "reason": "Already represented by shared content",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/"
+    },
+    {
+      "title": "The Terrace",
+      "category": "dining-st-john",
+      "reason": "Already represented by shared content",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/"
+    },
+    {
+      "title": "Tonys Kitchen",
+      "category": "dining-st-john",
+      "reason": "Already represented by shared content",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/"
+    },
+    {
+      "title": "Uncle Joe’s BBQ",
+      "category": "dining-st-john",
+      "reason": "Already represented by shared content",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/"
+    },
+    {
+      "title": "Woody’s Seafood Saloon",
+      "category": "dining-st-john",
+      "reason": "Already represented by shared content",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/"
+    },
+    {
+      "title": "Bajo el Sol Art Bar",
+      "category": "dining-st-john",
+      "reason": "Already represented by shared content",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/"
+    },
+    {
+      "title": "Lime Out",
+      "category": "dining-st-john",
+      "reason": "Already represented by shared content",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/"
+    },
+    {
+      "title": "Love City Cafe",
+      "category": "dining-st-john",
+      "reason": "Already represented by shared content",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/"
+    },
+    {
+      "title": "Ekaete Pink Corner",
+      "category": "dining-st-john",
+      "reason": "Already represented by shared content",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/"
+    },
+    {
+      "title": "Miss Lucy’s",
+      "category": "dining-st-john",
+      "reason": "Already represented by shared content",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/"
+    },
+    {
+      "title": "Skinny Legs",
+      "category": "dining-st-john",
+      "reason": "Already represented by shared content",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/"
+    },
+    {
+      "title": "Johnny Lime",
+      "category": "dining-st-john",
+      "reason": "Already represented by shared content",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/"
+    },
+    {
+      "title": "Surf Club Cantina",
+      "category": "dining-st-john",
+      "reason": "Already represented by shared content",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/"
+    },
+    {
+      "title": "C & C",
+      "category": "car-rentals",
+      "reason": "Already represented by shared content",
+      "sourceUrl": "https://stjohnlinks.com/car-rentals/"
+    },
+    {
+      "title": "Courtesy",
+      "category": "car-rentals",
+      "reason": "Already represented by shared content",
+      "sourceUrl": "https://stjohnlinks.com/car-rentals/"
+    },
+    {
+      "title": "O’Connor",
+      "category": "car-rentals",
+      "reason": "Already represented by shared content",
+      "sourceUrl": "https://stjohnlinks.com/car-rentals/"
+    },
+    {
+      "title": "L&L Jeep Rental",
+      "category": "car-rentals",
+      "reason": "Already represented by shared content",
+      "sourceUrl": "https://stjohnlinks.com/car-rentals/"
+    },
+    {
+      "title": "Mr. Pipers Jeeps",
+      "category": "car-rentals",
+      "reason": "Already represented by shared content",
+      "sourceUrl": "https://stjohnlinks.com/car-rentals/"
+    },
+    {
+      "title": "St John Car Rental",
+      "category": "car-rentals",
+      "reason": "Already represented by shared content",
+      "sourceUrl": "https://stjohnlinks.com/car-rentals/"
+    },
+    {
+      "title": "Aqua Blue Car Rental",
+      "category": "car-rentals",
+      "reason": "Already represented by shared content",
+      "sourceUrl": "https://stjohnlinks.com/car-rentals/"
+    },
+    {
+      "title": "Sunshine Jeep Rental",
+      "category": "car-rentals",
+      "reason": "Already represented by shared content",
+      "sourceUrl": "https://stjohnlinks.com/car-rentals/"
+    },
+    {
+      "title": "Cool Breeze Jeep & Car Rental",
+      "category": "car-rentals",
+      "reason": "Already represented by shared content",
+      "sourceUrl": "https://stjohnlinks.com/car-rentals/"
+    },
+    {
+      "title": "Delbert Hill Car and Jeep Rental",
+      "category": "car-rentals",
+      "reason": "Already represented by shared content",
+      "sourceUrl": "https://stjohnlinks.com/car-rentals/"
+    },
+    {
+      "title": "Cruz Bay Car Rentals",
+      "category": "car-rentals",
+      "reason": "Already represented by shared content",
+      "sourceUrl": "https://stjohnlinks.com/car-rentals/"
+    },
+    {
+      "title": "Spencer’s Jeep Rental",
+      "category": "car-rentals",
+      "reason": "Already represented by shared content",
+      "sourceUrl": "https://stjohnlinks.com/car-rentals/"
+    }
+  ],
+  "ignored": [
+    {
+      "text": "vacation rentals",
+      "url": "https://stjohnhouserentals.com/",
+      "reason": "Existing category or sister-site navigation",
+      "sourceUrl": "https://stjohnlinks.com/weddings/"
+    },
+    {
+      "text": "Maritime Injury Center",
+      "url": "https://www.maritimeinjurycenter.com/",
+      "reason": "Unrelated sponsor, archive, or video",
+      "sourceUrl": "https://stjohnlinks.com/scuba-diving/"
+    },
+    {
+      "text": "maritime injuries",
+      "url": "https://www.maritimeinjurycenter.com/accidents-and-injuries/",
+      "reason": "Unrelated sponsor, archive, or video",
+      "sourceUrl": "https://stjohnlinks.com/scuba-diving/"
+    },
+    {
+      "text": "Jones Act",
+      "url": "https://www.maritimeinjurycenter.com/jones-act/",
+      "reason": "Unrelated sponsor, archive, or video",
+      "sourceUrl": "https://stjohnlinks.com/scuba-diving/"
+    },
+    {
+      "text": "Hurricane Guide",
+      "url": "https://www.855dolor55.com/en/hurricane-guide/",
+      "reason": "Unrelated sponsor, archive, or video",
+      "sourceUrl": "https://stjohnlinks.com/information/"
+    }
+  ],
+  "audit": [
+    {
+      "id": "imported-weddings-a884f9630ed1e692",
+      "title": "Toes in the Sand",
+      "category": "weddings",
+      "sourceUrl": "https://stjohnlinks.com/weddings/",
+      "url": "https://toesinthesandphotography.net/",
+      "status": "unreachable",
+      "finalUrl": "https://toesinthesandphotography.net/",
+      "reviewRequired": true
+    },
+    {
+      "id": "imported-weddings-713a87cacf4bc3c8",
+      "title": "Blue Glass Photography",
+      "category": "weddings",
+      "sourceUrl": "https://stjohnlinks.com/weddings/",
+      "url": "https://www.blueglassphotography.com/weddings/",
+      "status": 200,
+      "finalUrl": "https://www.blueglassphotography.com/weddings/",
+      "reviewRequired": false
+    },
+    {
+      "id": "imported-weddings-017e174d0afa86c4",
+      "title": "The Island Hook Bracelet",
+      "category": "weddings",
+      "sourceUrl": "https://stjohnlinks.com/weddings/",
+      "url": "https://theislandhookbracelet.com/",
+      "status": 200,
+      "finalUrl": "https://theislandhookbracelet.com/",
+      "reviewRequired": false
+    },
+    {
+      "id": "imported-weddings-80df42063b60099a",
+      "title": "Florist for St. John Weddings",
+      "category": "weddings",
+      "sourceUrl": "https://stjohnlinks.com/weddings/",
+      "url": "https://www.sallysbou-quet.com/",
+      "status": "unreachable",
+      "finalUrl": "https://www.sallysbou-quet.com/",
+      "reviewRequired": true
+    },
+    {
+      "id": "imported-weddings-1a4cc8ec10f116c5",
+      "title": "Crown Images",
+      "category": "weddings",
+      "sourceUrl": "https://stjohnlinks.com/weddings/",
+      "url": "https://sagehammond.com/",
+      "status": 200,
+      "finalUrl": "https://crownimages.com/",
+      "reviewRequired": false
+    },
+    {
+      "id": "imported-weddings-738a9610ad157a2d",
+      "title": "Rich Greengold Music",
+      "category": "weddings",
+      "sourceUrl": "https://stjohnlinks.com/weddings/",
+      "url": "https://www.richgreengoldmusic.com/",
+      "status": "unreachable",
+      "finalUrl": "https://www.richgreengoldmusic.com/",
+      "reviewRequired": true
+    },
+    {
+      "id": "imported-weddings-4fb9262c9ad72bf0",
+      "title": "Paradise Massage",
+      "category": "weddings",
+      "sourceUrl": "https://stjohnlinks.com/weddings/",
+      "url": "https://paradisemassagevi.com/",
+      "status": 200,
+      "finalUrl": "https://paradisemassagevi.com/",
+      "reviewRequired": false
+    },
+    {
+      "id": "imported-weddings-26afc81269044f24",
+      "title": "Seagrape Estate",
+      "category": "weddings",
+      "sourceUrl": "https://stjohnlinks.com/weddings/",
+      "url": "https://www.stjohnhouserentals.com/rental-properties/seagrape-estate",
+      "originalUrl": "https://stjohnhouserentals.com/3bedrooms/seagrape-estate/",
+      "status": 200,
+      "finalUrl": "https://www.stjohnhouserentals.com/rental-properties/seagrape-estate",
+      "reviewRequired": false
+    },
+    {
+      "id": "imported-weddings-c4e96cd6e2c349de",
+      "title": "Villa South Palm",
+      "category": "weddings",
+      "sourceUrl": "https://stjohnlinks.com/weddings/",
+      "url": "https://www.stjohnhouserentals.com/rental-properties/villa-south-palm",
+      "originalUrl": "https://stjohnhouserentals.com/4bedrooms/villa-south-palm/",
+      "status": 200,
+      "finalUrl": "https://www.stjohnhouserentals.com/rental-properties/villa-south-palm",
+      "reviewRequired": false
+    },
+    {
+      "id": "imported-weddings-22b95195d208d173",
+      "title": "Chateau Margot",
+      "category": "weddings",
+      "sourceUrl": "https://stjohnlinks.com/weddings/",
+      "url": "https://www.stjohnhouserentals.com/rental-properties/chateau-margot",
+      "originalUrl": "https://stjohnhouserentals.com/6bedrooms/chateau-margot/",
+      "status": 200,
+      "finalUrl": "https://www.stjohnhouserentals.com/rental-properties/chateau-margot",
+      "reviewRequired": false
+    },
+    {
+      "id": "imported-weddings-b27404aef954e394",
+      "title": "Mah • Tai • Yum",
+      "category": "weddings",
+      "sourceUrl": "https://stjohnlinks.com/weddings/",
+      "url": "https://stjohncatering.com/",
+      "status": 200,
+      "finalUrl": "https://stjohncatering.com/",
+      "reviewRequired": false
+    },
+    {
+      "id": "imported-scuba-diving-3d390edea660137b",
+      "title": "Low Key Watersports",
+      "category": "scuba-diving",
+      "sourceUrl": "https://stjohnlinks.com/scuba-diving/",
+      "url": "https://divelowkey.com/",
+      "originalUrl": "http://www.divelowkey.com/index.htm",
+      "status": 200,
+      "finalUrl": "https://divelowkey.com/",
+      "reviewRequired": false
+    },
+    {
+      "id": "imported-weddings-ab6079f491f39424",
+      "title": "Queen of Tarts",
+      "category": "weddings",
+      "sourceUrl": "https://stjohnlinks.com/weddings/",
+      "url": "https://www.queenoftartsvi.com/weddingcakes/",
+      "status": 404,
+      "finalUrl": "https://www.queenoftartsvi.com/weddingcakes/",
+      "reviewRequired": true
+    },
+    {
+      "id": "imported-scuba-diving-51dda210371fa0b4",
+      "title": "Patagon Dive Centre",
+      "category": "scuba-diving",
+      "sourceUrl": "https://stjohnlinks.com/scuba-diving/",
+      "url": "http://www.patagondivecenter.com/st-john-patagon-scuba-dive-center.php",
+      "status": 200,
+      "finalUrl": "https://www.patagondivecenter.com/st-john-patagon-scuba-dive-center.php",
+      "reviewRequired": false
+    },
+    {
+      "id": "imported-weddings-2f9bfebc80a92783",
+      "title": "Passion Fruit Chefs",
+      "category": "weddings",
+      "sourceUrl": "https://stjohnlinks.com/weddings/",
+      "url": "https://www.passionfruitchefs.com/",
+      "status": 200,
+      "finalUrl": "https://www.passionfruitchefs.com/",
+      "reviewRequired": false
+    },
+    {
+      "id": "imported-scuba-diving-3ecc4e3a24903b1b",
+      "title": "Cruz Bay Watersports",
+      "category": "scuba-diving",
+      "sourceUrl": "https://stjohnlinks.com/scuba-diving/",
+      "url": "http://cruzbaywatersports.com/",
+      "status": 200,
+      "finalUrl": "https://cruzbaywatersports.com/",
+      "reviewRequired": false
+    },
+    {
+      "id": "imported-information-25b4983bc90483c2",
+      "title": "Jehovah’s Witness",
+      "category": "information",
+      "sourceUrl": "https://stjohnlinks.com/information/",
+      "url": "https://www.jw.org/en/",
+      "status": 200,
+      "finalUrl": "https://www.jw.org/en/",
+      "reviewRequired": false
+    },
+    {
+      "id": "imported-information-c6ec929f428be494",
+      "title": "Passport and travel information",
+      "category": "information",
+      "sourceUrl": "https://stjohnlinks.com/information/",
+      "url": "http://www.dhs.gov/files/crossingborders/travelers.shtm",
+      "status": 200,
+      "finalUrl": "https://www.dhs.gov/cross-us-borders",
+      "reviewRequired": false
+    },
+    {
+      "id": "imported-information-a670a4e6b9416688",
+      "title": "REAL ID — U.S. Department of Homeland Security",
+      "category": "information",
+      "sourceUrl": "https://stjohnlinks.com/information/",
+      "url": "https://www.dhs.gov/real-id",
+      "status": 200,
+      "finalUrl": "https://www.tsa.gov/realid",
+      "reviewRequired": false
+    },
+    {
+      "id": "imported-information-a9a1577d546ad94a",
+      "title": "Nazareth Evangelical Lutheran Church",
+      "category": "information",
+      "sourceUrl": "https://stjohnlinks.com/information/",
+      "url": "https://www.nelcstjohn.com/",
+      "status": 200,
+      "finalUrl": "https://nelcstjohn.com/",
+      "reviewRequired": false
+    },
+    {
+      "id": "imported-information-5863f33ec4afbe61",
+      "title": "Bethany Moravian Church",
+      "category": "information",
+      "sourceUrl": "https://stjohnlinks.com/information/",
+      "url": "",
+      "originalUrl": "https://antiguanice.com/client.php?id=423&cat=34",
+      "status": 403,
+      "finalUrl": "https://antiguanice.com/client.php?id=423&cat=34",
+      "reviewRequired": false,
+      "reason": "Unrelated legacy destination removed; local phone listing retained"
+    },
+    {
+      "id": "imported-information-1d31389229f16e62",
+      "title": "Bahai’s National Spiritual Assembly",
+      "category": "information",
+      "sourceUrl": "https://stjohnlinks.com/information/",
+      "url": "https://www.bahai.org/beliefs/essential-relationships/administrative-order/national-spiritual-assembly",
+      "status": 200,
+      "finalUrl": "https://www.bahai.org/beliefs/essential-relationships/administrative-order/national-spiritual-assembly",
+      "reviewRequired": false
+    },
+    {
+      "id": "imported-information-8ab512e3dcbf9285",
+      "title": "Cruz Bay Seventh Day Adventist",
+      "category": "information",
+      "sourceUrl": "https://stjohnlinks.com/information/",
+      "url": "https://www.adventistdirectory.org/viewEntity.aspx?EntityID=24233",
+      "status": 403,
+      "finalUrl": "https://www.adventistdirectory.org/viewEntity.aspx?EntityID=24233",
+      "reviewRequired": false
+    },
+    {
+      "id": "imported-information-5cded4f5583af7bf",
+      "title": "Cruz Bay Baptist Church",
+      "category": "information",
+      "sourceUrl": "https://stjohnlinks.com/information/",
+      "url": "https://www.myviapp.com/directory-my_virgin_is/listing/cruz-bay-baptist-church/",
+      "status": 200,
+      "finalUrl": "https://www.myviapp.com/directory-my_virgin_is/listing/cruz-bay-baptist-church/",
+      "reviewRequired": false
+    },
+    {
+      "id": "imported-information-fe14b38558cfa229",
+      "title": "Christian Science Society of St. John",
+      "category": "information",
+      "sourceUrl": "https://stjohnlinks.com/information/",
+      "url": "https://www.christianscience.com/",
+      "status": 200,
+      "finalUrl": "https://www.christianscience.com/",
+      "reviewRequired": false
+    },
+    {
+      "id": "imported-information-1c930a65120fcd21",
+      "title": "St. John Missionary Baptist Church",
+      "category": "information",
+      "sourceUrl": "https://stjohnlinks.com/information/",
+      "url": "",
+      "originalUrl": "https://www.stjohnmbc.org/",
+      "status": 403,
+      "finalUrl": "https://www.stjohnmbc.org/",
+      "reviewRequired": false,
+      "reason": "Unrelated legacy destination removed; local phone listing retained"
+    },
+    {
+      "id": "imported-information-4626a6687d367e8f",
+      "title": "Emmaus Moravian Church, Coral Bay",
+      "category": "information",
+      "sourceUrl": "https://stjohnlinks.com/information/",
+      "url": "https://cityseeker.com/st-john/249181-emmaus-moravian-church",
+      "status": 403,
+      "finalUrl": "https://cityseeker.com/st-john/249181-emmaus-moravian-church",
+      "reviewRequired": false
+    },
+    {
+      "id": "imported-information-c733c0e3d29d52bc",
+      "title": "Unitarian Universalist Fellowship",
+      "category": "information",
+      "sourceUrl": "https://stjohnlinks.com/information/",
+      "url": "https://www.uua.org/",
+      "status": 200,
+      "finalUrl": "https://www.uua.org/",
+      "reviewRequired": false
+    },
+    {
+      "id": "imported-information-4486e4c1a52b06d6",
+      "title": "Our Lady of Mount Carmel Catholic Mission",
+      "category": "information",
+      "sourceUrl": "https://stjohnlinks.com/information/",
+      "url": "",
+      "originalUrl": "https://olmc1.org/",
+      "status": 200,
+      "finalUrl": "https://olmc1.org/",
+      "reviewRequired": false,
+      "reason": "Unrelated legacy destination removed; local phone listing retained"
+    },
+    {
+      "id": "imported-information-a8af5e6391ccb6c2",
+      "title": "St. Ursula’s Anglican Church",
+      "category": "information",
+      "sourceUrl": "https://stjohnlinks.com/information/",
+      "url": "",
+      "originalUrl": "https://www.stursula.ch/",
+      "status": 200,
+      "finalUrl": "https://stursula.ch/",
+      "reviewRequired": false,
+      "reason": "Unrelated legacy destination removed; local phone listing retained"
+    },
+    {
+      "id": "imported-information-c2d35aadf0d383dd",
+      "title": "First Bank",
+      "category": "information",
+      "sourceUrl": "https://stjohnlinks.com/information/",
+      "url": "",
+      "status": "phone-only",
+      "finalUrl": "",
+      "reviewRequired": false
+    },
+    {
+      "id": "imported-information-994ab190eef01c61",
+      "title": "United Methodist Church",
+      "category": "information",
+      "sourceUrl": "https://stjohnlinks.com/information/",
+      "url": "https://www.umc.org/en/",
+      "status": 200,
+      "finalUrl": "https://www.umc.org/en/",
+      "reviewRequired": false
+    },
+    {
+      "id": "imported-information-5339387ca209972e",
+      "title": "Merchants Commercial Bank",
+      "category": "information",
+      "sourceUrl": "https://stjohnlinks.com/information/",
+      "url": "https://www.merchantscommercial.bank/",
+      "status": 200,
+      "finalUrl": "https://www.merchantscommercial.bank/",
+      "reviewRequired": false
+    },
+    {
+      "id": "imported-information-92e76366c21bcc31",
+      "title": "St. John Business Center",
+      "category": "information",
+      "sourceUrl": "https://stjohnlinks.com/information/",
+      "url": "https://www.stjohnbizcenter.com/Products-Services/Mailbox-Rental",
+      "status": 200,
+      "finalUrl": "https://www.stjohnbizcenter.com/Products-Services/Mailbox-Rental",
+      "reviewRequired": false
+    },
+    {
+      "id": "imported-information-e5f86c9d5930ed43",
+      "title": "Connections St John",
+      "category": "information",
+      "sourceUrl": "https://stjohnlinks.com/information/",
+      "url": "https://coralbaystjohn.com/connections-east/",
+      "status": 200,
+      "finalUrl": "https://coralbaystjohn.com/connections-east/",
+      "reviewRequired": false
+    },
+    {
+      "id": "imported-information-06798f87cb81f663",
+      "title": "Alcoholics Anonymous",
+      "category": "information",
+      "sourceUrl": "https://stjohnlinks.com/information/",
+      "url": "",
+      "status": "phone-only",
+      "finalUrl": "",
+      "reviewRequired": false
+    },
+    {
+      "id": "imported-information-13659635f6960354",
+      "title": "Clinic",
+      "category": "information",
+      "sourceUrl": "https://stjohnlinks.com/information/",
+      "url": "",
+      "status": "phone-only",
+      "finalUrl": "",
+      "reviewRequired": false
+    },
+    {
+      "id": "imported-information-9c38113820fca83d",
+      "title": "Emergency",
+      "category": "information",
+      "sourceUrl": "https://stjohnlinks.com/information/",
+      "url": "",
+      "status": "phone-only",
+      "finalUrl": "",
+      "reviewRequired": false
+    },
+    {
+      "id": "imported-information-bfcdab764a05e622",
+      "title": "Correct Time",
+      "category": "information",
+      "sourceUrl": "https://stjohnlinks.com/information/",
+      "url": "",
+      "status": "phone-only",
+      "finalUrl": "",
+      "reviewRequired": false
+    },
+    {
+      "id": "imported-information-d44901a837e617e0",
+      "title": "Directory Assistance",
+      "category": "information",
+      "sourceUrl": "https://stjohnlinks.com/information/",
+      "url": "",
+      "status": "phone-only",
+      "finalUrl": "",
+      "reviewRequired": false
+    },
+    {
+      "id": "imported-information-c45c98dd8efeea93",
+      "title": "National Park Service",
+      "category": "information",
+      "sourceUrl": "https://stjohnlinks.com/information/",
+      "url": "",
+      "status": "phone-only",
+      "finalUrl": "",
+      "reviewRequired": false
+    },
+    {
+      "id": "imported-information-7b68ac05e9b129f8",
+      "title": "VI Dept. Tourism's Visitors Bureau",
+      "category": "information",
+      "sourceUrl": "https://stjohnlinks.com/information/",
+      "url": "",
+      "status": "phone-only",
+      "finalUrl": "",
+      "reviewRequired": false
+    },
+    {
+      "id": "imported-information-42a1a0390ec6a22d",
+      "title": "Tourist Info. St. John",
+      "category": "information",
+      "sourceUrl": "https://stjohnlinks.com/information/",
+      "url": "",
+      "status": "phone-only",
+      "finalUrl": "",
+      "reviewRequired": false
+    },
+    {
+      "id": "imported-information-f7aa2b94cd830838",
+      "title": "Dial-A-Ride",
+      "category": "information",
+      "sourceUrl": "https://stjohnlinks.com/information/",
+      "url": "",
+      "status": "phone-only",
+      "finalUrl": "",
+      "reviewRequired": false
+    },
+    {
+      "id": "imported-information-d1c75d38cc6ed7ef",
+      "title": "Medical Emergency",
+      "category": "information",
+      "sourceUrl": "https://stjohnlinks.com/information/",
+      "url": "",
+      "status": "phone-only",
+      "finalUrl": "",
+      "reviewRequired": false
+    },
+    {
+      "id": "imported-information-aca9655cf4e1e644",
+      "title": "Cruz Bay Family Practice",
+      "category": "information",
+      "sourceUrl": "https://stjohnlinks.com/information/",
+      "url": "",
+      "status": "phone-only",
+      "finalUrl": "",
+      "reviewRequired": false
+    },
+    {
+      "id": "imported-information-c10f3989a19d6f7b",
+      "title": "Morris F. DeCastro Clinic",
+      "category": "information",
+      "sourceUrl": "https://stjohnlinks.com/information/",
+      "url": "",
+      "status": "phone-only",
+      "finalUrl": "",
+      "reviewRequired": false
+    },
+    {
+      "id": "imported-information-5f82bb91881db146",
+      "title": "Myrah Keating Smith Community Health Center",
+      "category": "information",
+      "sourceUrl": "https://stjohnlinks.com/information/",
+      "url": "",
+      "status": "phone-only",
+      "finalUrl": "",
+      "reviewRequired": false
+    },
+    {
+      "id": "imported-information-bbd31e281a35bcaa",
+      "title": "Hospital, St. Thomas",
+      "category": "information",
+      "sourceUrl": "https://stjohnlinks.com/information/",
+      "url": "",
+      "status": "phone-only",
+      "finalUrl": "",
+      "reviewRequired": false
+    },
+    {
+      "id": "imported-information-2b39f92c052a00e4",
+      "title": "Chelsea Drugstore",
+      "category": "information",
+      "sourceUrl": "https://stjohnlinks.com/information/",
+      "url": "",
+      "status": "phone-only",
+      "finalUrl": "",
+      "reviewRequired": false
+    },
+    {
+      "id": "imported-information-adc23eeeca2f2313",
+      "title": "U.S. Immigration and Naturalization Service",
+      "category": "information",
+      "sourceUrl": "https://stjohnlinks.com/information/",
+      "url": "",
+      "status": "phone-only",
+      "finalUrl": "",
+      "reviewRequired": false
+    },
+    {
+      "id": "imported-information-f02fe530dfa47ef8",
+      "title": "US Post Office",
+      "category": "information",
+      "sourceUrl": "https://stjohnlinks.com/information/",
+      "url": "",
+      "status": "phone-only",
+      "finalUrl": "",
+      "reviewRequired": false
+    },
+    {
+      "id": "imported-dining-st-john-c4f25516e4d86b55",
+      "title": "Bikinis on the Beach",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "url": "https://stjohn-villarentals.com/bikinis-on-the-beach-bar-grill-st-john-usvi/",
+      "status": "unreachable",
+      "finalUrl": "https://stjohn-villarentals.com/bikinis-on-the-beach-bar-grill-st-john-usvi/",
+      "reviewRequired": true
+    },
+    {
+      "id": "imported-dining-st-john-12e8e3f75581108a",
+      "title": "420 to Center",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "url": "https://www.facebook.com/pages/420-to-Center/273120399450241",
+      "status": 200,
+      "finalUrl": "https://www.facebook.com/pages/420-to-Center/273120399450241",
+      "reviewRequired": false
+    },
+    {
+      "id": "imported-charter-boats-8c4c3b6e04a2a641",
+      "title": "Charter in the BVI with boatbvi.com",
+      "category": "charter-boats",
+      "sourceUrl": "https://stjohnlinks.com/charter-boats/",
+      "url": "https://www.boatbvi.com/british-virgin-islands/",
+      "status": 200,
+      "finalUrl": "https://luxuryachtvacation.com/british-virgin-islands/",
+      "reviewRequired": false
+    },
+    {
+      "id": "imported-dining-st-john-1f1852c1cc392a78",
+      "title": "Colombo’s Smoothies",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "url": "https://www.facebook.com/pages/Columbos-Smoothie-Shack-St-John-USVI/229814423779777",
+      "status": 200,
+      "finalUrl": "https://www.facebook.com/pages/Columbos-Smoothie-Shack-St-John-USVI/229814423779777",
+      "reviewRequired": false
+    },
+    {
+      "id": "imported-dining-st-john-c93d8b7e84a4ae09",
+      "title": "Drink St. John",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "url": "https://www.drinkstj.com/",
+      "status": 200,
+      "finalUrl": "https://www.drinkstj.com/",
+      "reviewRequired": false
+    },
+    {
+      "id": "imported-dining-st-john-340b7c53235e1def",
+      "title": "Hillside Terrace",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "url": "https://www.facebook.com/caribbeanhillsideterrace/",
+      "status": 200,
+      "finalUrl": "https://www.facebook.com/caribbeanhillsideterrace/",
+      "reviewRequired": false
+    },
+    {
+      "id": "imported-dining-st-john-52a631a343718ec5",
+      "title": "Gecko Gazebo",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "url": "http://www.mongoosejunctionstjohn.com/stores/geckogazebobar.html",
+      "status": 404,
+      "finalUrl": "https://www.mongoosejunctionstjohn.com/stores/geckogazebobar.html",
+      "reviewRequired": true
+    },
+    {
+      "id": "imported-dining-st-john-5aff58296955cb47",
+      "title": "Hercules Pate Delight",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "url": "https://herculespatedelight.food-ts.com/",
+      "status": 200,
+      "finalUrl": "https://foodeist.com/place/hercules-pate-delight",
+      "reviewRequired": false
+    },
+    {
+      "id": "imported-dining-st-john-294e0c65c372e7b3",
+      "title": "St. John Provisions",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "url": "https://www.tripadvisor.com/Restaurant_Review-g147410-d14939573-Reviews-St_John_Provisions-Cruz_Bay_St_John_U_S_Virgin_Islands.html",
+      "status": 403,
+      "finalUrl": "https://www.tripadvisor.com/Restaurant_Review-g147410-d14939573-Reviews-St_John_Provisions-Cruz_Bay_St_John_U_S_Virgin_Islands.html",
+      "reviewRequired": false
+    },
+    {
+      "id": "imported-dining-st-john-276a1fb8dd3da01c",
+      "title": "Papaya Café",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "url": "https://www.tripadvisor.com/Restaurant_Review-g147409-d6990026-Reviews-Papaya_Cafe-St_John_U_S_Virgin_Islands.html",
+      "status": 403,
+      "finalUrl": "https://www.tripadvisor.com/Restaurant_Review-g147409-d6990026-Reviews-Papaya_Cafe-St_John_U_S_Virgin_Islands.html",
+      "reviewRequired": false
+    },
+    {
+      "id": "imported-dining-st-john-2201f9e6b75d4215",
+      "title": "Margarita Phil’s",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "url": "http://margaritaphils.weebly.com/menu.html",
+      "status": 200,
+      "finalUrl": "https://margaritaphils.weebly.com/menu.html",
+      "reviewRequired": false
+    },
+    {
+      "id": "imported-dining-st-john-165668af0c29ad7b",
+      "title": "Pizza Pi",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "url": "https://www.pizza-pi.com/",
+      "status": 200,
+      "finalUrl": "https://pizza-pi.com/",
+      "reviewRequired": false
+    },
+    {
+      "id": "imported-dining-st-john-d717c4d2e1af59a8",
+      "title": "Joe’s Rum Hut",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "url": "https://rumhutstjohn.com/",
+      "status": "unreachable",
+      "finalUrl": "https://rumhutstjohn.com/",
+      "reviewRequired": true
+    },
+    {
+      "id": "imported-car-rentals-0fba5712166c8b9c",
+      "title": "Dependable Car Rental",
+      "category": "car-rentals",
+      "sourceUrl": "https://stjohnlinks.com/car-rentals/",
+      "url": "",
+      "status": "phone-only",
+      "finalUrl": "",
+      "reviewRequired": false
+    },
+    {
+      "id": "imported-dining-st-john-45d4b0c6ab9fa882",
+      "title": "Sharkys by the Water",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "url": "https://www.facebook.com/SharkysByTheWater/",
+      "status": 200,
+      "finalUrl": "https://www.facebook.com/SharkysByTheWater/",
+      "reviewRequired": false
+    },
+    {
+      "id": "imported-car-rentals-9341216cfdf68ab7",
+      "title": "Budget Car Rental",
+      "category": "car-rentals",
+      "sourceUrl": "https://stjohnlinks.com/car-rentals/",
+      "url": "https://www.budgetstt.com/",
+      "status": 200,
+      "finalUrl": "https://www.budgetstt.com/",
+      "reviewRequired": false
+    },
+    {
+      "id": "imported-dining-st-john-317c9129ae4cd5fe",
+      "title": "Pizzabar in Paradise",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "url": "https://www.facebook.com/pizzabarcoralbaystjohn/",
+      "status": 200,
+      "finalUrl": "https://www.facebook.com/pizzabarcoralbaystjohn/",
+      "reviewRequired": false
+    },
+    {
+      "id": "imported-dining-st-john-0f9900a79da23802",
+      "title": "Ride to Lime Out Taco Boat",
+      "category": "dining-st-john",
+      "sourceUrl": "https://stjohnlinks.com/dining-st-john/",
+      "url": "https://tacoboatstjohn.com/",
+      "status": 200,
+      "finalUrl": "https://tacoboatstjohn.com/",
+      "reviewRequired": false
+    },
+    {
+      "id": "imported-ferry-and-barges-370701f18dec1894",
+      "title": "Global Marine's Tug Life",
+      "category": "ferry-and-barges",
+      "sourceUrl": "https://stjohnlinks.com/ferry-and-barges/",
+      "url": "",
+      "status": "phone-only",
+      "finalUrl": "",
+      "reviewRequired": false
+    },
+    {
+      "id": "imported-ferry-and-barges-3c2c3c0b4df7e5d7",
+      "title": "VI Now — Car Ferry Information",
+      "category": "ferry-and-barges",
+      "sourceUrl": "https://stjohnlinks.com/ferry-and-barges/",
+      "url": "https://www.vinow.com/stjohn/getting_there/car-ferry-st-thomas-and-st-john/",
+      "status": 403,
+      "finalUrl": "https://www.vinow.com/stjohn/getting_there/car-ferry-st-thomas-and-st-john/",
+      "reviewRequired": false
+    }
+  ]
+}
