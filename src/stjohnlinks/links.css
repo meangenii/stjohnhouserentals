@@ -1,11 +1,12 @@
-﻿@import './editor.css';
-:root { font-family: 'Times New Roman', Georgia, serif; color: #48483e; background: #ded1b5; font-synthesis: none; }
+@import './directoryCards.css';
+@import './editor.css';
+:root { font-family: 'Times New Roman', Georgia, serif; color: #354d4b; background: #dcebed; font-synthesis: none; }
 * { box-sizing: border-box; }
 body { margin: 0; }
 a { color: inherit; }
 button, input, select { font: inherit; }
 :focus-visible { outline: 3px solid #244d65; outline-offset: 2px; }
-.links-paper { max-width: 1140px; margin: 12px auto; padding: 9px; position: relative; background: #f2e5c6; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath d='M0 0h160v160H0z' opacity='.11' filter='url(%23n)'/%3E%3C/svg%3E"); box-shadow: 0 0 12px #47433255; }
+.links-paper { max-width: 1140px; margin: 12px auto; padding: 9px; position: relative; background: #f0f0eb; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Cpath d='M0 0h160v160H0z' opacity='.11' filter='url(%23n)'/%3E%3C/svg%3E"); box-shadow: 0 0 12px #47433255; }
 .links-edition { display: flex; justify-content: space-between; border-bottom: 1px solid #878775; padding: 2px 3px; font: 9px Arial, sans-serif; letter-spacing: .04em; }
 .links-masthead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; }
 .links-edition { flex-basis: 100%; }
@@ -14,10 +15,10 @@ button, input, select { font: inherit; }
 .links-wordmark span { display: inline-block; font: 9px Arial, sans-serif; letter-spacing: .06em; margin-left: 15px; }
 .links-masthead nav { display: flex; gap: 15px; align-items: center; }
 .links-masthead nav a, .links-masthead nav button { padding: 3px; border: 0; background: none; color: #4d5362; font: bold 11px Arial, sans-serif; text-transform: uppercase; cursor: pointer; text-decoration: none; }
-.links-banner { min-height: 150px; border: 3px double #737a83; background-size: cover; background-position: center 55%; position: relative; display: flex; align-items: center; justify-content: space-between; padding: 9px 22px; filter: saturate(.95) sepia(.1); }
-.links-banner::before { content: ''; position: absolute; inset: 0; background: #eadfba28; pointer-events: none; }
+.links-banner { min-height: 150px; border: 3px double #737a83; background-size: cover; background-position: center 70%; position: relative; display: flex; align-items: center; justify-content: space-between; padding: 9px 22px; filter: saturate(1.02) sepia(.02); }
+.links-banner::before { content: ''; position: absolute; inset: 0; background: #c6e9df14; pointer-events: none; }
 .links-banner>div, .links-banner-address { position: relative; }
-.links-banner p { margin: 0 0 10px; font: bold italic 25px/1.1 Georgia, serif; color: #fff4d0; text-shadow: 1px 1px 2px #45443e; }
+.links-banner p { margin: 0 0 10px; font: bold italic 25px/1.1 Georgia, serif; color: #f2f4f5; text-shadow: 1px 1px 2px #45443e; }
 .links-banner h1 { margin: 0 0 0 90px; font: 900 37px/.95 Arial, sans-serif; letter-spacing: -.025em; color: #dde7a9; text-shadow: -1px -1px 0 #5f694d, 1px 1px 0 #5f694d, 2px 2px 1px #696e57; }
 .links-banner h1 em { font-size: 35px; }
 .links-banner-address { align-self: flex-start; text-align: right; font: bold 12px/1.2 Arial, sans-serif; color: #313b42; text-decoration: none; }
@@ -31,38 +32,38 @@ button, input, select { font: inherit; }
 .links-section-rule { display: flex; justify-content: space-between; font: bold 13px/1.2 Arial, sans-serif; margin: 4px 0; border-block: 1px solid #8d8c79; padding: 3px; text-transform: uppercase; }
 .links-section-rule span { font: 11px 'Times New Roman', serif; text-transform: none; }
 .links-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); grid-auto-rows: minmax(125px, auto); gap: 5px; grid-auto-flow: dense; }
-.links-ad { min-width: 0; padding: 5px 7px; border: 1px solid #7f8190; text-align: center; background: #f4e4b9aa; grid-column: span 4; position: relative; }
-.links-ad-category { margin: -4px -6px 5px; padding: 3px; background: #285f7c; color: #fffdf0; font: bold 14px/1 Arial, sans-serif; }
+.links-ad { min-width: 0; padding: 5px 7px; border: 1px solid #769b98; text-align: center; background: #e0ece6; grid-column: span 4; position: relative; }
+.links-ad-category { margin: -4px -6px 5px; padding: 3px; background: #4e638f; color: #fffdf0; font: bold 14px/1 Arial, sans-serif; }
 .links-ad h3 { margin: 6px 0; font: bold 27px/.95 'Times New Roman', serif; letter-spacing: -.045em; }
 .links-ad>p:not(.links-ad-category) { font: 12px/1.12 'Times New Roman', serif; margin: 5px 0; }
 .links-ad a { display: block; font: bold 11px/1.15 'Arial Narrow', Arial, sans-serif; text-transform: uppercase; text-underline-offset: 2px; margin-top: 6px; }
-.links-ad img { width: 100%; height: 94px; object-fit: cover; border: 1px solid #8b8c80; filter: saturate(.85) sepia(.17) contrast(.92); }
+.links-ad img { width: 100%; height: 94px; object-fit: cover; border: 1px solid #81a6a1; filter: saturate(.98) sepia(.04) contrast(.98); }
 .links-photo-classifieds { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
 .links-photo-classifieds figure { margin: 0; }
 .links-photo-classifieds figcaption { font: bold 10px/1.1 'Arial Narrow', Arial, sans-serif; margin: 3px 0 8px; }
 .links-photo-classifieds figcaption b { font-size: 9px; font-weight: normal; }
 .links-ad--charter-boats { grid-column: 1 / span 5; grid-row: 1 / span 3; }
 .links-ad--charter-boats .links-photo-classifieds img { height: 135px; }
-.links-ad--charter-boats h3 { font: 900 38px/.95 'Arial Narrow', Impact, sans-serif; transform: rotate(-5deg); text-transform: uppercase; color: #235c70; margin: 25px 0 17px; }
+.links-ad--charter-boats h3 { font: 900 38px/.95 'Arial Narrow', Impact, sans-serif; transform: rotate(-5deg); text-transform: uppercase; color: #3c587e; margin: 25px 0 17px; }
 .links-ad--charter-boats>p:not(.links-ad-category) { max-width: 240px; margin: 10px auto; font: bold 14px/1.2 'Arial Narrow', Arial, sans-serif; text-transform: uppercase; }
 .links-ad--charter-boats a { font-size: 17px; margin-top: 25px; }
-.links-ad--weddings { grid-column: 1 / span 5; grid-row: 4 / span 2; background: #efc3acbb; border: 3px double #7d7e87; }
-.links-ad--weddings h3 { font: italic 45px/1 Georgia, serif; color: #874333; margin: 20px 0 15px; }
+.links-ad--weddings { grid-column: 1 / span 5; grid-row: 4 / span 2; background: #e8c9d3; border: 3px double #8aa6a0; }
+.links-ad--weddings h3 { font: italic 45px/1 Georgia, serif; color: #515d87; margin: 20px 0 15px; }
 .links-ad--weddings>p:not(.links-ad-category) { max-width: 260px; margin: 8px auto 20px; }
 .links-ad--information { grid-column: 6 / span 3; grid-row: 1; }
-.links-ad--information h3 { font: italic bold 25px/.9 Georgia, serif; color: #3d633f; }
-.links-ad--car-rentals { grid-column: 6 / span 3; grid-row: 2; background: #efd16cbb; }
-.links-ad--car-rentals h3 { font: 900 22px/.9 'Arial Narrow', Arial, sans-serif; text-transform: uppercase; color: #285575; }
-.links-ad--dining-st-john { grid-column: 6 / span 3; grid-row: 3 / span 2; background: #ebc78ccc; }
-.links-ad--dining-st-john h3 { font: italic bold 35px/.95 Georgia, serif; color: #744323; margin: 24px 0 16px; }
+.links-ad--information h3 { font: italic bold 25px/.9 Georgia, serif; color: #315f51; }
+.links-ad--car-rentals { grid-column: 6 / span 3; grid-row: 2; background: #eee2ae; }
+.links-ad--car-rentals h3 { font: 900 22px/.9 'Arial Narrow', Arial, sans-serif; text-transform: uppercase; color: #3c587e; }
+.links-ad--dining-st-john { grid-column: 6 / span 3; grid-row: 3 / span 2; background: #d3c9e5; }
+.links-ad--dining-st-john h3 { font: italic bold 35px/.95 Georgia, serif; color: #315f51; margin: 24px 0 16px; }
 .links-ad--dining-st-john a { margin-top: 25px; }
-.links-ad--ferry-and-barges { grid-column: 6 / span 3; grid-row: 5; background: #87c4ca99; }
+.links-ad--ferry-and-barges { grid-column: 6 / span 3; grid-row: 5; background: #a6d7df; }
 .links-ad--ferry-and-barges h3 { font-size: 23px; }
-.links-ad--property-for-sale { grid-column: 9 / span 4; grid-row: 1 / span 2; background: #afc8ccaa; }
-.links-ad--property-for-sale h3 { font: italic 34px/.95 Georgia, serif; color: #315d80; }
+.links-ad--property-for-sale { grid-column: 9 / span 4; grid-row: 1 / span 2; background: #91c8df; }
+.links-ad--property-for-sale h3 { font: italic 34px/.95 Georgia, serif; color: #3c587e; }
 .links-ad .links-property-photo { height: 112px; }
 .links-ad--vacation-rentals { grid-column: 9 / span 4; grid-row: 3 / span 2; }
-.links-ad--vacation-rentals h3 { font: bold 28px/.95 'Arial Narrow', Arial, sans-serif; text-transform: uppercase; color: #3d633f; }
+.links-ad--vacation-rentals h3 { font: bold 28px/.95 'Arial Narrow', Arial, sans-serif; text-transform: uppercase; color: #315f51; }
 .links-ad--vacation-rentals .links-photo-classifieds img { height: 100px; }
 .links-ad--scuba-diving { grid-column: 9 / span 4; grid-row: 5; }
 .links-ad .links-reef-photo { width: 40%; height: 80px; float: right; margin: 0 0 3px 5px; }
@@ -143,16 +144,16 @@ footer>span { flex: 1; }
 /* Tabloid masthead and perspective advertisement burst. */
 .links-banner { grid-template-columns: minmax(0, 1fr) clamp(140px, 22vw, 320px); gap: 0 20px; padding: 12px 24px 18px; container-type: inline-size; }
 .links-banner .links-masthead { grid-column: 1; margin: 0; display: block; align-self: center; }
-.links-banner .links-wordmark { display: inline-block; padding: 0; color: #f9f4df; font: 900 italic clamp(50px, 9.3vw, 176px)/.92 'Arial Black', Impact, sans-serif; letter-spacing: -.085em; white-space: nowrap; text-shadow: 2px 2px 0 #4d5553, 4px 4px 0 #4d5553; transform: skew(-6deg); }
-.links-banner .links-wordmark em { font: inherit; color: #f9f4df; }
-.links-starburst { grid-column: 2; grid-row: 1 / span 2; align-self: center; justify-self: stretch; position: relative; display: grid; place-items: center; aspect-ratio: 1.25; background: #545b61; clip-path: polygon(50% 0,58% 17%,73% 4%,74% 24%,94% 17%,85% 36%,100% 43%,85% 53%,98% 69%,77% 69%,81% 91%,62% 81%,53% 100%,43% 82%,24% 96%,25% 74%,4% 81%,15% 61%,0 50%,17% 41%,5% 23%,28% 26%,27% 5%,44% 18%); text-decoration: none; transform: rotate(9deg) skewY(-5deg); filter: drop-shadow(3px 4px 0 #4a4c43); }
-.links-starburst::before { content: ''; position: absolute; inset: 4px; background: #ffcf45; clip-path: inherit; }
-.links-starburst span { position: relative; display: block; text-align: center; color: #343a3f; font: 900 italic clamp(14px, 2.05vw, 32px)/.95 'Arial Black', Arial, sans-serif; transform: perspective(240px) rotateY(-17deg) rotate(-8deg); text-shadow: 1px 1px 0 #fff5c6; }
+.links-banner .links-wordmark { display: inline-block; padding: 0; color: #f2f4f5; font: 900 italic clamp(50px, 9.3vw, 176px)/.92 'Arial Black', Impact, sans-serif; letter-spacing: -.085em; white-space: nowrap; text-shadow: 2px 2px 0 #4d5553, 4px 4px 0 #4d5553; transform: skew(-6deg); }
+.links-banner .links-wordmark em { font: inherit; color: #f2f4f5; }
+.links-starburst { grid-column: 2; grid-row: 1 / span 2; align-self: center; justify-self: stretch; position: relative; display: grid; place-items: center; aspect-ratio: 1.25; background: #2d676b; clip-path: polygon(50% 0,58% 17%,73% 4%,74% 24%,94% 17%,85% 36%,100% 43%,85% 53%,98% 69%,77% 69%,81% 91%,62% 81%,53% 100%,43% 82%,24% 96%,25% 74%,4% 81%,15% 61%,0 50%,17% 41%,5% 23%,28% 26%,27% 5%,44% 18%); text-decoration: none; transform: rotate(9deg) skewY(-5deg); filter: drop-shadow(3px 4px 0 #4a4c43); }
+.links-starburst::before { content: ''; position: absolute; inset: 4px; background: #a6d7df; clip-path: inherit; }
+.links-starburst span { position: relative; display: block; text-align: center; color: #244e52; font: 900 italic clamp(14px, 2.05vw, 32px)/.95 'Arial Black', Arial, sans-serif; transform: perspective(240px) rotateY(-17deg) rotate(-8deg); text-shadow: 1px 1px 0 #fff5c6; }
 .links-starburst strong { display: block; font-size: 1.55em; letter-spacing: -.09em; }
 .links-starburst b { display: block; font-size: .92em; letter-spacing: -.07em; }
 .links-banner-copy { grid-column: 1; padding-top: 9px; }
 .links-banner-copy p { margin: 0 0 9px; font-size: clamp(14px, 2.4vw, 43px); line-height: 1.05; white-space: nowrap; }
-.links-banner-slogan { color: #fff0a1; font: 900 clamp(10px, 2.1vw, 39px)/1.15 'Arial Black', Arial, sans-serif; letter-spacing: -.035em; white-space: nowrap; text-shadow: 1px 1px 0 #535a46, 2px 2px 1px #535a46; }
+.links-banner-slogan { color: #d9eef0; font: 900 clamp(10px, 2.1vw, 39px)/1.15 'Arial Black', Arial, sans-serif; letter-spacing: -.035em; white-space: nowrap; text-shadow: 1px 1px 0 #535a46, 2px 2px 1px #535a46; }
 .links-banner-slogan em { font-weight: 900; }
 @media(max-width:800px) {
   .links-banner { padding: 10px 15px 13px; gap: 0 10px; grid-template-columns: minmax(0, 1fr) 22%; }
@@ -172,15 +173,15 @@ footer>span { flex: 1; }
 
 
 /* Colored printing inks over the same translucent, grained paper. */
-.links-ad--weddings .links-ad-category { background: #954a38; }
-.links-ad--dining-st-john .links-ad-category { background: #855020; }
-.links-ad--information .links-ad-category, .links-ad--vacation-rentals .links-ad-category { background: #3e654a; }
-.links-ad--scuba-diving { background: #9bcac1a6; }
-.links-ad--vacation-rentals { background: #c6d594aa; }
-.links-ad--charter-boats { background: #d4e0d3a6; }
+.links-ad--weddings .links-ad-category { background: #62648b; }
+.links-ad--dining-st-john .links-ad-category { background: #426b60; }
+.links-ad--information .links-ad-category, .links-ad--vacation-rentals .links-ad-category { background: #356b57; }
+.links-ad--scuba-diving { background: #80c79d; }
+.links-ad--vacation-rentals { background: #91cfa8; }
+.links-ad--charter-boats { background: #acd7dd; }
 /* Each illustrated category has one distinct, relevant photograph, without captions. */
 .links-ad--charter-boats .links-category-photo { height: 175px; }
-.links-ad--weddings .links-category-photo { height: 120px; object-fit: contain; background: #e8d9bf; }
+.links-ad--weddings .links-category-photo { height: 120px; object-fit: contain; background: #fff0d3; }
 .links-ad--vacation-rentals .links-category-photo, .links-ad--property-for-sale .links-category-photo { height: 125px; }
 .links-ad--scuba-diving .links-category-photo { width: 40%; height: 80px; float: right; margin-left: 5px; }
 .links-ad--ferry-and-barges .links-category-photo { height: 70px; }
@@ -229,28 +230,28 @@ footer>span { flex: 1; }
 .links-expanded { min-height: 100dvh; }
 .links-detail-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px; border-bottom: 3px double #65736e; }
 .links-detail-toolbar button { border: 1px solid #52636a; background: #f0e2be; color: #294957; padding: 8px 12px; cursor: pointer; font: bold 13px Arial,sans-serif; }
-.links-detail-toolbar>a { font: bold italic clamp(20px,3vw,35px) Georgia,serif; text-decoration: none; color: #285f7c; }
+.links-detail-toolbar>a { font: bold italic clamp(20px,3vw,35px) Georgia,serif; text-decoration: none; color: #4e638f; }
 .links-detail { min-height: calc(100dvh - 65px); }
-.links-detail-header { display: grid; grid-template-columns: 48% minmax(0,1fr); align-items: stretch; border-bottom: 3px double #65736e; background: #d4e0d3a6; }
-.links-detail-header>img { width: 100%; height: clamp(240px,35vw,470px); object-fit: cover; filter: saturate(.85) sepia(.17) contrast(.92); }
+.links-detail-header { display: grid; grid-template-columns: 48% minmax(0,1fr); align-items: stretch; border-bottom: 3px double #65736e; background: #acd7dd; }
+.links-detail-header>img { width: 100%; height: clamp(240px,35vw,470px); object-fit: cover; filter: saturate(.98) sepia(.04) contrast(.98); }
 .links-detail-heading { display: flex; flex-direction: column; justify-content: center; padding: clamp(16px,3vw,50px); min-width: 0; }
-.links-detail-heading>p:first-child { align-self: start; margin: 0 0 14px; padding: 6px 12px; background: #285f7c; color: #fffdf0; font: bold 15px Arial,sans-serif; }
+.links-detail-heading>p:first-child { align-self: start; margin: 0 0 14px; padding: 6px 12px; background: #4e638f; color: #fffdf0; font: bold 15px Arial,sans-serif; }
 .links-detail-heading h1 { margin: 0 0 14px; font: bold italic clamp(30px,4.5vw,76px)/1.02 Georgia,serif; letter-spacing: -.045em; color: #294e60; text-wrap: balance; }
 .links-detail-description { font: clamp(16px,1.6vw,23px)/1.4 Georgia,serif; margin: 0; }
-.links-detail--weddings .links-detail-header { background: #efc3acbb; }
+.links-detail--weddings .links-detail-header { background: #e8c9d3; }
 .links-detail--weddings .links-detail-header>img { object-fit: contain; }
-.links-detail--weddings h1 { color: #874333; }
-.links-detail--car-rentals .links-detail-header { background: #efd16cbb; }
+.links-detail--weddings h1 { color: #515d87; }
+.links-detail--car-rentals .links-detail-header { background: #eee2ae; }
 .links-detail--car-rentals .links-detail-header>img { object-position: center 20%; }
-.links-detail--dining-st-john .links-detail-header { background: #ebc78ccc; }
-.links-detail--vacation-rentals .links-detail-header { background: #c6d594aa; }
-.links-detail--scuba-diving .links-detail-header { background: #9bcac1a6; }
+.links-detail--dining-st-john .links-detail-header { background: #d3c9e5; }
+.links-detail--vacation-rentals .links-detail-header { background: #91cfa8; }
+.links-detail--scuba-diving .links-detail-header { background: #80c79d; }
 .links-detail-body { padding: clamp(18px,3vw,44px); }
 .links-detail-body h2 { margin: 0 0 16px; font: bold 28px Georgia,serif; }
-.links-guide-link { display: inline-block; border-bottom: 2px solid #285f7c; color: #254e65; padding: 10px 0; font: bold 18px Georgia,serif; text-decoration: none; }
-.links-guide-link:hover { color: #874333; }
+.links-guide-link { display: inline-block; border-bottom: 2px solid #4e638f; color: #254e65; padding: 10px 0; font: bold 18px Georgia,serif; text-decoration: none; }
+.links-guide-link:hover { color: #515d87; }
 .links-detail-listings { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,260px),1fr)); gap: 12px; margin-bottom: 22px; }
-.links-detail-listings>a { display: block; padding: 12px; border: 1px solid #65736e; background: #f4e4b9aa; color: #33493e; text-decoration: none; }
+.links-detail-listings>a { display: block; padding: 12px; border: 1px solid #65736e; background: #e0ece6; color: #33493e; text-decoration: none; }
 .links-detail-listings img { width: 100%; height: 160px; object-fit: cover; }
 .links-detail-listings h3 { margin: 8px 0; }
 .links-detail-listings p { margin: 0; line-height: 1.4; }
@@ -268,13 +269,13 @@ footer>span { flex: 1; }
 /* A full-width photographic masthead, matching the homepage header. */
 .links-page-nav { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 4px 18px; padding: 9px 12px; border-bottom: 3px double #65736e; }
 .links-page-nav a { font: bold 13px/1.4 Arial,sans-serif; color: #294e60; text-decoration: none; white-space: nowrap; padding: 3px 0; }
-.links-page-nav a:hover, .links-page-nav a[aria-current=page] { color: #874333; text-decoration: underline; text-underline-offset: 4px; }
+.links-page-nav a:hover, .links-page-nav a[aria-current=page] { color: #515d87; text-decoration: underline; text-underline-offset: 4px; }
 .links-detail-header { position: relative; display: grid; grid-template-columns: 1fr; min-height: clamp(190px,19vw,310px); overflow: hidden; background: #d2d2b5; isolation: isolate; }
 .links-detail-header>img, .links-detail--weddings .links-detail-header>img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center 45%; z-index: -2; }
 .links-detail-header::after { content: ''; position: absolute; inset: 0; background: linear-gradient(90deg,#183c48d9,#29495780 60%,#4a644333); z-index: -1; }
 .links-detail-heading { justify-content: center; padding: 18px 26px; gap: 7px; }
-.links-detail-heading h1, .links-detail--weddings h1 { color: #fff8dd; font: 900 italic clamp(36px,7vw,120px)/.95 'Arial Black',Arial,sans-serif; letter-spacing: -.065em; text-shadow: 2px 2px 0 #30484b; margin: 0; white-space: nowrap; }
-.links-detail-headline { font: bold italic clamp(17px,2.2vw,35px)/1.15 Georgia,serif; color: #fff0a1; margin: 0; }
+.links-detail-heading h1, .links-detail--weddings h1 { color: #f2f4f5; font: 900 italic clamp(36px,7vw,120px)/.95 'Arial Black',Arial,sans-serif; letter-spacing: -.065em; text-shadow: 2px 2px 0 #30484b; margin: 0; white-space: nowrap; }
+.links-detail-headline { font: bold italic clamp(17px,2.2vw,35px)/1.15 Georgia,serif; color: #d9eef0; margin: 0; }
 .links-detail-description { color: #fff8df; font: clamp(13px,1.25vw,19px)/1.35 Georgia,serif; margin: 0; max-width: 900px; }
 .links-motion-overlay { position: fixed; inset: 0; z-index: 1000; pointer-events: none; overflow: hidden; }
 .links-motion-overlay>* { overflow: hidden; }
@@ -293,10 +294,10 @@ footer>span { flex: 1; }
 .links-detail-heading { padding: 10px 26px; gap: 5px; }
 .links-detail-heading h1 { font-size: clamp(36px,6.5vw,115px); }
 .links-page-nav { justify-content: flex-start; align-items: stretch; gap: 4px; padding: 5px 0; }
-.links-page-nav a { display: flex; justify-content: center; align-items: center; flex: 1 1 auto; padding: 8px 12px; border: 1px solid #52616a; border-radius: 0; background: #285f7c; color: #fffdf0; text-decoration: none; }
-.links-page-nav a[data-category=weddings] { background: #954a38; }
-.links-page-nav a[data-category=dining-st-john] { background: #855020; }
-.links-page-nav a[data-category=information], .links-page-nav a[data-category=vacation-rentals] { background: #3e654a; }
+.links-page-nav a { display: flex; justify-content: center; align-items: center; flex: 1 1 auto; padding: 8px 12px; border: 1px solid #52616a; border-radius: 0; background: #4e638f; color: #fffdf0; text-decoration: none; }
+.links-page-nav a[data-category=weddings] { background: #62648b; }
+.links-page-nav a[data-category=dining-st-john] { background: #426b60; }
+.links-page-nav a[data-category=information], .links-page-nav a[data-category=vacation-rentals] { background: #356b57; }
 .links-page-nav a:hover { color: #fffdf0; text-decoration: none; box-shadow: inset 0 0 0 2px #fff5d6; }
 .links-page-nav a[aria-current=page] { color: #fffdf0; text-decoration: none; box-shadow: inset 0 -3px 0 #fff5d6; }
 @media(max-width:580px) {
@@ -319,111 +320,11 @@ footer>span { flex: 1; }
 .links-page-nav a { flex: 1 1 auto; }
 /* Business directories combine all sources into one ordered newspaper layout. */
 .links-detail-body { padding: 8px; }
-.links-category-directory { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; align-items: start; }
-.links-business { min-width: 0; overflow: hidden; border: 1px solid #65736e; background: #f4e4b9a6; }
-.links-business-picture { position: relative; }
-.links-business-picture-link { position: absolute; inset: 0; }
-.links-business-media { position: relative; overflow: hidden; aspect-ratio: 4/3; background: #d6ded1; }
-.links-business-media img { display: block; width: 100%; height: 100%; object-fit: cover; filter: saturate(.85) sepia(.12) contrast(.94); }
-.links-business-media--location { display: grid; place-items: center; padding: 14px; background: repeating-linear-gradient(35deg,#cdd9be80 0 15px,#e9dfc080 15px 18px); color: #344d42; text-align: center; font: bold 16px/1.25 Georgia,serif; }
-.links-business-location { position: absolute; bottom: 0; left: 0; right: 0; padding: 5px 8px; background: #e9d687eb; color: #3d493d; font: bold 11px/1.2 Arial,sans-serif; }
-.links-business-copy { padding: 8px 10px; }
-.links-business h2 { font: bold 23px/1.05 Georgia,serif; margin: 0 0 6px; letter-spacing: -.025em; overflow-wrap: anywhere; }
-.links-business h2 a { color: #285f7c; text-decoration: none; }
-.links-business h2 a:hover { text-decoration: underline; }
-.links-business-copy>p { margin: 6px 0; font: 14px/1.35 Georgia,serif; }
-.links-business-contact { display: flex; flex-wrap: wrap; gap: 5px 14px; padding-top: 6px; }
-.links-business-contact a { color: #254e65; font: bold 13px/1.4 Arial,sans-serif; overflow-wrap: anywhere; text-underline-offset: 3px; }
-.links-category-empty { grid-column: 1/-1; padding: 14px 6px; margin: 0; }
-.links-category-directory--car-rentals .links-business h2 { padding: 6px 8px; margin: -8px -10px 8px; background: #285f7c; color: #fffdf0; font: bold 20px/1.1 Arial,sans-serif; }
-.links-category-directory--car-rentals .links-business h2 a { color: inherit; }
-.links-category-directory--car-rentals .links-business-contact { background: #efd16c99; padding: 7px; margin: 5px -3px 0; }
-.links-category-directory--charter-boats { grid-template-columns: repeat(2,minmax(0,1fr)); }
-.links-category-directory--charter-boats .links-business-media { aspect-ratio: 16/7; }
-.links-category-directory--charter-boats .links-business h2 { text-transform: uppercase; font-family: 'Arial Black',Arial,sans-serif; }
-.links-category-directory--weddings { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 6px; }
-.links-category-directory--weddings .links-business { border: 3px double #954a38; background: #efc3ac80; }
-.links-category-directory--weddings .links-business-media { aspect-ratio: 4/3; }
-.links-category-directory--weddings .links-business-copy { padding: 6px 8px; }
-.links-category-directory--weddings .links-business h2 { margin-bottom: 3px; font-style: italic; font-size: 21px; }
-.links-category-directory--weddings .links-business-copy>p { margin: 3px 0; font-size: 12px; }
-.links-category-directory--information .links-business { display: grid; grid-template-columns: 100px minmax(0,1fr); }
-.links-category-directory--information .links-business-media { aspect-ratio: 1; }
-.links-category-directory--information .links-business h2 { font-size: 20px; }
-.links-information-sections { display: grid; grid-template-columns: repeat(12,minmax(0,1fr)); gap: 10px; align-items:start; }
-.links-information-menu { position: sticky; z-index: 5; top: 0; grid-column: 1/-1; display: flex; flex-wrap: wrap; gap: 3px; padding: 5px; border-block: 3px double #52616a; background: #efe2bff2; box-shadow: 0 2px 4px #263b3026; }
-.links-information-menu button { flex: 1 1 auto; min-height: 28px; padding: 4px 9px; border: 1px solid #52616a; border-radius: 0; background: #f7edcf; color: #285440; font: bold 13px/1.2 Georgia,serif; cursor: pointer; }
-.links-information-menu button:hover,.links-information-menu button:focus-visible { background: #365f48; color: #fffdf0; outline: 2px solid #fffdf0; outline-offset: -3px; }
-.links-information-group { grid-column: span 6; min-width: 0; padding: 7px 10px 9px; border-top: 4px double #52616a; border-bottom: 1px solid #839087; background: #f4e4b966; }
-.links-information-group>h2:focus { outline: 2px solid #285f7c; outline-offset: 2px; }
-.links-information-group:nth-child(3) { grid-column: span 4; }
-.links-information-group:nth-child(4) { grid-column: span 8; }
-.links-information-group:nth-child(5) { grid-column: 1/-1; }
-.links-information-group>h2 { margin: 0 0 4px; padding: 0 0 4px; border-bottom: 1px solid #52616a; color: #365b43; font: bold 24px/1.1 Georgia,serif; }
-.links-information-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 18px; margin: 0; padding: 0; list-style: none; }
-.links-information-group:nth-child(3) .links-information-list { grid-template-columns: 1fr; }
-.links-information-group:nth-child(5) .links-information-list { grid-template-columns: repeat(3,minmax(0,1fr)); }
-.links-information-entry { min-width: 0; padding: 6px 2px; border-bottom: 1px dotted #9c9b85; }
-.links-information-entry h3 { display: inline; margin: 0; font: bold 17px/1.2 Georgia,serif; }
-.links-information-entry h3 a { color: #285f7c; text-underline-offset: 2px; }
-.links-information-entry p,.links-information-entry>span { margin: 3px 0 0; color: #3d493d; font: 13px/1.35 Georgia,serif; }
-.links-information-entry .links-business-contact { display: inline-flex; margin-left: 6px; padding: 0; }
-.links-dining-directory { display: grid; gap: 8px; }
-.links-dining-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 7px 9px; border-block: 3px double #855020; background: #ebc78c66; }
-.links-dining-tools-label { color: #553216; font: bold 14px/1 Arial,sans-serif; }
-.links-dining-pills { display: flex; flex: 1 1 680px; flex-wrap: wrap; gap: 4px; }
-.links-dining-pill { min-height: 28px; padding: 4px 10px; border: 1px solid #855020; border-radius: 999px; background: #fffdf4; color: #68401e; font: bold 12px/1 Arial,sans-serif; cursor: pointer; }
-.links-dining-pill:hover,.links-dining-pill:focus-visible { background: #f3dfb9; outline: 2px solid #fffdf4; outline-offset: -3px; }
-.links-dining-pill[aria-pressed="true"] { background: #855020; color: #fff; }
-.links-dining-tools p { margin: 0 0 0 auto; color: #5b4b38; font: bold 12px/1.2 Arial,sans-serif; }
-.links-dining-list { display: grid; gap: 5px; }
-.links-dining-row { display: grid; grid-template-columns: minmax(190px,1.2fr) minmax(140px,.85fr) minmax(135px,.85fr) minmax(95px,.45fr) minmax(145px,.65fr); gap: 8px; align-items: center; min-width: 0; padding: 5px 7px; border: 1px solid #b5a081; background: #fffdf4; }
-.links-dining-row h2 { margin: 0; color: #744323; font: bold 20px/1.1 Georgia,serif; overflow-wrap: anywhere; }
-.links-dining-cuisine { width: fit-content; margin: 0; padding: 3px 7px; background: #e4edd6; color: #365b43; font: bold 12px/1.3 Arial,sans-serif; }
-.links-dining-location { margin: 0; color: #5c6259; font: 13px/1.35 Arial,sans-serif; }
-.links-dining-inline-action { display: inline-flex; align-items: center; justify-content: center; justify-self: start; min-height: 27px; padding: 4px 8px; border: 1px solid #855020; background: #f5eedf; color: #744323; font: bold 11px/1.2 Arial,sans-serif; text-align: center; text-decoration: none; overflow-wrap: anywhere; }
-.links-dining-inline-action:hover,.links-dining-inline-action:focus-visible { background: #855020; color: #fff; }
-.links-dining-inline-action--phone { border-color: #52715b; background: #eef3e8; color: #365b43; }
-.links-dining-inline-action--phone:hover,.links-dining-inline-action--phone:focus-visible { background: #365b43; color: #fff; }
-.links-dining-inline-action--unavailable { border-color: transparent; background: transparent; color: #81776b; font-weight: normal; }
-.links-category-directory--vacation-rentals .links-business-media { aspect-ratio: 16/9; }
-.links-category-directory--vacation-rentals .links-business { background: #c6d59480; }
-.links-category-directory--property-for-sale { grid-template-columns: repeat(2,minmax(0,1fr)); }
-.links-category-directory--property-for-sale .links-business { display: grid; grid-template-columns: 40% minmax(0,1fr); background: #afc8cc99; }
-.links-category-directory--property-for-sale .links-business-media { aspect-ratio: 4/5; }
-.links-category-directory--ferry-and-barges { grid-template-columns: repeat(2,minmax(0,1fr)); }
-.links-category-directory--ferry-and-barges .links-business { display: grid; grid-template-columns: 42% minmax(0,1fr); background: #87c4ca77; }
-.links-category-directory--ferry-and-barges .links-business-media { aspect-ratio: 5/4; }
-.links-category-directory--scuba-diving .links-business-media { aspect-ratio: 1; }
-.links-category-directory--scuba-diving .links-business { background: #9bcac180; }
-@media(max-width:1000px) {
- .links-category-directory { grid-template-columns: repeat(2,minmax(0,1fr)); }
- .links-category-directory--weddings { grid-template-columns: repeat(3,minmax(0,1fr)); }
- .links-information-group,.links-information-group:nth-child(3),.links-information-group:nth-child(4) { grid-column: span 12; }
- .links-information-group:nth-child(5) .links-information-list { grid-template-columns: repeat(2,minmax(0,1fr)); }
-}
-@media(max-width:720px) { .links-category-directory--weddings { grid-template-columns: repeat(2,minmax(0,1fr)); } }
-@media(max-width:580px) {
- .links-category-directory { grid-template-columns: minmax(0,1fr); gap: 6px; }
- .links-category-directory--weddings { grid-template-columns: minmax(0,1fr); }
- .links-dining-tools { align-items: stretch; flex-direction: column; }
- .links-dining-pills { flex-basis: auto; }
- .links-dining-tools p { margin: 0; }
- .links-dining-row { grid-template-columns: minmax(0,1fr) auto; gap: 5px 8px; }
- .links-dining-row h2 { grid-column: 1/-1; }
- .links-dining-location { text-align: right; }
- .links-dining-inline-action { justify-self: stretch; }
- .links-information-list,.links-information-group:nth-child(5) .links-information-list { grid-template-columns: minmax(0,1fr); }
- .links-category-directory--car-rentals .links-business-media { aspect-ratio: 16/9; }
- .links-business h2 { font-size: 22px; }
-}
-.links-business-media--location { aspect-ratio: auto; min-height: 85px; }
-.links-business .links-business-media--location { aspect-ratio: auto; min-height: 85px; }
 /* CMS colors apply equally to built-in and newly added categories. */
-.links-ad[data-style=sea] { background:#c3daddb3; }
-.links-ad[data-style=rose] { background:#ecd0bab3; }
-.links-ad[data-style=paper] { background:#ece8c6a6; }
-.links-ad[data-style=sand] { background:#e0cd8eb3; }
-.links-ad[data-style=sage] { background:#c6d594aa; }
-.links-ad[data-style=ochre] { background:#e4c17da6; }
+.links-ad[data-style=sea] { background:#acd7dd; }
+.links-ad[data-style=rose] { background:#e8c9d3; }
+.links-ad[data-style=paper] { background:#d3e7dd; }
+.links-ad[data-style=sand] { background:#eee2ae; }
+.links-ad[data-style=sage] { background:#91cfa8; }
+.links-ad[data-style=ochre] { background:#d3c9e5; }
 .links-grid .links-ad h3, .links-grid .links-ad-category { overflow:hidden; text-overflow:ellipsis; }

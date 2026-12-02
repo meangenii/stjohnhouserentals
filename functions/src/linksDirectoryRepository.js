@@ -48,10 +48,26 @@ function normalizeDirectorySettings(value = {}) {
   return { excludedSharedIds: list('excludedSharedIds', true), order: list('order', false) }
 }
 
+function directoryPublication(data = {}) {
+  const snapshot = (prefix) => {
+    const categories = normalizeCategories(data[`${prefix}Categories`] ?? defaultCategories)
+    return {
+      entries: normalizeDirectoryEntries(data[`${prefix}Entries`] ?? initialImport.entries, new Set(categories.map((category) => category.id))),
+      categories,
+      settings: normalizeDirectorySettings(data[`${prefix}Settings`] || {}),
+    }
+  }
+  return {
+    hasUnpublishedChanges: JSON.stringify(snapshot('draft')) !== JSON.stringify(snapshot('published')),
+    savedAt: data.updatedAt ?? null,
+    publishedAt: data.publishedAt ?? null,
+  }
+}
+
 async function getLinksDirectory(admin = false) {
   const [snapshot, sharedEntries, { resolveLinksDirectory }] = await Promise.all([directoryRef().get(), getSharedLinksCatalog(), import('./linksSharedCatalog.mjs')])
   const data = snapshot.data() || {}
-  if (admin) return { entries: data.draftEntries ?? initialImport.entries, sharedEntries, categories: data.draftCategories ?? defaultCategories, settings: data.draftSettings || {}, revision: data.revision || 0, importReview: initialImport.review || [], importedAt: initialImport.scrapedAt }
+  if (admin) return { publication: directoryPublication(data), entries: data.draftEntries ?? initialImport.entries, sharedEntries, categories: data.draftCategories ?? defaultCategories, settings: data.draftSettings || {}, revision: data.revision || 0, importReview: initialImport.review || [], importedAt: initialImport.scrapedAt }
   // Never fall back to drafts, including on the first publication.
   const categories = (data.publishedCategories ?? defaultCategories).filter((category) => category.visible)
   const visible = new Set(categories.map((category) => category.id))
@@ -67,17 +83,23 @@ async function saveLinksDirectory(input, user) {
     const snapshot = await transaction.get(ref)
     const current = snapshot.data() || {}
     if ((current.revision || 0) !== input.revision) throw new HttpError(409, 'Another administrator changed this directory. Reload before editing again.')
+    if (input.publish && ['entries', 'categories', 'settings'].some((key) => Object.hasOwn(input, key))) throw new HttpError(400, 'Save the draft before publishing. Publication accepts only the saved revision.')
+    if (input.publish && !Array.isArray(current.draftEntries)) throw new HttpError(409, 'Save a draft before publishing it live.')
     const revision = input.revision + 1
     const previousCategories = current.draftCategories ?? defaultCategories
-    const categories = normalizeCategories(input.categories ?? previousCategories, { publish: input.publish })
+    const categories = normalizeCategories(input.publish ? previousCategories : input.categories ?? previousCategories, { publish: input.publish })
     if (previousCategories.some((category) => !categories.some((next) => next.id === category.id))) throw new HttpError(400, 'Hide existing categories instead of removing them.')
-    const entries = normalizeDirectoryEntries(input.entries, new Set(categories.map((category) => category.id)))
-    const settings = settingsInput || normalizeDirectorySettings(current.draftSettings || {})
-    transaction.set(ref, {
-      draftEntries: entries, draftSettings: settings, draftCategories: categories, revision, updatedBy: user.uid, updatedAt: getServerTimestamp(),
-      ...(input.publish ? { publishedEntries: entries.filter((entry) => entry.published), publishedSettings: settings, publishedCategories: categories, publishedBy: user.uid, publishedAt: getServerTimestamp() } : {}),
-    }, { merge: true })
-    return { entries, settings, categories, revision }
+    const entries = normalizeDirectoryEntries(input.publish ? current.draftEntries : input.entries, new Set(categories.map((category) => category.id)))
+    const settings = input.publish ? normalizeDirectorySettings(current.draftSettings || {}) : settingsInput || normalizeDirectorySettings(current.draftSettings || {})
+    const change = input.publish ? {
+      publishedEntries: entries, publishedSettings: settings, publishedCategories: categories,
+      publishedBy: user.uid, publishedAt: getServerTimestamp(), revision,
+    } : {
+      draftEntries: entries, draftSettings: settings, draftCategories: categories,
+      revision, updatedBy: user.uid, updatedAt: getServerTimestamp(),
+    }
+    transaction.set(ref, change, { merge: true })
+    return { entries, settings, categories, revision, publication: directoryPublication({ ...current, ...change }) }
   })
 }
 

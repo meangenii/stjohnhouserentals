@@ -38,16 +38,13 @@ export function AdminBackToSiteButton({ onBeforeNavigate, path = '/' }) {
 
   return (
     <Link
-      aria-label="Back to site"
+      aria-label="Back"
       className="admin-mode-toggle admin-mode-toggle--back"
-      title="Back to site"
+      title="Back"
       to={path}
       onClick={handleClick}
     >
-      <span aria-hidden="true" className="admin-mode-toggle-icon">
-        &#8592;
-      </span>
-      Back to site
+      Back
     </Link>
   )
 }

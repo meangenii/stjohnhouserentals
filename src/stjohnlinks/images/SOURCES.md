@@ -8,4 +8,7 @@ Existing St. John Links page imagery downloaded and optimized for this frontend.
 - `car-rentals.webp`: existing public rental-site media asset `media/pages/stjohncarrentals/stjohncarrentals-detail.jpg`, resolved read-only through `shared/mediaCatalog.js`.
 - `dining.webp`: https://images.unsplash.com/photo-1517248135467-4c7edcad34c4 (illustrative restaurant interior; does not represent a specific St. John business).
 
-Other category images reuse distinct repository assets: `src/content/home_about_pool.jpg` for vacation rentals, `src/content/about_carved_door_pool.jpg` for property, `src/content/about_parrotfish.jpg` for scuba diving, and `public/images/ferries/crown-bay.jpg` for ferries. Ferry provenance is recorded in `public/images/ferries/SOURCES.txt`. The beach banner asset is not reused in the category panels.
+Other category images reuse distinct repository assets: `src/content/about_carved_door_pool.jpg` for vacation rentals, `property-sales-hero.jpg` for property, `src/content/about_parrotfish.jpg` for scuba diving, and `public/images/ferries/crown-bay.jpg` for ferries. Ferry provenance is recorded in `public/images/ferries/SOURCES.txt`. The beach banner asset is not reused in the category panels.
+
+- `homepage-hero.webp`: user-provided `reference/home_hero.jpg`, optimized for the Links homepage banner.
+- `property-sales-hero.jpg`: user-provided `reference/property_hero.jpg`, used for the Property For Sale card and category header.

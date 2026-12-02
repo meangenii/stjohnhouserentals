@@ -1,3 +1,4 @@
+import { resolvePropertyLinkImages } from './linksPropertyImages.mjs'
 const ORIGIN = 'https://www.stjohnhouserentals.com'
 export const LINK_CATEGORIES = ['charter-boats', 'weddings', 'information', 'car-rentals', 'vacation-rentals', 'property-for-sale', 'dining-st-john', 'ferry-and-barges', 'scuba-diving']
 
@@ -74,7 +75,7 @@ export function buildSharedLinksCatalog({ pages = [], properties = [], charters 
 export function resolveLinksDirectory(sharedEntries = [], ownEntries = [], settings = {}) {
   const excluded = new Set(settings.excludedSharedIds || [])
   const order = new Map((settings.order || []).map((id, index) => [id, index]))
-  return [...sharedEntries.filter((entry) => !excluded.has(entry.id)), ...ownEntries.filter((entry) => entry.published === true && (!entry.id.startsWith('imported-') || !sharedEntries.some((shared) => sameDirectoryBusiness(entry, shared))))]
+  const resolved = [...sharedEntries.filter((entry) => !excluded.has(entry.id)), ...ownEntries.filter((entry) => entry.published === true && (!entry.id.startsWith('imported-') || !sharedEntries.some((shared) => sameDirectoryBusiness(entry, shared))))]
     .map((entry, index) => ({ entry, index }))
     .sort((a, b) => (order.get(a.entry.id) ?? Number.MAX_SAFE_INTEGER) - (order.get(b.entry.id) ?? Number.MAX_SAFE_INTEGER) || a.index - b.index)
     .map(({ entry }) => {
@@ -82,5 +83,6 @@ export function resolveLinksDirectory(sharedEntries = [], ownEntries = [], setti
       const { id, category, title, url = '', section = '', description = '', imageUrl = '', phones = [], email = '', location = '' } = entry
       return { id, category, title, url, section, description, imageUrl, phones, email, location }
     })
+  return resolvePropertyLinkImages(resolved, sharedEntries)
 }
 import { sameDirectoryBusiness } from './linksBusinessIdentity.mjs'

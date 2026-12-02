@@ -1,0 +1,104 @@
+/* Shared public listing layouts and editor creation previews. */
+.links-category-directory { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 8px; align-items: start; }
+.links-business { min-width: 0; overflow: hidden; border: 1px solid #65736e; background: #f4e4b9a6; }
+.links-business-picture { position: relative; }
+.links-business-picture-link { position: absolute; inset: 0; }
+.links-business-media { position: relative; overflow: hidden; aspect-ratio: 4/3; background: #d6ded1; }
+.links-business-media img { display: block; width: 100%; height: 100%; object-fit: cover; filter: saturate(.85) sepia(.12) contrast(.94); }
+/* Assigned artwork must remain complete even in wide or square card frames. */
+.links-business-media--image { background:#f7f7f3; }
+.links-business-media--image img { object-fit:contain; }
+.links-business-media--location { display: grid; place-items: center; padding: 14px; background: repeating-linear-gradient(35deg,#cdd9be80 0 15px,#e9dfc080 15px 18px); color: #344d42; text-align: center; font: bold 16px/1.25 Georgia,serif; }
+.links-business-location { position: absolute; bottom: 0; left: 0; right: 0; padding: 5px 8px; background: #d6e5e5; color: #3d493d; font: bold 11px/1.2 Arial,sans-serif; }
+.links-business-copy { padding: 8px 10px; }
+.links-business h2 { font: bold 23px/1.05 Georgia,serif; margin: 0 0 6px; letter-spacing: -.025em; overflow-wrap: anywhere; }
+.links-business h2 a { color: #4e638f; text-decoration: none; }
+.links-business h2 a:hover { text-decoration: underline; }
+.links-business-copy>p { margin: 6px 0; font: 14px/1.35 Georgia,serif; }
+.links-business-contact { display: flex; flex-wrap: wrap; gap: 5px 14px; padding-top: 6px; }
+.links-business-contact a { color: #254e65; font: bold 13px/1.4 Arial,sans-serif; overflow-wrap: anywhere; text-underline-offset: 3px; }
+.links-category-empty { grid-column: 1/-1; padding: 14px 6px; margin: 0; }
+.links-category-directory--car-rentals .links-business h2 { padding: 6px 8px; margin: -8px -10px 8px; background: #4e638f; color: #fffdf0; font: bold 20px/1.1 Arial,sans-serif; }
+.links-category-directory--car-rentals .links-business h2 a { color: inherit; }
+.links-category-directory--car-rentals .links-business-contact { background: #eee2ae; padding: 7px; margin: 5px -3px 0; }
+.links-category-directory--charter-boats { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.links-category-directory--charter-boats .links-business-media { aspect-ratio: 16/7; }
+.links-category-directory--charter-boats .links-business h2 { text-transform: uppercase; font-family: 'Arial Black',Arial,sans-serif; }
+.links-category-directory--weddings { grid-template-columns: repeat(4,minmax(0,1fr)); gap: 6px; }
+.links-category-directory--weddings .links-business { border: 3px double #62648b; background: #e8c9d3; }
+.links-category-directory--weddings .links-business-media { aspect-ratio: 4/3; }
+.links-category-directory--weddings .links-business-copy { padding: 6px 8px; }
+.links-category-directory--weddings .links-business h2 { margin-bottom: 3px; font-style: italic; font-size: 21px; }
+.links-category-directory--weddings .links-business-copy>p { margin: 3px 0; font-size: 12px; }
+.links-category-directory--information .links-business { display: grid; grid-template-columns: 100px minmax(0,1fr); }
+.links-category-directory--information .links-business-media { aspect-ratio: 1; }
+.links-category-directory--information .links-business h2 { font-size: 20px; }
+.links-information-sections { display: grid; grid-template-columns: repeat(12,minmax(0,1fr)); gap: 10px; align-items:start; }
+.links-information-menu { position: sticky; z-index: 5; top: 0; grid-column: 1/-1; display: flex; flex-wrap: wrap; gap: 3px; padding: 5px; border-block: 3px double #52616a; background: #efe2bff2; box-shadow: 0 2px 4px #263b3026; }
+.links-information-menu button { flex: 1 1 auto; min-height: 28px; padding: 4px 9px; border: 1px solid #52616a; border-radius: 0; background: #f7edcf; color: #285440; font: bold 13px/1.2 Georgia,serif; cursor: pointer; }
+.links-information-menu button:hover,.links-information-menu button:focus-visible { background: #365f48; color: #fffdf0; outline: 2px solid #fffdf0; outline-offset: -3px; }
+.links-information-group { grid-column: span 6; min-width: 0; padding: 7px 10px 9px; border-top: 4px double #52616a; border-bottom: 1px solid #839087; background: #f4e4b966; }
+.links-information-group>h2:focus { outline: 2px solid #4e638f; outline-offset: 2px; }
+.links-information-group:nth-child(3) { grid-column: span 4; }
+.links-information-group:nth-child(4) { grid-column: span 8; }
+.links-information-group:nth-child(5) { grid-column: 1/-1; }
+.links-information-group>h2 { margin: 0 0 4px; padding: 0 0 4px; border-bottom: 1px solid #52616a; color: #365b43; font: bold 24px/1.1 Georgia,serif; }
+.links-information-list { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 0 18px; margin: 0; padding: 0; list-style: none; }
+.links-information-group:nth-child(3) .links-information-list { grid-template-columns: 1fr; }
+.links-information-group:nth-child(5) .links-information-list { grid-template-columns: repeat(3,minmax(0,1fr)); }
+.links-information-entry { min-width: 0; padding: 6px 2px; border-bottom: 1px dotted #9c9b85; }
+.links-information-entry h3 { display: inline; margin: 0; font: bold 17px/1.2 Georgia,serif; }
+.links-information-entry h3 a { color: #4e638f; text-underline-offset: 2px; }
+.links-information-entry p,.links-information-entry>span { margin: 3px 0 0; color: #3d493d; font: 13px/1.35 Georgia,serif; }
+.links-information-entry .links-business-contact { display: inline-flex; margin-left: 6px; padding: 0; }
+.links-dining-directory { display: grid; gap: 8px; }
+.links-dining-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 7px 9px; border-block: 3px double #426b60; background: #ebc78c66; }
+.links-dining-tools-label { color: #553216; font: bold 14px/1 Arial,sans-serif; }
+.links-dining-pills { display: flex; flex: 1 1 680px; flex-wrap: wrap; gap: 4px; }
+.links-dining-pill { min-height: 28px; padding: 4px 10px; border: 1px solid #426b60; border-radius: 999px; background: #fffdf4; color: #68401e; font: bold 12px/1 Arial,sans-serif; cursor: pointer; }
+.links-dining-pill:hover,.links-dining-pill:focus-visible { background: #f3dfb9; outline: 2px solid #fffdf4; outline-offset: -3px; }
+.links-dining-pill[aria-pressed="true"] { background: #426b60; color: #fff; }
+.links-dining-tools p { margin: 0 0 0 auto; color: #5b4b38; font: bold 12px/1.2 Arial,sans-serif; }
+.links-dining-list { display: grid; gap: 5px; }
+.links-dining-row { display: grid; grid-template-columns: minmax(190px,1.2fr) minmax(140px,.85fr) minmax(135px,.85fr) minmax(95px,.45fr) minmax(145px,.65fr); gap: 8px; align-items: center; min-width: 0; padding: 5px 7px; border: 1px solid #b5a081; background: #fffdf4; }
+.links-dining-row h2 { margin: 0; color: #315f51; font: bold 20px/1.1 Georgia,serif; overflow-wrap: anywhere; }
+.links-dining-cuisine { width: fit-content; margin: 0; padding: 3px 7px; background: #e4edd6; color: #365b43; font: bold 12px/1.3 Arial,sans-serif; }
+.links-dining-location { margin: 0; color: #5c6259; font: 13px/1.35 Arial,sans-serif; }
+.links-dining-inline-action { display: inline-flex; align-items: center; justify-content: center; justify-self: start; min-height: 27px; padding: 4px 8px; border: 1px solid #426b60; background: #f5eedf; color: #315f51; font: bold 11px/1.2 Arial,sans-serif; text-align: center; text-decoration: none; overflow-wrap: anywhere; }
+.links-dining-inline-action:hover,.links-dining-inline-action:focus-visible { background: #426b60; color: #fff; }
+.links-dining-inline-action--phone { border-color: #52715b; background: #eef3e8; color: #365b43; }
+.links-dining-inline-action--phone:hover,.links-dining-inline-action--phone:focus-visible { background: #365b43; color: #fff; }
+.links-dining-inline-action--unavailable { border-color: transparent; background: transparent; color: #81776b; font-weight: normal; }
+.links-category-directory--vacation-rentals .links-business-media { aspect-ratio: 16/9; }
+.links-category-directory--vacation-rentals .links-business { background: #c1e1cf; }
+.links-category-directory--property-for-sale { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.links-category-directory--property-for-sale .links-business { display: grid; grid-template-columns: 40% minmax(0,1fr); background: #b9dce7; }
+.links-category-directory--property-for-sale .links-business-media { aspect-ratio: 4/5; }
+.links-category-directory--ferry-and-barges { grid-template-columns: repeat(2,minmax(0,1fr)); }
+.links-category-directory--ferry-and-barges .links-business { display: grid; grid-template-columns: 42% minmax(0,1fr); background: #c2e1e6; }
+.links-category-directory--ferry-and-barges .links-business-media { aspect-ratio: 5/4; }
+.links-category-directory--scuba-diving .links-business-media { aspect-ratio: 1; }
+.links-category-directory--scuba-diving .links-business { background: #b5ddc8; }
+@media(max-width:1000px) {
+ .links-category-directory { grid-template-columns: repeat(2,minmax(0,1fr)); }
+ .links-category-directory--weddings { grid-template-columns: repeat(3,minmax(0,1fr)); }
+ .links-information-group,.links-information-group:nth-child(3),.links-information-group:nth-child(4) { grid-column: span 12; }
+ .links-information-group:nth-child(5) .links-information-list { grid-template-columns: repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:720px) { .links-category-directory--weddings { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media(max-width:580px) {
+ .links-category-directory { grid-template-columns: minmax(0,1fr); gap: 6px; }
+ .links-category-directory--weddings { grid-template-columns: minmax(0,1fr); }
+ .links-dining-tools { align-items: stretch; flex-direction: column; }
+ .links-dining-pills { flex-basis: auto; }
+ .links-dining-tools p { margin: 0; }
+ .links-dining-row { grid-template-columns: minmax(0,1fr) auto; gap: 5px 8px; }
+ .links-dining-row h2 { grid-column: 1/-1; }
+ .links-dining-location { text-align: right; }
+ .links-dining-inline-action { justify-self: stretch; }
+ .links-information-list,.links-information-group:nth-child(5) .links-information-list { grid-template-columns: minmax(0,1fr); }
+ .links-category-directory--car-rentals .links-business-media { aspect-ratio: 16/9; }
+ .links-business h2 { font-size: 22px; }
+}
+.links-business-media--location { aspect-ratio: auto; min-height: 85px; }
+.links-business .links-business-media--location { aspect-ratio: auto; min-height: 85px; }

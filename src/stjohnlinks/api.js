@@ -1,3 +1,4 @@
+import { resolvePropertyLinkImages } from '../../functions/src/linksPropertyImages.mjs'
 import { defaultCategories } from './categoryConfig'
 export async function directoryRequest({ admin = false, body } = {}) {
   const base = import.meta.env.VITE_API_BASE_URL || '/api'
@@ -29,8 +30,12 @@ export async function directoryRequest({ admin = false, body } = {}) {
     const sharedEntries = buildSharedLinksCatalog({ pages, properties: propertyData.properties, charters: charterData.charters })
     return admin ? { categories: defaultCategories, entries: initialImport.entries, sharedEntries, settings: {}, revision: 0, readOnly: true, importReview: initialImport.review || [], importedAt: initialImport.scrapedAt } : { categories: defaultCategories, entries: resolveLinksDirectory(sharedEntries, initialImport.entries) }
   }
-  if (!response.ok) throw new Error(payload?.message || `Directory request failed (${response.status}).`)
-  return payload
+  if (!response.ok) {
+    const error = new Error(payload?.message || `Directory request failed (${response.status}).`)
+    error.status = response.status
+    throw error
+  }
+  return admin ? payload : { ...payload, entries: resolvePropertyLinkImages(payload?.entries || []) }
 }
 
 export async function linksMediaRequest(action = '', body) {

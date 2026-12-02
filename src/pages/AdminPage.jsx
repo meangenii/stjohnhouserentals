@@ -1342,6 +1342,8 @@ async function loadPageRevisionState(pageKey, requestOptions) {
 }
 
 export function AdminPage() {
+  const [linksContextTarget, setLinksContextTarget] = useState(null)
+  const [linksActionsTarget, setLinksActionsTarget] = useState(null)
   const initialPropertyFormState = createEmptyFormState()
   const initialCharterFormState = createEmptyCharterFormState()
   const [initialAdminEditorLocation] = useState(() => readStoredAdminEditorLocation())
@@ -3892,6 +3894,8 @@ export function AdminPage() {
           ))}
         </select>
       </label>
+    ) : activeTab === 'stjohnlinks' ? (
+      <div ref={setLinksContextTarget} className="admin-links-context-slot" />
     ) : (
       <span className="admin-page-editor-heading-spacer" />
     )
@@ -3949,6 +3953,7 @@ export function AdminPage() {
           {adminToolbarContextSelector}
 
           <div className="admin-page-editor-heading-actions">
+            {activeTab === 'stjohnlinks' ? <div ref={setLinksActionsTarget} className="admin-page-editor-heading-actions" /> : null}
             {activeTab === 'site-shell' ? (
               <div className="admin-page-editor-heading-tool-group">
                 <EditorIconButton icon={RefreshCw} label="Refresh site shell" onClick={handleReloadSiteShell} />
@@ -4231,7 +4236,7 @@ export function AdminPage() {
       </section>
 
       <section className={`page-section admin-shell${activeTab === 'pages' ? ' admin-shell--page-editor' : ''}`}>
-        {activeTab === 'stjohnlinks' ? <LinksEditor /> : null}
+        {activeTab === 'stjohnlinks' ? <LinksEditor contextTarget={linksContextTarget} actionsTarget={linksActionsTarget} /> : null}
         <div className="admin-panel-stack">
           {activeTab === 'site-shell' ? (
             <section className="admin-panel admin-panel--page-editor">

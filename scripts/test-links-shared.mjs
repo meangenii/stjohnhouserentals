@@ -37,3 +37,13 @@ assert.equal(resolved[1].id, ferry.id)
 assert.ok(!resolved.some((entry) => entry.id === car.id || entry.id === 'draft'))
 assert.ok(resolved.every((entry) => !('sourceLabel' in entry) && !('sourceKey' in entry)))
 console.log('Shared Links: structured adapters, safe public projection, stable exclusions, unified order, and live source resolution passed.')
+
+const weddingHome = {id: 'own-wedding-home', category: 'weddings', title: 'Wedding venue', url: 'https://stjohnhouserentals.com/rental-properties/villa/?ref=weddings#photos', imageUrl: '', published: true}
+const venue = resolveLinksDirectory(shared, [weddingHome]).find((entry) => entry.id === weddingHome.id)
+assert.equal(venue.imageUrl, properties[0].heroImage.url, 'Wedding house links reuse the published rental photo')
+assert.equal(venue.url, weddingHome.url, 'The original destination is preserved')
+assert.equal(weddingHome.imageUrl, '', 'Resolving a photo never mutates the CMS entry')
+assert.equal(resolveLinksDirectory(shared, [{...weddingHome, imageUrl: 'https://images.example/custom.jpg'}]).find((entry) => entry.id === weddingHome.id).imageUrl, 'https://images.example/custom.jpg', 'Explicit photos take precedence')
+assert.equal(resolveLinksDirectory(shared, [{...weddingHome, url: 'https://other.example/rental-properties/villa'}]).find((entry) => entry.id === weddingHome.id).imageUrl, '', 'External sites with similar paths cannot match a rental')
+assert.equal(resolveLinksDirectory([], [weddingHome])[0].imageUrl, '', 'Missing properties do not invent images')
+assert.equal(resolveLinksDirectory(shared, [weddingHome], {excludedSharedIds: shared.filter((entry) => entry.category === 'vacation-rentals').map((entry) => entry.id)}).find((entry) => entry.id === weddingHome.id).imageUrl, properties[0].heroImage.url, 'Photos can be reused when the rental card is excluded from its directory')

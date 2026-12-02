@@ -306,6 +306,14 @@ img {
     0 4px 10px rgba(7, 26, 54, 0.2);
 }
 
+/* Compact return action for admin screens. */
+.admin-mode-toggle--back {
+  min-height: 32px;
+  padding: 0.35rem 0.65rem;
+  font-size: 0.8rem;
+  line-height: 1.2;
+}
+
 .admin-mode-toggle-icon {
   font-size: 1.05rem;
   line-height: 1;

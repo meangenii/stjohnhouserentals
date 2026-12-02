@@ -1,3 +1,4 @@
+import './directoryCards.css'
 import { useEffect, useRef, useState } from 'react'
 import { buildPhoneHref, formatPhoneNumber } from '../lib/contactLinks'
 import { buildRestaurantOnlineHref } from '../lib/restaurantLinks'
@@ -59,7 +60,7 @@ function DirectoryPicture({ entry }) {
   const source = entry.imageUrl || generatedSource
   const displaySource = source && !failed ? source : ''
   const showFallback = !displaySource
-  return <div ref={holder} className={`links-business-media${showFallback ? ' links-business-media--location' : ''}`}>
+  return <div ref={holder} className={`links-business-media${showFallback ? ' links-business-media--location' : ''}${entry.imageUrl && displaySource ? ' links-business-media--image' : ''}`}>
     {displaySource && <img
       src={displaySource}
       alt={entry.imageUrl ? entry.title : `${entry.title} website preview`}

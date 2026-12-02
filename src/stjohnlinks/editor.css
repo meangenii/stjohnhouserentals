@@ -54,7 +54,6 @@
 .links-category-controls { display:flex; gap:8px; align-items:center; width:100%; overflow-x:auto; padding:2px 0 5px; white-space:nowrap; }
 .links-category-controls>label { display:flex; flex:0 0 auto; grid-template-columns:none; gap:4px; align-items:center; margin:0; }
 .links-category-name-control input { width:240px; }
-.links-layout-control select { width:170px; }
 .links-category-controls .links-editor-checkbox { align-self:center; }
 .links-category-controls .links-editor-add-category { margin-left:auto; }
 .links-editor-category-settings>.links-homepage-editor { margin-top:3px; padding:5px 6px; background:#fff; }
@@ -147,3 +146,36 @@
   .links-card-live-preview--weddings .links-card-live-copy,.links-card-live-preview--information .links-card-live-copy,.links-card-live-preview--car-rentals .links-card-live-copy,.links-card-live-preview--property-for-sale .links-card-live-copy { border-top:8px solid var(--links-card-color); border-left:0; }
   .links-card-live-preview--car-rentals { grid-template-rows:90px 80px; min-height:170px; height:170px; }
 }
+
+/* Native color controls stay in the toolbar, outside clipped dropdown menus. */
+.links-editor .links-color-control input[type=color] { width:36px; height:28px; min-height:28px; padding:2px; cursor:pointer; flex:none; }
+
+.links-preset-palettes { display:flex; flex-wrap:wrap; gap:6px 20px; padding:5px 0; }
+.links-preset-row { display:flex; flex-wrap:wrap; align-items:center; gap:6px; }
+.links-preset-row>span { min-width:110px; }
+.links-editor .links-preset-row .links-color-swatch:hover { border-color:#202020; outline:1px solid #202020; }
+
+.links-preset-row .links-color-control { display:flex; align-items:center; gap:5px; margin:0 0 0 6px; white-space:nowrap; }
+
+.links-category-dialog { width:min(460px,calc(100vw - 24px)); max-height:90dvh; overflow:auto; padding:20px; border:1px solid #8a8a8a; color:#202020; background:#fff; font:14px/1.4 "Segoe UI",Tahoma,sans-serif; }
+.links-category-dialog::backdrop { background:#0007; }
+.links-category-dialog h2 { margin:0 0 14px; font-size:20px; }
+.links-category-dialog label { display:grid; gap:4px; margin:12px 0; }
+.links-category-dialog input,.links-category-dialog select { width:100%; min-height:36px; padding:6px 8px; font:inherit; }
+.links-category-dialog .links-new-category-preview { display:block; margin-top:16px; }
+.links-category-dialog .links-new-category-preview .links-ad { width:100%; }
+.links-category-dialog .links-new-category-preview h3 { font-size:28px; }
+.links-category-dialog .links-category-dialog-note { font-size:12px; color:#555; }
+.links-category-dialog-actions { display:flex; justify-content:flex-end; gap:8px; margin-top:16px; }
+.links-category-dialog-actions button { min-height:36px; padding:6px 12px; cursor:pointer; font:inherit; }
+
+.links-listing-layout-control select { width:250px; }
+.links-new-listing-preview { margin:16px 0; padding:10px; border:1px solid #ccc; background:#f0f0eb; }
+.links-new-listing-preview .links-category-directory { grid-template-columns:minmax(0,1fr); }
+.links-new-listing-preview .links-information-group { grid-column:1/-1; }
+.links-new-listing-preview .links-dining-row { grid-template-columns:minmax(0,1fr); }
+
+.links-editor .links-card-visibility-toggle,.links-editor .links-card-edit-toggle { position:absolute; top:28px; z-index:6; min-height:28px; padding:3px 8px; border:1px solid #666; background:#fff; color:#202020; box-shadow:0 1px 3px #0003; font:12px/1.3 "Segoe UI",sans-serif; }
+.links-editor .links-card-visibility-toggle { right:8px; }
+.links-editor .links-card-edit-toggle { left:8px; }
+.links-editor .links-visibility-note { margin:5px 0; color:#444; }

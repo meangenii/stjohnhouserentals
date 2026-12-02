@@ -56,13 +56,13 @@ Category and directory edits write only `cmsSites/stjohnlinks/content/directory`
 
 `GET /api/sites/stjohnlinks/directory` returns the current published shared catalog, filtered by published exclusions, combined with published Links-only entries in published display order. No source labels appear to visitors.
 
-Authenticated `GET /api/admin/sites/stjohnlinks/directory` returns draft Links-only entries, current published shared records, draft settings, and revision. `PUT` accepts `entries`, `categories`, `settings: { excludedSharedIds, order }`, `revision`, and `publish`. A Firestore transaction rejects stale revisions with 409. Saving a draft leaves published entries/settings untouched. Publishing atomically updates entries, categories, visibility, exclusions, and order. Source records are not persisted in the Links document. Older callers omitting settings or categories preserve the current draft values rather than clearing them.
+Authenticated `GET /api/admin/sites/stjohnlinks/directory` returns draft Links-only entries, current published shared records, draft settings, and revision. `PUT` accepts `entries`, `categories`, `settings: { excludedSharedIds, order }`, `revision`, and `publish`. A Firestore transaction rejects stale revisions with 409. Saving a draft leaves published entries/settings untouched. Publishing atomically promotes the previously saved entries, categories, visibility, exclusions, and order. Publish requests contain only `revision` and `publish: true`; requests that include content are rejected, and stale revisions cannot publish. Source records are not persisted in the Links document. Older callers omitting settings or categories preserve the current draft values rather than clearing them.
 
-Each category has a stable ID, editable navigation name, visibility, homepage column, color, and directory layout. The category page header always uses the homepage card image, title, and subtitle. Existing built-in photos remain available as defaults. New visible categories require a Links-folder card image before publishing. Existing categories cannot be deleted: hiding preserves their links and settings. Hidden categories and their entries are removed from the public API, home grid, and menu; direct fragment links to a hidden category return to the directory. The frontend waits for published configuration before showing categories.
+Each category has a stable ID, editable navigation name, visibility, homepage column, color, and directory layout. The category page header always uses the homepage card image, title, and subtitle. Existing built-in photos remain available as defaults. New visible categories require a media-library card image before publishing. Existing categories cannot be deleted: hiding preserves their links and settings. Hidden categories and their entries are removed from the public API, home grid, and menu; direct fragment links to a hidden category return to the directory. The frontend waits for published configuration before showing categories.
 
-The Links editor has its own media picker for `media/stjohnlinks`. Authenticated `GET /api/admin/sites/stjohnlinks/media` lists only that folder and its descendants. `POST .../upload` fixes the folder and owner server-side; uploads create the reserved folder metadata when needed. `POST .../folder` explicitly initializes the folder without an upload. `DELETE .../assets/:id` is scoped to Links assets. A GET never creates Firestore records: an empty library shows the reserved root in memory until an authorized upload or folder action.
+The Links editor uses the same `AdminMediaManager` picker and authenticated `/api/admin/media/library` library as House Rentals. Category and listing images may reference expected-bucket Firebase Storage objects under `media/`, including shared House Rentals images. Selecting an image updates only the local draft until the user saves. Existing Links-only media endpoints remain available for older clients; the shared library retains its existing folder and authentication boundaries.
 
-General media routes exclude Links records/folders and reject cross-scope creation, uploads, moves, deletion, conversion, and usage inspection. Generic page, property, charter, shell, and social content validation rejects pasted Links-folder URLs, including encoded references. Links-only image fields accept only HTTPS URLs in the expected Firebase bucket and reserved object prefix. Shared source photos continue to display from their source catalog without making the source library available in the Links picker. These are editor/API boundaries using the same administrators; published photos remain publicly readable for website visitors. Direct Firestore and Storage client writes remain denied by existing rules.
+General media routes exclude Links records/folders and reject cross-scope creation, uploads, moves, deletion, conversion, and usage inspection. Generic page, property, charter, shell, and social content validation rejects pasted Links-folder URLs, including encoded references. Links image fields accept HTTPS URLs in the expected Firebase bucket under the media object prefix. Shared source photos continue to display from their source catalog without making the source library available in the Links picker. These are editor/API boundaries using the same administrators; published photos remain publicly readable for website visitors. Direct Firestore and Storage client writes remain denied by existing rules.
 
 No seed, import, copy, recovery mutation, or automatic write is performed when loading either site.
 
@@ -86,3 +86,37 @@ The dedicated `stjohnlinks` Hosting site is provisioned in the `st-john-house-re
 6. Finish privacy/legacy URL handling, canonical metadata, sitemap, robots, and domain configuration before DNS cutover.
 
 The root `npm run deploy` still deploys the rental frontend. Existing backup/recovery tools have not been extended to `cmsSites`; confirm backup coverage before storing production Links-only content/settings.
+
+### Category colors
+
+The Links editor exposes native Heading color and Background color controls for each category, with immediate homepage previews and Reset colors to restore the reference palette. The optional `backgroundColor` category field accepts a six-digit hex color, is validated by Functions, and follows the existing draft/publish boundaries. Deploy the updated Functions code before saving background colors against a deployed API.
+
+
+The Links tab uses the shared admin command bar: category selection appears beside the section selector, and View on site, Publish directory, Save draft, and draft status appear in the header alongside Sign out. The editor portals its controls into header slots so actions operate on the current local draft.
+
+Directory links to House Rentals property pages reuse the matching published vacation-rental photo when no image has been selected explicitly. Matching uses the House Rentals hostname and property path; category placement and link destinations stay unchanged. This applies to wedding venues as well as other categories and requires no CMS data writes. The public client also resolves images from the published directory response for compatibility with the currently deployed API.
+
+
+Adding a category opens a named dialog with a required category name, a required Page type choice using nine descriptive layout names, and a live example preview. The chosen `listingLayout` applies to every listing inside the category, independently of its homepage `layout`. Older categories without `listingLayout` retain their current layout. Example images are illustrative and are not copied into the new draft. Cancel leaves the directory unchanged; the Page type selector can change listing presentation later, while the homepage card retains its existing template.
+
+
+Each homepage card in the Links editor has a Hide card / Show card action, synchronized with the category visibility checkbox. Hiding remains a draft change until publishing; published hidden categories lose their homepage card, navigation link, and public listings while retaining their editable content.
+
+
+The Links header includes Reset (Discard changes), shown only for unsaved edits. After confirmation it restores the in-memory snapshot from the last successful load, save, or publication, including category settings, new categories, links, visibility, and order. It makes no API request or data write. Cancelling keeps all edits, and a discarded new category returns selection to an existing category.
+
+Listing presentation styles live in `src/stjohnlinks/directoryCards.css`, shared by the public directory and the new-category layout preview so the preview uses the same card templates.
+
+
+Links save/publish controls follow the Properties editor: Reset and Save draft appear only while local edits differ from the saved snapshot; Saving... and Publishing... show the active operation and disable duplicate actions. Publish draft appears only when saved content differs from the published version and is disabled while local edits exist. Saving never publishes. Publication uses only the saved revision, with no confirmation dialog or implicit save. The API returns `publication.hasUnpublishedChanges`; Draft saved / Live version current reflect that server state. Failed operations preserve the draft and remain retryable.
+
+Revision conflicts expose Load latest version, which reads the latest saved draft without writing content; unsaved edits remain in place until that action is chosen. Save/publish feedback uses the shared admin feedback styling above the editor.
+
+
+New categories require an explicit Page type instead of defaulting to Information. Page types are Large Photo Cards, Photo Card Grid, Photo & Details Side by Side, Compact Photo Cards, Filterable List, Grouped Resource List, Contact Cards, Compact Side-by-Side Cards, and Square Photo Cards. These labels retain the existing `listingLayout` IDs for compatibility. Only Grouped Resource List exposes Resource group / + Group controls. Existing categories can change Page type without renaming their category or changing their homepage card layout.
+
+
+The Links settings toolbar exposes Page type without a Homepage layout selector. Homepage card templates remain stored and preserved. The shared admin return button is a compact text-only Back action.
+
+
+Assigned directory images use contain sizing inside each page type?s image frame, preserving complete book covers, artwork, and photos without cropping. Generated website previews keep their existing sizing.

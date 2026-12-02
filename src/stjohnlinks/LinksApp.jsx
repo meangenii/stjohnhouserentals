@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 import { flushSync } from 'react-dom'
-import { defaultCategories, categoryImage, categoryInk, categoryLayoutId } from './categoryConfig'
+import { defaultCategories, categoryImage, categoryBackground, categoryInk, categoryLayoutId } from './categoryConfig'
 import { directoryRequest } from './api'
-import beach from './beach.webp'
+import beach from './images/homepage-hero.webp'
 import { animateCardLayout } from './cardMotion'
 import { CategoryDirectory } from './CategoryDirectory'
 
@@ -82,7 +82,7 @@ export default function LinksApp() {
         </header>
         {pageNavigation}
         <section className="links-detail-body" aria-label={category ? `${category.label} resources` : 'Listing information'}>
-          <CategoryDirectory category={category?.layout || categories.find((item) => item.id === listing.category)?.layout || listing.category} entries={category ? related : [listing]} sections={category?.sections || []} status={directory.status} />
+          <CategoryDirectory category={category?.listingLayout || category?.layout || categories.find((item) => item.id === listing.category)?.listingLayout || categories.find((item) => item.id === listing.category)?.layout || listing.category} entries={category ? related : [listing]} sections={category?.sections || []} status={directory.status} />
         </section>
       </main>
     </div>
@@ -97,7 +97,7 @@ export default function LinksApp() {
     <main id="directory" aria-label="Island directory">
       <div className="links-grid">
         {categoryColumns.map((column, index) => <div className="links-column" key={index}>
-        {column.map((item) => <a key={item.id} data-style={item.style} href={`#category/${item.id}`} onClick={(event) => openCard(event, `#category/${item.id}`)} aria-label={item.label} className={`links-ad links-ad-category--${item.id} links-ad--${categoryLayoutId(item.layout)} links-home-card links-home-card--${categoryLayoutId(item.layout)}`} style={{ viewTransitionName: `card-${item.id}` }}>
+        {column.map((item) => <a key={item.id} data-style={item.style} href={`#category/${item.id}`} onClick={(event) => openCard(event, `#category/${item.id}`)} aria-label={item.label} className={`links-ad links-ad-category--${item.id} links-ad--${categoryLayoutId(item.layout)} links-home-card links-home-card--${categoryLayoutId(item.layout)}`} style={{ backgroundColor: categoryBackground(item), viewTransitionName: `card-${item.id}` }}>
           <p className="links-ad-category" style={{ backgroundColor: categoryInk(item), viewTransitionName: `label-${item.id}` }}>{item.label}</p>
           {categoryImage(item) && <img className="links-category-photo" src={categoryImage(item).src} alt={categoryImage(item).alt} loading="lazy" style={{ viewTransitionName: `photo-${item.id}` }} />}
           <h3 style={{ viewTransitionName: `title-${item.id}` }}>{item.card.title}</h3><p style={{ viewTransitionName: `description-${item.id}` }}>{item.card.subtitle}</p>
