@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { getAdminIdToken } from '../lib/adminAuth'
-import { loadAdminMediaLibrary, normalizeAdminMediaSearchValue } from '../lib/adminMediaLibrary'
+import { loadAdminMediaLibrary } from '../lib/adminMediaLibrary'
 import {
   createAdminSocialPost,
   deleteAdminSocialPost,
@@ -13,6 +13,7 @@ import {
   updateAdminSocialPost,
   uploadAdminSocialVideo,
 } from '../lib/adminSocialApi'
+import { getPropertyMediaEntries } from '../lib/socialPropertyMedia'
 import { getSocialVideoWarnings } from '../lib/socialVideo'
 import { listAllProperties } from '../lib/propertyRepository'
 import { buildRemoteImageUrl } from '../lib/remoteImage'
@@ -94,36 +95,6 @@ function promptForPlatformAction(post, actionLabel) {
   return platforms.filter((platform) => normalized.split(/[\s,]+/).includes(platform))
 }
 
-function getPropertyMediaEntries(library, property) {
-  const propertySlug = normalizeAdminMediaSearchValue(property?.slug)
-  const propertyName = normalizeAdminMediaSearchValue(property?.name)
-
-  if (!propertySlug && !propertyName) {
-    return []
-  }
-
-  return (Array.isArray(library?.entries) ? library.entries : [])
-    .filter((entry) => {
-      if (entry?.ownerType !== 'property') {
-        return false
-      }
-
-      const ownerKey = normalizeAdminMediaSearchValue(entry.ownerKey)
-      const ownerName = normalizeAdminMediaSearchValue(entry.ownerName)
-      const folderPath = normalizeAdminMediaSearchValue(entry.folderPath)
-
-      return (
-        (propertySlug && (ownerKey === propertySlug || folderPath.endsWith(`/properties/${propertySlug}`) || folderPath.includes(`/properties/${propertySlug}/`)))
-        || (propertyName && ownerName === propertyName)
-      )
-    })
-    .sort((left, right) => {
-      const leftHero = String(left?.fileName ?? '').toLowerCase().includes('hero') ? 0 : 1
-      const rightHero = String(right?.fileName ?? '').toLowerCase().includes('hero') ? 0 : 1
-
-      return leftHero - rightHero || String(left?.fileName ?? '').localeCompare(String(right?.fileName ?? ''))
-    })
-}
 
 function comparePropertyNames(left, right) {
   return String(left?.name ?? '').localeCompare(String(right?.name ?? ''), undefined, { sensitivity: 'base' })
@@ -326,7 +297,7 @@ function SocialPostCard({
                   })}
                 </div>
               ) : (
-                <p className="admin-note">No media library images found for this property.</p>
+                <p className="admin-note">No gallery or media library images found for this property.</p>
               )}
             </div> : <p className="admin-note">Video attachment retained. Create a new post to use a different video.</p>}
           </>
@@ -519,7 +490,7 @@ export function AdminSocialMediaPanel({ authUser }) {
       setMediaState({ status: 'loading', entries: [], message: '' })
 
       try {
-        const library = await loadAdminMediaLibrary()
+        const library = await loadAdminMediaLibrary({ forceRefresh: true })
 
         if (cancelled) {
           return
@@ -529,7 +500,7 @@ export function AdminSocialMediaPanel({ authUser }) {
         setMediaState({
           status: 'ready',
           entries,
-          message: entries.length > 0 ? '' : 'No media library images found for this property.',
+          message: entries.length > 0 ? '' : 'No gallery or media library images found for this property.',
         })
       } catch (error) {
         if (!cancelled) {

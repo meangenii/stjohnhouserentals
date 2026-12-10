@@ -31,6 +31,8 @@ Editing locks identify each browser tab with a lease retained across same-tab re
 
 If the editor reports another tab under your account, close any other editor tabs and choose **Take Over Editing** to continue immediately. This changes editing ownership; it does not restore or overwrite page content. Deploy Functions to apply changes to the lock policy. Run `npm run test:edit-locks` for the local mocked lock regression checks.
 
+The Social photo picker includes the selected property's saved hero and gallery photos, plus matching property media-library images, with duplicate URLs removed. It refreshes the media library when the selected property changes. This frontend change requires a Hosting deployment. Gallery-picker regression checks run with `npm run test:social-posts`.
+
 ## Social video posts
 
 In the admin Social composer, select a property, enter a caption, choose platforms, then select an image or choose a video from your PC. The video preview and advisory size, format, duration, and width checks run locally in the browser. Warnings never disable publishing. The browser cannot fully verify codecs; MP4/MOV with H.264/HEVC video and AAC audio works best. The 300 MB Instagram size warning is conservative guidance, not a CMS upload limit.
