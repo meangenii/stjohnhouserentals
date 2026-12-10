@@ -68,3 +68,13 @@ npm run snapshot:site
 npm run analyze:listings
 npm run audit:property-template
 ```
+
+### Delete a property
+
+In the Firebase admin property editor, select a saved property and choose **Delete property**. Confirming removes the listing from the public site and removes its referenced Firebase images from active Storage paths and the media library, including pasted URLs from the configured bucket. Private recovery copies are retained before any existing file is removed. Images referenced by another property, charter, structured page, or site shell (including stored drafts and published versions) are kept. External images, other buckets, St. John Links assets, and unreferenced files are not deleted.
+
+The authenticated admin endpoint is `POST /admin/properties/delete` with `originalSlug` and `expectedUpdatedAt`. A pending deletion blocks property edits and hides the public listing while images are removed. If cleanup fails, select the property and retry **Delete property**; completed image deletions are safe to retry. An empty deletion envelope prevents automatic seed synchronization from recreating the property; its private recovery record retains the draft, publication, and recovery paths. Recovery objects are under `private/property-deletions/` with public download tokens removed. Explicit owner recovery/reset operations can replace that marker. Deletion is disabled on staging because its storage is shared with production.
+
+Content and media write requests use a shared Firestore operation gate; deletion acquires exclusive access so another editor cannot add a shared reference while image cleanup runs. Stale editor requests containing previously deleted Firebase image URLs are rejected. Expired operation leases recover after eleven minutes (longer than the API execution limit).
+
+Run `npm run test:property-deletion` for isolated deletion checks and `npm run test:editor-api-emulator` for the authenticated workflow against Auth, Firestore, Functions, and Storage demo emulators. Deploy both Hosting and Functions using the documented Firebase deployment flow to enable the action.

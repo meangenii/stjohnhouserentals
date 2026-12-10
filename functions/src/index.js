@@ -1,3 +1,5 @@
+const { withContentMutationGate, needsContentMutationGate, assertNoDeletedPropertyImages } = require('./contentMutationGate')
+const { deletePropertyRecord } = require('./propertyDeletion')
 const { onRequest } = require('firebase-functions/v2/https')
 const { handleLinksDirectoryRequest } = require('./linksDirectoryRoutes')
 const { handleLinksMediaRequest } = require('./linksMediaRoutes')
@@ -764,6 +766,13 @@ async function handleSiteApiRequest(request, response, { serviceName, databaseId
         checkedAt: new Date().toISOString(),
         property: savedProperty,
       })
+      return
+    }
+
+    if (request.method === 'POST' && path === 'admin/properties/delete') {
+      const adminUser = await requireAdminUser(request)
+      const result = await deletePropertyRecord(request.body?.originalSlug, adminUser, request.body?.expectedUpdatedAt)
+      response.json({ source: 'firestore', deleted: result })
       return
     }
 
@@ -1967,9 +1976,29 @@ function createSiteApiFunction({ serviceName, mode, resolveDatabaseId, functionO
       return
     }
 
-    return runWithRuntimeContext({ databaseId, mode }, async () =>
-      handleSiteApiRequest(request, response, { serviceName, databaseId, mode }),
-    )
+    return runWithRuntimeContext({ databaseId, mode }, async () => {
+      const path = normalizeRequestPath(request.path)
+      if (!needsContentMutationGate(path, request.method)) {
+        return handleSiteApiRequest(request, response, { serviceName, databaseId, mode })
+      }
+      const sendJson = response.json.bind(response)
+      let payload
+      try {
+        await requireAdminUser(request)
+        // Finish releasing the operation lease before acknowledging the write.
+        // Functions may suspend background work once a response has been sent.
+        response.json = (value) => { payload = value; return response }
+        await withContentMutationGate(path === 'admin/properties/delete', async () => {
+          await assertNoDeletedPropertyImages(request.body)
+          return handleSiteApiRequest(request, response, { serviceName, databaseId, mode })
+        })
+        response.json = sendJson
+        if (payload !== undefined) return response.json(payload)
+      } catch (error) {
+        response.json = sendJson
+        if (!response.headersSent) sendError(response, error, request.path)
+      }
+    })
   })
 }
 

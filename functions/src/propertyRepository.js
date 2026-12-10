@@ -837,6 +837,7 @@ function buildPropertyPublicationState(envelope) {
 }
 
 function buildPropertyViewFromStoredRecord(record, documentId = '', { mode = 'public' } = {}) {
+  if (record?.deleted || (record?.deletionPending && mode !== 'admin')) return null
   const envelope = normalizeStoredPropertyEnvelope(record, documentId)
   const selectedRecord = mode === 'admin' ? envelope.draft ?? envelope.published : envelope.published
 
@@ -1379,6 +1380,9 @@ exports.savePropertyRecord = async function savePropertyRecord(draft, originalSl
     const currentDocument = propertyDocuments.find((document) => document.id === normalizedOriginalSlug)
     const currentEnvelope = currentDocument ? normalizeStoredPropertyEnvelope(currentDocument.data, currentDocument.id) : null
 
+    if (currentDocument?.data?.deleted || currentDocument?.data?.deletionPending) {
+      throw new HttpError(409, 'This property is deleted or awaiting image cleanup. Retry deletion to finish.')
+    }
     if (currentDocument) {
       assertExpectedUpdatedAtMatches(currentDocument.data.updatedAt, expectedUpdatedAt, () =>
         createPropertyConflictError(currentDocument.data, currentDocument.id),
@@ -1449,6 +1453,7 @@ exports.publishPropertyRecord = async function publishPropertyRecord(originalSlu
     }
 
     const currentData = currentSnapshot.data()
+    if (currentData.deleted || currentData.deletionPending) throw new HttpError(409, 'Property deletion is in progress.')
     const currentEnvelope = normalizeStoredPropertyEnvelope(currentData, currentSnapshot.id)
 
     assertExpectedUpdatedAtMatches(currentData.updatedAt, expectedUpdatedAt, () =>
@@ -1502,6 +1507,7 @@ exports.setPropertyActiveState = async function setPropertyActiveState(originalS
     }
 
     const currentData = snapshot.data()
+    if (currentData.deleted || currentData.deletionPending) throw new HttpError(409, 'Property deletion is in progress.')
     const currentEnvelope = normalizeStoredPropertyEnvelope(currentData, documentId)
     const nextActive = active !== false
     const nextDraftSource = currentEnvelope.draft ?? currentEnvelope.published
@@ -1554,6 +1560,7 @@ async function readPropertyFieldPatchForTransaction(transaction, docRef, fieldPa
   }
 
   const currentData = snapshot.data()
+  if (currentData.deleted || currentData.deletionPending) throw new HttpError(409, 'Property deletion is in progress.')
   const currentEnvelope = normalizeStoredPropertyEnvelope(currentData, documentId)
   const nextDraftSource = currentEnvelope.draft ?? currentEnvelope.published
 

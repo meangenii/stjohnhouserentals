@@ -9,11 +9,11 @@ const firebaseConfigDirectory = join(tmpdir(), 'genericcms-firebase-config')
 const firebaseConfigStoreDirectory = join(firebaseConfigDirectory, 'configstore')
 const testCommand = process.platform === 'win32'
   ? 'scripts\\test-editor-api-emulator.cmd'
-  : 'node ./scripts/test-editor-api-emulator.mjs'
-const firebaseArgs = ['emulators:exec', '--only', 'auth,firestore,functions', '--project', PROJECT_ID, '--log-verbosity', 'QUIET', testCommand]
+  : 'node ./scripts/test-editor-api-emulator.mjs && node ./scripts/test-property-deletion-emulator.mjs'
+const firebaseArgs = ['emulators:exec', '--only', 'auth,firestore,functions,storage', '--config', 'firebase.emulator-tests.json', '--project', PROJECT_ID, '--log-verbosity', 'QUIET', testCommand]
 const executable = process.platform === 'win32' ? process.env.ComSpec || 'cmd.exe' : firebaseExecutable
 const executableArgs = process.platform === 'win32'
-  ? ['/d', '/s', '/c', `${firebaseExecutable} emulators:exec --only auth,firestore,functions --project ${PROJECT_ID} --log-verbosity QUIET ${testCommand}`]
+  ? ['/d', '/s', '/c', `${firebaseExecutable} emulators:exec --config firebase.emulator-tests.json --only auth,firestore,functions,storage --project ${PROJECT_ID} --log-verbosity QUIET ${testCommand}`]
   : firebaseArgs
 
 mkdirSync(firebaseConfigStoreDirectory, { recursive: true })

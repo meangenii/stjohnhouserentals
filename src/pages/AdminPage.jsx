@@ -40,6 +40,7 @@ import {
   listAllProperties,
   publishAdminProperty,
   saveAdminProperty,
+  deleteAdminProperty,
   setAdminPropertyActiveState,
 } from '../lib/propertyRepository'
 import { buildPropertyLocationOptions } from '../lib/propertyLocationFilters'
@@ -2475,6 +2476,26 @@ export function AdminPage() {
     await persistPropertyForm(formState)
   }
 
+  async function handleDeleteProperty() {
+    if (propertyActionBusy || !propertySaveEnabled || editorState.mode !== 'edit') return
+    if (!window.confirm(`Permanently delete ${savedFormState.name || 'this property'} and its associated images? Images used elsewhere will be kept. Unsaved edits will be discarded. This cannot be undone from this editor.`)) return
+    const slug = savedFormState.originalSlug || editorState.activeSlug
+    setSaveStatus('deleting')
+    try {
+      const result = await deleteAdminProperty(slug, {
+        ...(await getAdminRequestOptions()), expectedUpdatedAt: propertyPublication?.savedAt ?? null,
+      })
+      setWorkspaceState((current) => ({ ...current, properties: current.properties.filter((property) => property.slug !== editorState.activeSlug) }))
+      openCreateForm()
+      setPropertyConflict(null)
+      setSaveStatus('idle')
+      setFeedback(`Deleted the property and ${result.deletedImages} image(s). ${result.sharedImages} shared image(s) kept.`)
+    } catch (error) {
+      setSaveStatus('error')
+      setFeedback(`${error.message || 'Unable to delete property.'} If image cleanup started, retry Delete property to finish.`)
+    }
+  }
+
   async function handlePublishProperty() {
     const sessionAtStart = propertyEditorSessionRef.current
 
@@ -3802,7 +3823,7 @@ export function AdminPage() {
   const propertySaveEnabled =
     propertyEditingEnabled && (!propertyUsesFirebase || Boolean(authState.user)) && propertyLock.isReady
   const propertyHasPendingPublication = hasPendingPublication(propertyPublication)
-  const propertyActionBusy = saveStatus === 'saving' || saveStatus === 'publishing'
+  const propertyActionBusy = saveStatus === 'saving' || saveStatus === 'publishing' || saveStatus === 'deleting'
   const propertyPublishVisible = propertyUsesFirebase && editorState.mode === 'edit' && propertyHasPendingPublication
   const propertyPublishEnabled = propertyPublishVisible && propertySaveEnabled && !propertyDirty && !propertyActionBusy
   const propertyPreviewToggleVisible = Boolean(formState)
@@ -4111,6 +4132,15 @@ export function AdminPage() {
                         ? 'Set draft inactive'
                         : 'Set draft active'}
                   </button>
+                  {propertyUsesFirebase && editorState.mode === 'edit' ? (
+                    <EditorIconButton
+                      disabled={!propertySaveEnabled || propertyActionBusy}
+                      icon={Trash2}
+                      label={saveStatus === 'deleting' ? 'Deleting property' : 'Delete property'}
+                      tone="danger"
+                      onClick={handleDeleteProperty}
+                    />
+                  ) : null}
                 </div>
 
                 <div className="admin-page-editor-heading-save-actions">

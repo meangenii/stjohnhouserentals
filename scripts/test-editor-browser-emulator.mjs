@@ -141,6 +141,7 @@ try {
     }
   })
 
+  const initialRevisions = page.waitForResponse((response) => /\/api\/admin\/content\/pages\/[^/]+\/revisions$/.test(new URL(response.url()).pathname))
   await page.goto(`http://127.0.0.1:${address.port}/admin`)
   try {
     await page.locator('.admin-section-select select').waitFor({ timeout: 20000 })
@@ -151,6 +152,7 @@ try {
   assert.equal(await page.locator('.admin-section-select select').inputValue(), 'pages')
   assert.equal(await page.getByRole('button', { name: 'Sign in with Google', exact: true }).count(), 0)
 
+  await (await initialRevisions).json()
   await page.getByRole('button', { name: 'New page', exact: true }).click()
   await page.getByLabel('Page Title', { exact: true }).fill(PAGE_TITLE)
   assert.equal(await page.getByLabel('URL Path', { exact: true }).inputValue(), `/${PAGE_KEY}`)
@@ -161,7 +163,7 @@ try {
   await page.getByRole('button', { name: 'Hero Banner', exact: true }).click()
   const inspector = page.getByRole('complementary', { name: 'Inspector' })
   await inspector.waitFor()
-  await inspector.locator('label:has(> span:text-is("Title")) textarea').fill('Authenticated browser editor')
+  await inspector.getByRole('textbox', { name: 'Title', exact: true }).fill('Authenticated browser editor')
   await page.getByRole('heading', { name: 'Authenticated browser editor', exact: true }).waitFor()
 
   const saveDraft = page.getByRole('button', { name: 'Save draft', exact: true })
@@ -180,7 +182,9 @@ try {
   const publicPage = await publicResponse.json()
   assert.equal(publicPage.blocks[0].title, 'Authenticated browser editor')
 
+  const revisionResponse = page.waitForResponse((response) => new URL(response.url()).pathname.replace(/\/$/, '') === `/api/admin/content/pages/${PAGE_KEY}/revisions`)
   await page.getByRole('button', { name: /Revision history:/ }).click()
+  assert.equal((await revisionResponse).status(), 200)
   const revisions = page.getByRole('region', { name: 'Page revision history' })
   await revisions.getByText(/saved revisions?$/i).waitFor()
   assert.equal(revisionListRequests, 1, 'Opening revision history should make one contextual revision request.')

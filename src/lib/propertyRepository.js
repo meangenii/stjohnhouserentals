@@ -1005,6 +1005,15 @@ export async function saveAdminProperty(draft, originalSlug, options = {}) {
   return cloneData(normalizePropertyRecord(payload?.property))
 }
 
+export async function deleteAdminProperty(originalSlug, options = {}) {
+  if (!isFirebasePropertyData()) throw new Error('Property deletion requires Firebase.')
+  const payload = await postJson('/admin/properties/delete', {
+    originalSlug, expectedUpdatedAt: options.expectedUpdatedAt ?? null,
+  }, options)
+  invalidatePropertyCaches()
+  return payload.deleted
+}
+
 export async function publishAdminProperty(originalSlug, options = {}) {
   if (!isFirebasePropertyData()) {
     throw new Error('Property publishing is only available when VITE_PROPERTY_DATA_SOURCE=firebase.')
